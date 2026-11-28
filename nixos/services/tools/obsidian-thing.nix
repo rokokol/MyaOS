@@ -134,6 +134,7 @@ in
             allowed = [ "." ];
             writable = true;
             read_obsidian = true;
+            protect_frontmatter = true;
             token_env = vaultEnv;
             checks = {
               default_quotes = "\"\"";

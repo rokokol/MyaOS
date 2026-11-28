@@ -166,6 +166,7 @@ in
               media_gallery = true;
               iconic_offline = true;
               fsrs_dictionary = true;
+              excalidraw = true;
             };
             indexing = {
               auto = true;
@@ -189,13 +190,6 @@ in
               data_collection = "deny";
               inherit (cfg) background;
               include_paths = folders ++ [ gallery ];
-              # Excalidraw notes carry their drawing payload as data, so the splitter sees one
-              # oversized run of text rather than prose, and the file fails the chunk limit.
-              # The vocabulary is a thousand dictionary rows that fsrs_list already serves
-              exclude_paths = [
-                "02. Zettelkasten/02. Excalidraw"
-                "02. Zettelkasten/Слова.md"
-              ];
               allowed_mime_types = [
                 "text/markdown"
                 "text/plain"

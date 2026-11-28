@@ -561,15 +561,15 @@ in
 
         # Notes
 
-        Use the Obsidian Thing MCP server for searches, reads, link queries and requested writes in myWiki. Read the vault's AGENTS.md with the MCP server before the first edit
+        Use the Obsidian Thing MCP server for searches, reads, link queries and requested writes in myWiki. Read the vault's instructions with `obsidian.agentsmd` before the first edit; it returns `AGENTS.md`, `GEMINI.md` or `CLAUDE.md`, whichever exists first
 
         If MCP cannot do the operation, report the limit. Do not use direct file edits or Obsidian CLI without approval
 
-        Load vault skills from ~/myWiki/.agents/skills when MCP cannot serve them. Read the fsrs-vocabulary skill before you edit the dictionary through MCP
+        List vault skills with `obsidian.skills_list` and load one with `obsidian.skill_read`. A skill keeps its own files beside `SKILL.md`, and `path` reads one of them. Read the fsrs-vocabulary skill before you edit the dictionary through MCP
 
         When the owner asks you to explain a complex topic, load the `explain` skill from the vault. It gives the owner's terms, notation and style. Search the vault for related notes when an example or a comparison would help
 
-        Keep agent memory in Hindsight. Do not put session output in myWiki unless the owner asks
+        Keep agent memory in Hindsight. Do not put session output in myWiki unless the owner asks. Read vault memory with `obsidian.memory_list` and `obsidian.memory_read`, and save a note with `obsidian.memory_write`, which keeps its line in `MEMORY.md`
 
         # GitHub
 

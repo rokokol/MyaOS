@@ -6,24 +6,23 @@ Rules for this file: one entry per workaround, and every entry must carry a **me
 
 ---
 
-## Upstream Nix recipes use deprecated nixpkgs attributes
+## The pinned Hermes recipe reads a deprecated platform attribute
 
-**Where:** `overlays/matlab.nix` and the package override in `nixos/services/ai/hermes/hermes.nix`
+**Where:** the package override in `nixos/services/ai/hermes/hermes.nix`
 
-**Symptom it prevents:** evaluation emits Xorg package-set deprecation warnings for MATLAB and a `stdenv.isLinux` warning for Hermes
+**Symptom it prevents:** evaluation emits a `stdenv.isLinux` warning for Hermes
 
-**Why it happens:** nix-matlab's dependency function reads `pkgs.xorg.libX…`, while the pinned Hermes recipe reads `stdenv.isLinux`. The supported attributes are top-level lowercase Xorg package names and `stdenv.hostPlatform.isLinux`
+**Why it happens:** the pinned Hermes recipe reads `stdenv.isLinux`, where the supported attribute is `stdenv.hostPlatform.isLinux`
 
-**Why this works:** the MATLAB override supplies the upstream dependency function with the same libraries through their canonical names. The Hermes override supplies its legacy platform lookup from `hostPlatform`. Both adapters are local to the affected recipe; neither disables warnings or changes the global package set
+**Why this works:** the override supplies its legacy platform lookup from `hostPlatform`. The adapter is local to the recipe and changes no global package set
 
-**Removal check:** evaluate the unadapted upstream recipes with warnings treated as errors
+**Removal check:** evaluate the unadapted upstream recipe with warnings treated as errors
 
 ```sh
-nix eval --impure --option abort-on-warn true --expr 'let f = builtins.getFlake (toString ./.); in f.inputs.nix-matlab.packages.x86_64-linux.matlab.drvPath'
 nix eval --impure --option abort-on-warn true --expr 'let f = builtins.getFlake (toString ./.); in f.inputs.hermes-agent.packages.x86_64-linux.default.drvPath'
 ```
 
-Each command that succeeds without its deprecation warning permits removal of that recipe's adapter. A different failure needs investigation before removal
+A command that succeeds without the deprecation warning permits removal of the adapter. A different failure needs investigation before removal
 
 ---
 

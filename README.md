@@ -43,13 +43,6 @@ The station installs from a flash drive. The [installation guide](docs/guides/in
 
 If the hardware changed, inspect the output of `sudo nixos-generate-config --show-hardware-config` on that host before you update its hardware configuration. Preserve the existing file until you have reviewed the changes
 
-MATLAB runs through Nix too (★^O^★):
-
-```sh
-nix run gitlab:doronbehar/nix-matlab#matlab-shell
-nix shell gitlab:doronbehar/nix-matlab#matlab --command /run/media/rokokol/MATHWORKS_R2025A/install
-```
-
 ## Hosts
 
 | Host | Purpose |

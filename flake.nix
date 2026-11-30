@@ -340,11 +340,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-matlab = {
-      url = "gitlab:doronbehar/nix-matlab";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -479,7 +474,6 @@
           overlays.audacity-mcp
           overlays.rea
           overlays.pi-extensions
-          overlays.matlab
         ];
       };
 

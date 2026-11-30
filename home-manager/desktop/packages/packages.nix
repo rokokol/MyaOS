@@ -112,21 +112,6 @@ in
         NIXOS_OZONE_WL = "1";
       };
 
-      home.file.".config/matlab/nix.sh".text = ''
-        INSTALL_DIR=$HOME/MATLAB2025a/
-      '';
-
-      # MATLAB may re-create this autostart entry; Hidden=true makes dex skip it,
-      # force overwrites whatever MATLAB left instead of failing on a .bak collision
-      home.file.".config/autostart/mathworks-service-host.desktop" = {
-        force = true;
-        text = ''
-          [Desktop Entry]
-          Type=Application
-          Name=Mathworks Service Host
-          Hidden=true
-        '';
-      };
     })
 
     (lib.mkIf cfg.pc {
@@ -137,7 +122,6 @@ in
           # NVENC/NVDEC work in stock ffmpeg (nv-codec-headers included);
           # cudaSupport is only needed for CUDA filters (scale_cuda etc.)
           ffmpeg-headless
-          matlab
           nvtopPackages.nvidia
 
           # --- Development ---

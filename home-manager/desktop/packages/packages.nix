@@ -62,7 +62,6 @@ in
           killall
           lazygit
         ]
-        ++ lib.optional workstation libreoffice-stable
         ++ [
           nftables
           pup

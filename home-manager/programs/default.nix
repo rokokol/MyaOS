@@ -2,6 +2,7 @@
   imports = [
     ./agents/default.nix
     ./cli/default.nix
+    ./craft-apps.nix
     ./creative/default.nix
     ./design/default.nix
     ./lsp.nix

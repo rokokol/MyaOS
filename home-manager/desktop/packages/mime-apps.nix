@@ -39,19 +39,6 @@ lib.mkIf config.rokokol.workstation.enable {
         "image/vnd.djvu" = evince;
         "image/vnd.djvu+multipage" = evince;
 
-        "application/msword" = "writer.desktop";
-        "application/rtf" = "writer.desktop";
-        "application/vnd.ms-word*" = "writer.desktop";
-        "application/vnd.oasis.opendocument.text*" = "writer.desktop";
-        "application/vnd.openxmlformats-officedocument.wordprocessingml*" = "writer.desktop";
-        "application/vnd.ms-excel*" = "calc.desktop";
-        "application/vnd.oasis.opendocument.spreadsheet*" = "calc.desktop";
-        "application/vnd.openxmlformats-officedocument.spreadsheetml*" = "calc.desktop";
-        "application/vnd.ms-powerpoint*" = "impress.desktop";
-        "application/vnd.oasis.opendocument.presentation*" = "impress.desktop";
-        "application/vnd.openxmlformats-officedocument.presentationml*" = "impress.desktop";
-        "application/vnd.oasis.opendocument.graphics*" = "draw.desktop";
-
         "application/x-bittorrent" = fragments;
         "x-scheme-handler/magnet" = fragments;
 
@@ -74,8 +61,6 @@ lib.mkIf config.rokokol.workstation.enable {
       # The layered formats swayimg cannot read, where their editors are installed
       (lib.mkIf config.rokokol.packages.pc {
         "image/openraster" = "org.kde.krita.desktop";
-        "image/vnd.adobe.photoshop" = "gimp.desktop";
-        "image/x-xcf" = "gimp.desktop";
       })
     ];
   };

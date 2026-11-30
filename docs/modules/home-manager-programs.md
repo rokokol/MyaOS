@@ -8,6 +8,8 @@ dir: home-manager/programs
 
 <!-- generated: module home-manager/programs -->
 
+## [`home-manager/programs/craft-apps.nix`](https://github.com/rokokol/huix/blob/master/home-manager/programs/craft-apps.nix)
+
 ## [`home-manager/programs/default.nix`](https://github.com/rokokol/huix/blob/master/home-manager/programs/default.nix)
 
 ## [`home-manager/programs/lsp.nix`](https://github.com/rokokol/huix/blob/master/home-manager/programs/lsp.nix)

@@ -27,28 +27,6 @@ Each command that succeeds without its deprecation warning permits removal of th
 
 ---
 
-## Hermes Node needs RPATH before the ELF interpreter
-
-**Where:** `nixos/services/ai/hermes/hermes.nix`, in the Linux override of the upstream Node package
-
-**Symptom it prevents:** Node exits with SIGSEGV before it can print its version. The TUI build fails at `npm config set offline true`
-
-**Why it happens:** the stock package uses `autoPatchelf` on the binary from the upstream package lock. Its result has overlapping load segments and crashes in glibc's `dl_main`. The original binary runs through the Nix loader. A combined interpreter and RPATH change also reproduces the crash
-
-**Why this works:** the override sets RPATH first and changes the interpreter in a separate operation. It preserves the upstream archive and version. The install check runs Node directly and starts another Node process through `process.execPath`
-
-**Removal check:** run the stock upstream package with the pinned system packages
-
-```sh
-nix shell --impure --expr 'let f = builtins.getFlake (toString ./.); in (f.nixosConfigurations.nixos-station.pkgs.callPackage "${f.inputs.hermes-agent}/nix/pm-packages.nix" {}).node' -c node -e 'require("node:child_process").execFileSync(process.execPath, ["--version"], {stdio: "inherit"})'
-```
-
-SIGSEGV -> keep the override. A different failure -> investigate it. Success -> remove the override and verify the complete Hermes build
-
-**Upstream:** [NixOS/patchelf#674](https://github.com/NixOS/patchelf/issues/674) describes the same order-dependent failure in another binary
-
----
-
 ## Hermes bundled skills keep the Nix store's dates and modes
 
 **Where:** `hermes-backup-zip.service` in `nixos/services/ai/hermes/backup.nix`, the restore steps in `nixos/services/ai/hermes/README.md`, and the restore subtest of `nixos/station/tests/boot.nix`
@@ -61,30 +39,21 @@ SIGSEGV -> keep the override. A different failure -> investigate it. Success -> 
 
 **Removal check:** in a Hermes state whose bundled skills came from the store, run `hermes backup --output OUT --keep 0` without the date step, and `hermes import --force OUT` over a started state without the `chmod`. Both exit 0 -> remove both steps
 
-**Upstream:** the copy that keeps the store's metadata is [NousResearch/hermes-agent#101226](https://github.com/NousResearch/hermes-agent/issues/101226), with fixes in [#110270](https://github.com/NousResearch/hermes-agent/pull/110270) and [#101300](https://github.com/NousResearch/hermes-agent/pull/101300). The backup that refuses a pre-1980 date on any file is fixed in [#136372](https://github.com/NousResearch/hermes-agent/pull/136372)
+**Upstream:** [NousResearch/hermes-agent#101226](https://github.com/NousResearch/hermes-agent/issues/101226) tracks the copied metadata. [#110270](https://github.com/NousResearch/hermes-agent/pull/110270) proposes a fix, and [#101300](https://github.com/NousResearch/hermes-agent/pull/101300) closed without a merge. [#136372](https://github.com/NousResearch/hermes-agent/pull/136372) proposes a separate ZIP timestamp fix. The pinned Hermes still needs both local steps
 
 ---
 
-## Hindsight embeddings need account-level privacy controls
+## Hindsight's OpenRouter reranker needs an account policy
 
-**Where:** `nixos/services/ai/hindsight/service.nix` and the OpenRouter privacy settings for the station's Hindsight key
+**Where:** `nixos/services/ai/hindsight/service.nix` selects OpenRouter for reranking. The OpenRouter account that owns the Hindsight key enforces the routing policy
 
-**Symptom it prevents:** embedding requests can reach a provider outside the intended data policy when the account settings do not enforce it
+**Symptom it prevents:** the reranker sends candidate texts without a request-level provider policy. Without the account policy, OpenRouter can select a provider outside the intended policy
 
-**Why this is still needed:** Hindsight 1.2.1 reads the extra body for embeddings. Verify that a live request carries the provider policy before you rely on it. The LLM extra body does not apply to embeddings
+**Why this works:** Hindsight does not pass extra request body fields to its OpenRouter reranker. The account policy filters providers before routing. The separate embedding option added in [vectorize-io/hindsight#6227](https://github.com/vectorize-io/hindsight/pull/6227) already passes the configured policy to embedding requests. It does not apply to reranking
 
-**Why this works:** OpenRouter account settings filter embedding providers before routing. The reranker still needs its own account-level policy
+**Removal check:** point the packaged reranker at a local HTTP stub with a dummy key. Run recall over synthetic records and require a successful rerank request with `provider.data_collection = "deny"` in its JSON body. A fallback to RRF does not satisfy the check. Confirm that OpenRouter enforces that field on the rerank endpoint before you remove the account policy
 
-**Removal check:** inspect the source of the server package
-
-```sh
-src=$(nix eval --raw .#nixosConfigurations.nixos-station.pkgs.hindsight-api-slim.src.outPath)
-grep -n 'ENV_EMBEDDINGS_OPENAI_EXTRA_BODY' "$src/hindsight-api-slim/hindsight_api/config.py"
-```
-
-No match -> keep the account-level control. A match -> verify a real embedding request carries the policy before changing the account setting. Check the reranker policy separately
-
-**Upstream:** [vectorize-io/hindsight#6227](https://github.com/vectorize-io/hindsight/pull/6227) merged the option
+**Upstream:** [vectorize-io/hindsight#7055](https://github.com/vectorize-io/hindsight/issues/7055) requests per-request routing for the OpenRouter reranker
 
 ---
 
@@ -170,7 +139,7 @@ journalctl -b 0 | grep uwsm_waitenv   # shows which variable never arrived
 
 Note Hyprland's own flake does not change any of this: its `homeManagerModules.default` only sets `package` and defers to HM's module for everything else
 
-**Upstream:** [NixOS UWSM wiki](https://wiki.nixos.org/wiki/UWSM) (says to disable the integration), [hyprwm/Hyprland#9265](https://github.com/hyprwm/Hyprland/issues/9265)
+**Upstream:** the [NixOS UWSM wiki](https://wiki.nixos.org/wiki/UWSM) recommends that you disable the Home Manager integration. [hyprwm/Hyprland#9265](https://github.com/hyprwm/Hyprland/issues/9265) closed after a change to KDE Connect unit order. It does not fix the target conflict above
 
 ---
 
@@ -369,7 +338,7 @@ Anything but `0` -> keep the patch. `0` -> drop the patch and its line in `overl
 
 **Removal check:** `nix eval --json .#nixosConfigurations.nixos-station.pkgs --apply 'p: (p ? hermes-plugin-hindsight) && (p.python3Packages ? hindsight-client)' | grep -qx true` — if both are packaged in nixpkgs, drop the input, the package file, and the `extraPythonPackages` entries
 
-**Upstream:** [vectorize-io/hindsight#6245](https://github.com/vectorize-io/hindsight/issues/6245) (packaging request, open)
+**Upstream:** [vectorize-io/hindsight#6245](https://github.com/vectorize-io/hindsight/issues/6245) closed as not planned. Upstream recommends a downstream package. The release branch still lacks the provider and client
 
 ---
 
@@ -385,16 +354,16 @@ Anything but `0` -> keep the patch. `0` -> drop the patch and its line in `overl
 
 **Rejected alternative:** a userspace poller over `/proc/acpi/button/lid/*/state` that suspends or blanks by itself. The firmware state does flip, so it would work. It copies logind, however, and it has to take over the lid-mode blanking too, because Hyprland's switch binds receive nothing either. It would also outlive the defect in the tree. For the power button there is nothing to poll. Backporting the upstream fix as a `boot.kernelPatches` entry would spare the kernel downgrade, but it is a patch to carry across every 6.18 bump, and the laptop's pin already exists, so one pin on two hosts is the smaller arrangement
 
-**Removal check:** remove both pins, rebuild, reboot into the default kernel, press the power button on the PC and close the lid on the laptop
+**Removal check:** test each host separately. Boot the default kernel without its pin. Press the power button on the PC or close the lid on the laptop
 
 ```sh
 cat /sys/firmware/acpi/interrupts/ff_pwr_btn
 journalctl -b -u systemd-logind --no-pager | grep -F 'Lid closed.'
 ```
 
-A counter above zero in `ff_pwr_btn` together with the power menu opening means the default kernel handles the button; a `Lid closed.` line after a real lid close means it reports the lid. Both, and the pins can go. Either missing, and that host keeps its pin
+A counter above zero in `ff_pwr_btn` together with the power menu opening means the default kernel handles the button; a `Lid closed.` line after a real lid close means it reports the lid. Remove a pin only after its own hardware check passes
 
-**Upstream:** the lid was reported to both lists on 2 Nov 2026 — [linux-acpi](https://marc.info/?l=linux-acpi&m=179362955890475&w=2), [linux-input](https://marc.info/?l=linux-input&m=179362970090829&w=2), message-id `010601a19ca3de07-739bccf6-3a29-486f-b31e-1c928fe27e10-000000@ap-northeast-1.amazonses.com`. No reply in either thread yet. The power button is the same defect seen from the other side: 7.0 and later hand the fixed devices to `acpi_default_enumeration()` in `acpi_bus_scan_fixed()`, which gives the platform driver a device to bind, but 6.18.59 has no such call and no 6.18.y carries one yet. The power button itself is not reported yet
+**Upstream:** the lid was reported to both lists on 2 Nov 2026 — [linux-acpi](https://marc.info/?l=linux-acpi&m=179362955890475&w=2), [linux-input](https://marc.info/?l=linux-input&m=179362970090829&w=2), message-id `010601a19ca3de07-739bccf6-3a29-486f-b31e-1c928fe27e10-000000@ap-northeast-1.amazonses.com`. Linux 6.18.65 includes [the fixed-event button backport](https://github.com/gregkh/linux/commit/54136991299a68c03356db3ef8540fa493d5940e). It registers platform devices for fixed-event buttons. Check the PC power button on the intended kernel before you remove its pin. This backport does not address the laptop lid event
 
 ---
 

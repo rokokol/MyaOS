@@ -33,27 +33,6 @@ let
           );
         }
       );
-    pmPackages =
-      let
-        packages = pkgs.callPackage "${inputs.hermes-agent}/nix/pm-packages.nix" { };
-      in
-      packages
-      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-        # See WORKAROUNDS.md: Hermes Node needs RPATH before the ELF interpreter
-        node = packages.node.overrideAttrs (old: {
-          nativeBuildInputs = with pkgs; [ patchelf ];
-          dontFixup = true;
-          installPhase = old.installPhase + ''
-            patchelf --set-rpath ${pkgs.stdenv.cc.cc.lib}/lib:${pkgs.glibc}/lib "$out/bin/node"
-            patchelf --set-interpreter ${pkgs.stdenv.cc.bintools.dynamicLinker} "$out/bin/node"
-          '';
-          doInstallCheck = true;
-          installCheckPhase = ''
-            "$out/bin/node" --version
-            "$out/bin/node" -e 'require("node:child_process").execFileSync(process.execPath, ["--version"], {stdio: "inherit"})'
-          '';
-        });
-      };
   };
   skills = pkgs.linkFarm "hermes-external-skills" home.rokokol.agents.skills;
   # Hindsight is a catalog plugin with its own generated client; both come from one pinned checkout

@@ -5,11 +5,12 @@
   ...
 }:
 
-# Audacity 4 has no script pipe module, so the MCP needs the stable Audacity 3 package
+# Audacity 4 has no script pipe module, so the MCP needs Audacity 3
 let
+  inherit (pkgs) audacity_3;
   audacity = pkgs.symlinkJoin {
-    name = "audacity-with-mcp-${pkgs.stable.audacity.version}";
-    paths = with pkgs; [ stable.audacity ];
+    name = "audacity-with-mcp-${audacity_3.version}";
+    paths = [ audacity_3 ];
     nativeBuildInputs = with pkgs; [ makeWrapper ];
     # Audacity resets a module to New when its saved modification time differs
     # The startup plugin scan forks a plugin host, which re-creates the script pipes and
@@ -18,12 +19,12 @@ let
       wrapProgram $out/bin/audacity \
         --run 'config_dir="''${XDG_CONFIG_HOME:-$HOME/.config}/audacity"' \
         --run '${lib.getExe' pkgs.coreutils "mkdir"} -p "$config_dir" || exit $?' \
-        --run 'module_datetime="$(${lib.getExe' pkgs.coreutils "date"} -r ${pkgs.stable.audacity}/lib/audacity/modules/mod-script-pipe.so +%Y-%m-%dT%H:%M:%S)" || exit $?' \
+        --run 'module_datetime="$(${lib.getExe' pkgs.coreutils "date"} -r ${audacity_3}/lib/audacity/modules/mod-script-pipe.so +%Y-%m-%dT%H:%M:%S)" || exit $?' \
         --run '${lib.getExe pkgs.crudini} --set "$config_dir/audacity.cfg" ModuleDateTime mod-script-pipe "$module_datetime" || exit $?' \
         --run '${lib.getExe pkgs.crudini} --set "$config_dir/audacity.cfg" Module mod-script-pipe 1 || exit $?' \
         --run '${lib.getExe pkgs.crudini} --set "$config_dir/audacity.cfg" Effects SkipEffectsScanAtStartup 1 || exit $?'
     '';
-    meta = pkgs.stable.audacity.meta // {
+    meta = audacity_3.meta // {
       mainProgram = "audacity";
     };
   };

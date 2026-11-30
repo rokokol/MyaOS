@@ -4,9 +4,8 @@
   system,
   ...
 }:
-# pkgs.stable: the last release, under the same config as the unstable set
 _final: _prev: {
-  stable = import inputs.nixpkgs-stable {
+  unstable = import inputs.nixpkgs-unstable {
     inherit system;
     config = nixpkgsConfig;
   };

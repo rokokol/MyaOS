@@ -19,16 +19,7 @@
       deepwiki = "research";
     };
     programs.mcp.servers = {
-      # See WORKAROUNDS.md: NixOS MCP uses the MCP 1 Python SDK
-      nixos.command = lib.getExe (
-        pkgs.mcp-nixos.override {
-          python3Packages = pkgs.python3Packages.overrideScope (
-            _final: prev: {
-              mcp = prev.mcp_1;
-            }
-          );
-        }
-      );
+      nixos.command = lib.getExe pkgs.mcp-nixos;
       deepwiki.url = "https://mcp.deepwiki.com/mcp";
     };
   };

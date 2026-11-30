@@ -30,20 +30,20 @@ Session variables
 
 | Variable | Value |
 | --- | --- |
-| `CHROME_PATH` | `/nix/store/j5jzyirg5xsmiikjy2bpnwhnn2l78dby-chromium-158.0.8127.36/bin/chromium` |
+| `CHROME_PATH` | `/nix/store/pjs3c3z4kln7b54665zs78qg76qb6v44-chromium-158.0.8127.88/bin/chromium` |
 | `COLOR_SCHEME_KEY` | `/org/gnome/desktop/interface/color-scheme` |
 | `CONTRIB_HOME` | `/home/rokokol/.local/share/pi-shared/skill-state/contributing` |
 | `DARK_SCHEME` | `prefer-dark` |
 | `DARK_THEME` | `Gruvbox-Dark` |
 | `EDITOR` | `nvim` |
 | `GTK2_RC_FILES` | `/home/rokokol/.gtkrc-2.0` |
-| `GTK4_DARK_CSS` | `/nix/store/d11zr56cal1c93fd32kw1p3124yb9m7x-gruvbox-gtk-theme-0-unstable-2025-10-23/share/themes/Gruvbox-Dark/gtk-4.0/gtk-colors.css` |
-| `GTK4_LIGHT_CSS` | `/nix/store/d11zr56cal1c93fd32kw1p3124yb9m7x-gruvbox-gtk-theme-0-unstable-2025-10-23/share/themes/Gruvbox-Light/gtk-4.0/gtk-colors.css` |
+| `GTK4_DARK_CSS` | `/nix/store/facbbqg51ggizbz9hfccrg5w6p6gvczq-gruvbox-gtk-theme-0-unstable-2025-10-23/share/themes/Gruvbox-Dark/gtk-4.0/gtk-colors.css` |
+| `GTK4_LIGHT_CSS` | `/nix/store/facbbqg51ggizbz9hfccrg5w6p6gvczq-gruvbox-gtk-theme-0-unstable-2025-10-23/share/themes/Gruvbox-Light/gtk-4.0/gtk-colors.css` |
 | `GTK_THEME_KEY` | `/org/gnome/desktop/interface/gtk-theme` |
 | `HUIX` | `/home/rokokol/huix` |
 | `LIGHT_SCHEME` | `prefer-light` |
 | `LIGHT_THEME` | `Gruvbox-Light` |
-| `LOCALE_ARCHIVE_2_27` | `/nix/store/gqybwbrb93gqlqxpkk8rjbx5jh6i0396-glibc-locales-2.44-57/lib/locale/locale-archive` |
+| `LOCALE_ARCHIVE_2_27` | `/nix/store/74g27837bah0k2dg4h8l69fs14ly2b6s-glibc-locales-2.44-57/lib/locale/locale-archive` |
 | `MY_WIKI` | `/home/rokokol/myWiki` |
 | `NIXOS_OZONE_WL` | `1` |
 | `NIX_XDG_DESKTOP_PORTAL_DIR` | `/etc/profiles/per-user/rokokol/share/xdg-desktop-portal/portals` |

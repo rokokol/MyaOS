@@ -33,7 +33,7 @@ in
   home.packages =
     with pkgs;
     [ trash-cli ]
-    ++ lib.optional workstation yt-dlp
+    ++ lib.optional workstation unstable.yt-dlp
     ++ lib.optional (!(config.programs.nixvim.enable or false)) neovim;
 
   programs.zoxide = {

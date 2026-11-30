@@ -167,16 +167,15 @@ in
                 --set GALLIUM_DRIVER zink
             '';
           })
-          stable.discord
-          jan # local LLM chat client (Ollama frontend, KaTeX)
+          discord
           vial
-          stable.feather
+          feather
 
           # --- Creative & audio ---
-          stable.aseprite
+          aseprite
           easyeffects
-          stable.gimp
-          stable.gimpPlugins.gmic
+          gimp
+          gimpPlugins.gmic
           krita
         ]
         ++ (with inputs; [

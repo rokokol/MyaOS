@@ -15,12 +15,6 @@ let
   reva = pkgs.ghidra-extensions.reva.overrideAttrs (previous: {
     postPatch =
       (previous.postPatch or "")
-      + ''
-        # See WORKAROUNDS.md: Ghidra 12.2 refuses the skeleton templates this release still ships
-        rm -f src/main/java/reva/revaFileSystem.java \
-          src/main/java/reva/revaExporter.java \
-          src/main/java/reva/revaAnalyzer.java
-      ''
       + lib.optionalString (cfg.port != revaDefaultPort) ''
         substituteInPlace src/main/java/reva/plugin/ConfigManager.java \
           --replace-fail "DEFAULT_PORT = ${toString revaDefaultPort};" "DEFAULT_PORT = ${toString cfg.port};"

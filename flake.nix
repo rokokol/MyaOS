@@ -2,8 +2,8 @@
   description = "I love Monika btw";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # Deliberately without nixpkgs.follows: nixvim pins its own nixpkgs and warns if you override it
     nixvim.url = "github:nix-community/nixvim";
 
@@ -65,22 +65,15 @@
     # `nix flake lock --override-input hyprland github:hyprwm/Hyprland/<rev>`
     hyprland.url = "github:hyprwm/Hyprland";
 
-    # The head of hyprwm/hyprland-plugins#715, until it is merged (see WORKAROUNDS.md)
+    # Hyprland plugins use internal headers, so change this pin with the compositor pin
     hyprland-plugins = {
-      url = "github:LionHeartP/hyprland-plugins/e606588d590c301ec37244b55109ea6d9eb17e2c";
+      url = "github:hyprwm/hyprland-plugins/428bfcd1c9ee34965400bb359349f518140c9920";
       inputs.hyprland.follows = "hyprland";
     };
 
     hyprgrass = {
       url = "github:horriblename/hyprgrass";
       inputs.hyprland.follows = "hyprland";
-    };
-
-    # rofi's development branch, for the touch and click-to-exit support no release carries
-    # yet (see WORKAROUNDS.md); the submodules are part of its source
-    rofi = {
-      url = "git+https://github.com/davatorium/rofi?ref=next&submodules=1";
-      flake = false;
     };
 
     # compress.yazi's main branch: its last tag predates the fix for yazi 26 (see
@@ -349,7 +342,7 @@
 
     nix-matlab = {
       url = "gitlab:doronbehar/nix-matlab";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     sops-nix = {
@@ -474,9 +467,8 @@
         configuration = ./nixos/configuration-pc.nix;
         home = ./home-manager/home-pc.nix;
         overlays = [
-          overlays.stable
+          overlays.unstable
           overlays.hyprland
-          overlays.rofi
           overlays.yazi
           overlays.which-key
           overlays.wl-clipboard-rs
@@ -495,9 +487,8 @@
         configuration = ./nixos/configuration-laptop.nix;
         home = ./home-manager/home-laptop.nix;
         overlays = [
-          overlays.stable
+          overlays.unstable
           overlays.hyprland
-          overlays.rofi
           overlays.blueman
           overlays.pi-extensions
           overlays.yazi
@@ -514,6 +505,7 @@
         configuration = ./nixos/configuration-station.nix;
         home = ./home-manager/home-station.nix;
         overlays = [
+          overlays.unstable
           overlays.yazi
           overlays.which-key
           overlays.dav-mcp

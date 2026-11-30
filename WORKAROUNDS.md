@@ -71,9 +71,9 @@ SIGSEGV -> keep the override. A different failure -> investigate it. Success -> 
 
 **Symptom it prevents:** embedding requests can reach a provider outside the intended data policy when the account settings do not enforce it
 
-**Why it happens:** the packaged Hindsight server does not read `HINDSIGHT_API_EMBEDDINGS_OPENAI_EXTRA_BODY`. Its embedding requests omit the configured provider policy. The LLM extra body does not apply to embeddings
+**Why this is still needed:** Hindsight 1.2.1 reads the extra body for embeddings. Verify that a live request carries the provider policy before you rely on it. The LLM extra body does not apply to embeddings
 
-**Why this works:** OpenRouter account settings filter embedding providers before routing. The configured extra body takes effect only when the server package supports it. The reranker still needs its own account-level policy
+**Why this works:** OpenRouter account settings filter embedding providers before routing. The reranker still needs its own account-level policy
 
 **Removal check:** inspect the source of the server package
 
@@ -85,28 +85,6 @@ grep -n 'ENV_EMBEDDINGS_OPENAI_EXTRA_BODY' "$src/hindsight-api-slim/hindsight_ap
 No match -> keep the account-level control. A match -> verify a real embedding request carries the policy before changing the account setting. Check the reranker policy separately
 
 **Upstream:** [vectorize-io/hindsight#6227](https://github.com/vectorize-io/hindsight/pull/6227) merged the option
-
----
-
-## NixOS MCP uses the MCP 1 Python SDK
-
-**Where:** `home-manager/programs/agents/research/docs-mcp.nix`, on hosts with `rokokol.docs-mcp.enable`
-
-**Symptom it prevents:** host evaluation refuses `fastmcp-slim` as broken when the NixOS MCP command enters the generated agent configuration
-
-**Why it happens:** nixpkgs selects Python SDK 2 as `python3Packages.mcp`. Its FastMCP package declares itself broken with SDK 2. The `mcp-nixos` recipe consumes FastMCP through its Python package set
-
-**Why this works:** a local Python scope selects the official `mcp_1` package for this server and its dependencies. The interpreter and the global Python scope retain their original definitions
-
-**Removal check:** build the stock package without the local scope
-
-```sh
-nix build --no-link .#nixosConfigurations.nixos-pc.pkgs.mcp-nixos
-```
-
-The error names broken FastMCP -> keep the scope. Another error -> inspect it before changing the scope. A clean build -> verify stock-server discovery in an MCP client, then remove the override
-
-**Upstream:** [nixpkgs FastMCP compatibility guard](https://github.com/NixOS/nixpkgs/blob/3ec636362e1816bc2f0888fa0fa2c69f1bc9e504/pkgs/development/python-modules/fastmcp-slim/default.nix#L175); not reported yet
 
 ---
 
@@ -196,52 +174,6 @@ Note Hyprland's own flake does not change any of this: its `homeManagerModules.d
 
 ---
 
-## hyprbars from the head of an open pull request
-
-**Where:** the `hyprland-plugins` input in `flake.nix`, pinned to a commit of `LionHeartP/hyprland-plugins`; `overlays/hyprland.nix` takes `hyprbars` from it for `home-manager/desktop/hyprland/services/titlebars.nix` on the laptop
-
-**Symptom it prevents:** hyprbars from `hyprwm/hyprland-plugins` master fails to compile against the Hyprland revision in the lock, and the whole laptop closure fails with it:
-
-```
-barDeco.cpp:614:27: error: no matching function for call to 'Render::GL::CHyprOpenGLImpl::scissor(std::nullptr_t)'
-```
-
-**Why it happens:** a Hyprland plugin compiles against the compositor's internal headers, which carry no stability promise. On 2026-10-03 a series of Hyprland commits (`969b4b11` and the ones beside it) made the draw calls take an explicit `CRenderContext&`. The last hyprbars change on master (#713) is older than that series
-
-**Why this works:** the pull request carries two commits on top of master that move hyprbars and borders-plus-plus to the new render API, including the button icon font change of #710. Built against the locked Hyprland without errors
-
-**Removal check:** the pull request's state
-
-```sh
-gh pr view 715 -R hyprwm/hyprland-plugins --json state --jq .state
-```
-
-`OPEN` -> keep it. `MERGED` -> point the input back at `github:hyprwm/hyprland-plugins` and run `nix flake update hyprland-plugins`. `CLOSED` -> look at master for another fix of the same compile error
-
-**Upstream:** [hyprwm/hyprland-plugins#715](https://github.com/hyprwm/hyprland-plugins/pull/715) (open)
-
----
-
-## rofi from its development branch
-
-**Where:** the `rofi` input in `flake.nix` (`ref=next`, with submodules) and `overlays/rofi.nix`, which builds `rofi-unwrapped` from it on both workstations with the nixpkgs recipe; the wrapper and the rofi plugins take the unwrapped package from the overlay. `preVersionCheck` there matches the `2.0.0-dev` the branch reports
-
-**Symptom it prevents:** rofi 2.0.0 on Wayland binds no `wl_touch` and cannot close on a click outside its window: a finger does nothing in the menu the bar button and the bottom-edge swipe open, and the only way out of it is Escape, which a folded laptop has no key for
-
-**Why this works:** `next` carries both: [davatorium/rofi#2336](https://github.com/davatorium/rofi/pull/2336) drives the pointer path from the first finger (a still finger is a click on lift, a moving one scrolls the list), and [6d2a528](https://github.com/davatorium/rofi/commit/6d2a528) covers the screen with a transparent surface that cancels on a press outside the menu, which a tap reaches through the same path. `click-to-exit` is on by default. Tried on the laptop: tap selects, second tap accepts, a swipe scrolls, a tap outside closes
-
-**Removal check:** the first rofi release after 2.0.0 in nixpkgs
-
-```sh
-nix eval --impure --raw --expr '(builtins.getFlake (toString ./.)).inputs.nixpkgs.legacyPackages.x86_64-linux.rofi-unwrapped.version'
-```
-
-`2.0.0` -> keep the input. A later version -> drop the input and the overlay, then check that a tap selects and a tap outside closes. Until then `nix flake update rofi` moves the branch; `nix build .#nixosConfigurations.nixos-laptop.pkgs.rofi` runs rofi's own tests and is the check for such a bump
-
-**Upstream:** the changes are merged; the entry waits for a release
-
----
-
 ## blueman connects a device on `row-activated`
 
 **Where:** `patches/blueman-row-activated.patch`, applied by `overlays/blueman.nix` on the laptop, the host with `services.blueman.enable`
@@ -259,26 +191,6 @@ tar -xOf "$(nix eval --raw .#nixosConfigurations.nixos-laptop.pkgs.blueman.src)"
 `0` -> keep the patch. Anything else -> blueman activates rows itself; drop the patch and the overlay, then check that a double tap still connects
 
 **Upstream:** [blueman-project/blueman#3378](https://github.com/blueman-project/blueman/pull/3378) (the same change, open)
-
----
-
-## The bar's workspaces come from `ext/workspaces`
-
-**Where:** `home-manager/desktop/hyprland/services/waybar/bar.nix`, the `ext/workspaces` module in place of `hyprland/workspaces`, on both workstations
-
-**Symptom it prevents:** against Hyprland's main branch, waybar 0.15.0's `hyprland/workspaces` marks every button active after the bar starts, and a click on a button does nothing. The module reads a workspace's `id` from Hyprland's JSON, which main replaced by `address`, so every id is 0; and it switches with `dispatch workspace N`, which the Lua IPC answers with a syntax error
-
-**Why this works:** `ext/workspaces` speaks the Wayland ext-workspace protocol, which Hyprland implements (`ext_workspace_manager_v1`) and which does not change with the IPC. Hyprland grants `activate` on every inactive workspace and marks the special one hidden, which the module leaves off the bar by default. Tried on the laptop with a second bar: the buttons carry the right names and a click switches the workspace. What it lacks against the Hyprland module is a separate icon for an urgent workspace; the `urgent` class still reaches the CSS
-
-**Removal check:** a waybar release in nixpkgs that carries both [Alexays/Waybar#5013](https://github.com/Alexays/Waybar/pull/5013) (Lua dispatch, merged) and [Alexays/Waybar#5324](https://github.com/Alexays/Waybar/pull/5324) (workspaces by `address`, open)
-
-```sh
-nix eval --raw .#nixosConfigurations.nixos-laptop.pkgs.waybar.version
-```
-
-`0.15.0` -> keep the module. A later version -> the Hyprland module may come back if its extras are wanted; start a second bar with it, check that one button is active and a click switches, then swap the module name
-
-**Upstream:** [Alexays/Waybar#5324](https://github.com/Alexays/Waybar/pull/5324), open
 
 ---
 
@@ -445,20 +357,6 @@ Anything but `0` -> keep the patch. `0` -> drop the patch and its line in `overl
 
 ---
 
-## nginx is built without libxcrypt, so bcrypt htpasswd logins 500
-
-**Where:** `nixos/services/system/tailnet-web.nix`
-
-**Symptom it prevents:** any nginx `auth_basic` site whose htpasswd uses bcrypt (the restic-server htpasswd shared by the pushgateway) answers a correct password with HTTP 500 instead of 200, because nginx hands bcrypt hashes to libc `crypt()` and nixpkgs' nginx is built without libxcrypt
-
-**Why it happens:** upstream nixpkgs#579793 — nginx's `buildInputs` omits `libxcrypt`, so `ngx_libc_crypt` returns `NGX_ERROR`, which `auth_basic` turns into 500
-
-**Why this works:** `pkgs.nginx.overrideAttrs` adds `pkgs.libxcrypt` to `buildInputs`, restoring `crypt_r()` for bcrypt
-
-**Regression:** NixOS/nixpkgs#577746 (commit `6fc36d97`, merged 2026-10-25) made `perl` conditional, dropping the transitive `libxcrypt` that nginx relied on for `crypt_r()`. Fixed upstream by NixOS/nixpkgs#580128 (commit `218990a1`, merged 2026-10-29) which explicitly adds `libxcrypt` to `buildInputs`
-
-**Removal check:** `nix eval --json .#nixosConfigurations.nixos-station.pkgs.nginx.buildInputs | grep -q libxcrypt` — if stock nginx already contains `libxcrypt`, remove the override
-
 ## Hermes' Hindsight memory provider is not in nixpkgs
 
 **Where:** `flake.nix` (the `hindsight` input), `nixos/services/ai/hermes/hindsight-plugin.nix`, `nixos/services/ai/hermes/hermes.nix`
@@ -519,28 +417,6 @@ nix build .#station-boot-test -L
 The run passes only when the upstream module creates the dump directory itself, and then the workaround is gone. A failure naming `forgejo-dump.service` or the mount namespace means it is still needed
 
 **Upstream:** [NixOS/nixpkgs#582601](https://github.com/NixOS/nixpkgs/pull/582601) makes `services.forgejo.dump` create its own directory
-
----
-
-## Ghidra 12.2 does not compile ReVa 7.3.1
-
-**Where:** `reva` in `home-manager/programs/reversing/ghidra.nix`, on the hosts with `rokokol.ghidra.enable`
-
-**Symptom it prevents:** `ghidra-extensions.reva` fails at `:compileJava` with `revaFileSystem.java:72: error: unreported exception IOException; must be caught or declared to be thrown`, and with it `ghidra-with-extensions`, `home-manager-path` and the whole home generation
-
-**Why it happens:** nixpkgs pins ReVa 7.3.1, whose tree still carries Ghidra's untouched skeleton samples — `revaFileSystem.java`, `revaExporter.java` and `revaAnalyzer.java`, dead template code that nothing references. Ghidra 12.2 made the `FileSystemService.storeFile` overload those samples call declare `IOException`, and the sample no longer compiles
-
-**Why this works:** the `postPatch` deletes the three template sources before the compile, which is what upstream does in 7.3.2 — the release that names Ghidra 12.2 in its notes. ReVa's own code is untouched
-
-**Removal check:** look at the version nixpkgs ships
-
-```sh
-nix eval --raw .#nixosConfigurations.nixos-pc.pkgs.ghidra-extensions.reva.version
-```
-
-7.3.2 or later -> drop the `rm` line
-
-**Upstream:** [NixOS/nixpkgs#588040](https://github.com/NixOS/nixpkgs/pull/588040) (merged 2026-11-15). The pin here predates it, so the next `nix flake update` removes the need
 
 ---
 

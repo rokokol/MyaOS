@@ -16,13 +16,11 @@ in
   config = lib.mkIf config.rokokol.ollama.enable {
     services.ollama = {
       enable = true;
-      package = lib.mkDefault pkgs.stable.ollama;
+      package = lib.mkDefault pkgs.unstable.ollama;
       host = "127.0.0.1";
       inherit port;
 
       environmentVariables = {
-        # Jan sends Origin: null, and ollama's CORS rejects it
-        OLLAMA_ORIGINS = "null*";
         # A quantized V cache needs flash attention, and q8_0 halves the cache at no measured quality cost
         OLLAMA_FLASH_ATTENTION = "1";
         OLLAMA_KV_CACHE_TYPE = "q8_0";

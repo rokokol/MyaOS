@@ -9,7 +9,7 @@ An input moves with one command, and the size of the change decides how much has
 
 ```sh
 nix flake update             # every input
-nix flake update nixpkgs-stable  # one input
+nix flake update nixpkgs-unstable  # one input
 ```
 
 An input pinned to a commit in its URL does not advance until that URL changes. Check `flake.nix` and its pin rationale before you update `nixpkgs`

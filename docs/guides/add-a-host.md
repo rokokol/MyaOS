@@ -17,7 +17,7 @@ Create a host directory and an entry point under `nixos/configuration-<host>.nix
 
 ## Add the home and register the host
 
-Create `home-manager/home-<host>.nix` and pass both entry points to `mkHost` in `flake.nix`. Choose the overlays the new host needs. `pkgs.stable` is available only where the host selects the stable overlay
+Create `home-manager/home-<host>.nix` and pass both entry points to `mkHost` in `flake.nix`. Choose the overlays the new host needs. Select the `unstable` overlay to make `pkgs.unstable` available without changing the system package set
 
 For a graphical host, set `rokokol.workstation.enable` in its NixOS configuration. Desktop modules default to that switch, while a headless host leaves it disabled. Select other services with their own `rokokol.*.enable` options
 

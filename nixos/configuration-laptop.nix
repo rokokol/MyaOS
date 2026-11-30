@@ -8,7 +8,7 @@
   ];
 
   system.stateVersion = "26.05";
-  services.ollama.package = pkgs.ollama-cpu;
+  services.ollama.package = pkgs.unstable.ollama-cpu;
 
   # Linux 6.18.58 and newer never report a lid switch change on this machine, so the lid stops
   # suspending and the lid-mode binds go silent (see WORKAROUNDS.md)

@@ -10,7 +10,7 @@ dir: home-manager/programs/creative
 
 ## [`home-manager/programs/creative/audacity.nix`](https://github.com/rokokol/huix/blob/master/home-manager/programs/creative/audacity.nix)
 
-Audacity 4 has no script pipe module, so the MCP needs the stable Audacity 3 package
+Audacity 4 has no script pipe module, so the MCP needs Audacity 3
 
 ## [`home-manager/programs/creative/blender.nix`](https://github.com/rokokol/huix/blob/master/home-manager/programs/creative/blender.nix)
 

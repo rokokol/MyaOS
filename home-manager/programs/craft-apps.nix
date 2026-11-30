@@ -12,15 +12,10 @@
 
   config = lib.mkIf config.rokokol.craft-apps.enable {
     home.packages = with pkgs.unstable; [
-      cadcraft
       deckcraft
-      filmcraft
       gridcraft
       lightcraft
-      pdfcraft
       photocraft
-      soundcraft
-      vectorcraft
       wordcraft
     ];
 

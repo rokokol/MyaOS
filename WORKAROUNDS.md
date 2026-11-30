@@ -542,3 +542,30 @@ nix eval --raw .#nixosConfigurations.nixos-pc.pkgs.ghidra-extensions.reva.versio
 
 **Upstream:** [NixOS/nixpkgs#588040](https://github.com/NixOS/nixpkgs/pull/588040) (merged 2026-11-15). The pin here predates it, so the next `nix flake update` removes the need
 
+---
+
+## The Home Manager activation mounts a dead `$HOME/.gvfs`
+
+**Where:** `lib/mk-host.nix`, on the `home-manager-<user>.service` of every host — both desktop homes and the station's agent home
+
+**Symptom it prevents:** after every boot `~/.gvfs` is a FUSE mount with no daemon behind it. Reading, copying or removing it answers `Transport endpoint is not connected`, `rm -rf ~/.gvfs` cannot remove the mountpoint, and `coredumpctl` collects one `.gvfsd-fuse-wrapped` SIGSEGV per boot
+
+**Why it happens:** the activation's `dconfSettings` step runs `dconf load` inside a private D-Bus session, and the unit carries no `XDG_RUNTIME_DIR` because systemd sets that only for user units. GLib then reports the cache directory as the runtime directory, and `gvfsd` reads that equality as "no runtime directory" and spawns `gvfsd-fuse "$HOME/.gvfs" -f` — `daemon/main.c` names it the old location kept as a fallback. The daemon mounts, the private bus goes away, it dies in `g_mount_tracker_set_property`, and the kernel keeps the mount with nothing serving it. That fallback is deliberate compatibility code, byte-identical in the stable branch's gvfs 1.60.3 and in upstream master, so neither a downgrade nor a release bump retires it
+
+**Why this works:** the activation writes files and dconf and needs no gvfs at all, so `GIO_USE_VFS=local` keeps GIO on its local VFS and the daemon is never started. `dconf write` and `dconf read` return the same value with and without the variable, and the database is byte-identical
+
+**Rejected alternative:** handing the unit `XDG_RUNTIME_DIR=/run/user/1000`. `gvfsd` would then mount the directory the session really uses for trash and removable devices, and the same crash would leave that one dead instead
+
+**Removal check:** reproduce the mount in a scratch home with no runtime directory
+
+```sh
+home=$(mktemp -d)
+env -u XDG_RUNTIME_DIR -u DBUS_SESSION_BUS_ADDRESS HOME="$home" XDG_CONFIG_HOME="$home/.config" \
+  dbus-run-session -- dconf write /huix/gvfs-check 1
+ls -d "$home/.gvfs"
+```
+
+`$home/.gvfs` appears -> gvfs still falls back to the home directory, keep the variable and clean up with `fusermount3 -uz "$home/.gvfs" && rm -rf "$home"`. No such file -> gvfs no longer picks that path and the variable can go
+
+**Upstream:** not reported yet. The mount path is gvfs' own fallback; the crash that leaves the mount dead is a separate defect
+

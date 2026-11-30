@@ -49,5 +49,19 @@ inputs.nixpkgs.lib.nixosSystem {
         users.${rokokolName} = import home;
       };
     }
+
+    (
+      { config, lib, ... }:
+      {
+        # WORKAROUNDS.md: without XDG_RUNTIME_DIR, gvfsd mounts $HOME/.gvfs and the daemon it
+        # starts dies with the private bus, leaving a dead FUSE mount in every home
+        systemd.services = lib.mapAttrs' (
+          user: _:
+          lib.nameValuePair "home-manager-${user}" {
+            environment.GIO_USE_VFS = "local";
+          }
+        ) config.home-manager.users;
+      }
+    )
   ];
 }

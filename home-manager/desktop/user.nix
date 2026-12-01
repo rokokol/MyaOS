@@ -73,7 +73,7 @@ in
       rokokol.bookmarks = [
         { path = downloadsDir; }
         {
-          key = "u";
+          key = "m";
           path = huixDir;
         }
         {

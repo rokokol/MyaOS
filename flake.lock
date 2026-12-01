@@ -1645,11 +1645,11 @@
     "sing-geoip": {
       "flake": false,
       "locked": {
-        "lastModified": 1791826193,
-        "narHash": "sha256-+4W7LCRLn5vtPHLbBarK5tv4F5O818Vw4xAiOIp5BVU=",
+        "lastModified": 1794501517,
+        "narHash": "sha256-zxpoBbejOpKnTJ1gJVkXrzbJcbuoEk/2+zpnc3t8KNU=",
         "owner": "SagerNet",
         "repo": "sing-geoip",
-        "rev": "eb32cd6ed4a16fcb3bf9a36ccebf28e45716ae84",
+        "rev": "66c864fcfe1535549e0658569cb514dbd35756ba",
         "type": "github"
       },
       "original": {
@@ -1662,11 +1662,11 @@
     "sing-geosite": {
       "flake": false,
       "locked": {
-        "lastModified": 1792382257,
-        "narHash": "sha256-sjAEIzEXieItpPiMxWJzZa7lLYvYtGjbvnX8+NEFkGo=",
+        "lastModified": 1796022730,
+        "narHash": "sha256-1bSeuwZQnUhN4hm64ivdAVHnjlwupNsCuEYIEtJypto=",
         "owner": "SagerNet",
         "repo": "sing-geosite",
-        "rev": "ea962e34bf255b69f3a66690e4a53900d48b48ea",
+        "rev": "1ae348bfa40900bb34003b9e01c5f9d085fc0f6b",
         "type": "github"
       },
       "original": {
@@ -1993,11 +1993,11 @@
         "sing-geosite": "sing-geosite"
       },
       "locked": {
-        "lastModified": 1792608727,
-        "narHash": "sha256-GK2DzQzPlcC2A+Z6zT5L6HR/qPl2nVpsm+pvkmnVQis=",
+        "lastModified": 1796154336,
+        "narHash": "sha256-pTL3nWsZSIyLl9q59NAqCPQVWdNqNd2VW8Jql49TC3M=",
         "owner": "rokokol",
         "repo": "skvpn",
-        "rev": "c70241b357417cf442948703f0f031b5eba66cba",
+        "rev": "2abcf99c3f2f9c8c061ac9808f891c38c224285a",
         "type": "github"
       },
       "original": {

@@ -45,11 +45,11 @@ If the hardware changed, inspect the output of `sudo nixos-generate-config --sho
 
 ## Hosts
 
-| Host | Purpose |
-| ---- | ------- |
-| Work PC | A work host for development and creative tasks |
-| Convertible laptop | A work host with a touchscreen, a pen and a tablet mode |
-| Home server | Keeps the backups, assembles the state of the hosts and serves the household services |
+| Host               | Purpose                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| Work PC            | A work host for development and creative tasks                                        |
+| Convertible laptop | A work host with a touchscreen, a pen and a tablet mode                               |
+| Home server        | Keeps the backups, assembles the state of the hosts and serves the household services |
 
 ## Repository map
 

@@ -15,7 +15,6 @@
       deckcraft
       gridcraft
       lightcraft
-      photocraft
       wordcraft
     ];
 
@@ -38,8 +37,6 @@
         "application/vnd.openxmlformats-officedocument.presentationml.presentation" = deckcraft;
         "application/vnd.openxmlformats-officedocument.presentationml.slideshow" = deckcraft;
         "application/vnd.openxmlformats-officedocument.presentationml.template" = deckcraft;
-
-        "image/vnd.adobe.photoshop" = "ai.storyteller.photocraft.desktop";
       };
   };
 }

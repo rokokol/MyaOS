@@ -29,19 +29,16 @@ in
         with pkgs;
         lib.optionals workstation [
           # --- Common desktop apps ---
-          ayugram-desktop
+          unstable.ayugram-desktop
           baobab
           celluloid
-          chromium
           evince
           fragments
           geary
           gnome-disk-utility
           obs-studio
-          # Electron finds the secret store by the desktop name, and it knows no Hyprland, so it
-          # falls back to storing secrets in the clear. The flag points it at the GNOME keyring
-          (obsidian.override { commandLineArgs = "--password-store=gnome-libsecret"; })
-          super-productivity
+          (unstable.obsidian.override { commandLineArgs = "--password-store=gnome-libsecret"; })
+          unstable.super-productivity
           tauon
         ]
         ++ [
@@ -157,8 +154,6 @@ in
           # --- Creative & audio ---
           aseprite
           easyeffects
-          gimp
-          gimpPlugins.gmic
           krita
         ]
         ++ (with inputs; [

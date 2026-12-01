@@ -245,11 +245,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791588383,
-        "narHash": "sha256-vACjpCgMc7y6VCUJZffkAYQ74Mwy3/+uy9oBlNiiaaA=",
+        "lastModified": 1795966889,
+        "narHash": "sha256-aGtY8AMYA1WocAPZ2pyFNIRKsUH47DS0ps2OVsB3LDc=",
         "owner": "rokokol",
         "repo": "ddlc-sddm-theme",
-        "rev": "e76704dcfdf67a8947faaa979651b8532754e2d3",
+        "rev": "b5089eadd1bac546f48464aff495fb6cad5e67c3",
         "type": "github"
       },
       "original": {
@@ -268,11 +268,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793990623,
-        "narHash": "sha256-ja1tnKSRwAIJXwwUVRLPMQZXJkfjUHB4unsCt/BAe4E=",
+        "lastModified": 1795967721,
+        "narHash": "sha256-iNCADEIOrRqmwH3Hj/rymcH//tIbjiq1r2DM/zyu1mU=",
         "owner": "rokokol",
         "repo": "ddlc-themes",
-        "rev": "5dcc8907c67cf60287349d8085992e4edd3a86bc",
+        "rev": "6e5be5d655bb7f53037233c184e7fbd076b80727",
         "type": "github"
       },
       "original": {
@@ -846,11 +846,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791207283,
-        "narHash": "sha256-LTOoqvloa1wp9oRXIds6RoN8MWUEJgpaaDpKIxIsb68=",
+        "lastModified": 1795968568,
+        "narHash": "sha256-KgZu3Xzr+/5HxtYhpl1vF/Y9LI+0J19Xdc2dEkkYnFc=",
         "owner": "rokokol",
         "repo": "hyprland-screen-shader",
-        "rev": "0a14f53b086975c8743eb242a6c6b5a3acc22dbe",
+        "rev": "14fe3024e400b1e12a08e45781f38a2499b1ee79",
         "type": "github"
       },
       "original": {
@@ -1073,11 +1073,11 @@
         "transcribe-cpp": "transcribe-cpp"
       },
       "locked": {
-        "lastModified": 1795363469,
-        "narHash": "sha256-PvHN+dRPfNy6GLEKPFL3n/P02RTdKLWeGZhwZ4Xt2AU=",
+        "lastModified": 1796034947,
+        "narHash": "sha256-as6p37jbv1zqj0mULtD8/xlV39kttkm96Q914C58U+0=",
         "owner": "rokokol",
         "repo": "MolvAI",
-        "rev": "618a7f3b020be690b6f131e0ee3e6c7b9b40288c",
+        "rev": "3f665e6db520f37d0dbfa0e56ee961d4592d467a",
         "type": "github"
       },
       "original": {
@@ -1269,11 +1269,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795881916,
-        "narHash": "sha256-pfAznbrX7pBL59S7iuuILZ94KFFAkbMPWP8Ok7XFNbQ=",
+        "lastModified": 1795891181,
+        "narHash": "sha256-Ymkd8GJ5r7xXEbkmPDvjpJ1PVq7dMMMZvIYmw0qtcPk=",
         "owner": "rokokol",
         "repo": "obsidian-thing",
-        "rev": "823e77fc8d78422d5326f87dabb42e9cd7629438",
+        "rev": "bc32c8b09ae061f4b1e70fbed3fbcdee67dfc99d",
         "type": "github"
       },
       "original": {

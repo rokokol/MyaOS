@@ -24,7 +24,7 @@
       cliphist
       grim
       slurp
-      satty
+      unstable.satty
       jq
       curl
       imagemagick

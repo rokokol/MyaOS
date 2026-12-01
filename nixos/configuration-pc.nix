@@ -13,7 +13,7 @@
   ];
 
   system.stateVersion = "25.11";
-  services.ollama.package = pkgs.unstable.ollama-cuda;
+  services.ollama.package = pkgs.ollama-cuda;
 
   # Linux 6.18.58 and newer never report a power button press on this machine, so the power key
   # reaches neither logind nor Hyprland (see WORKAROUNDS.md)

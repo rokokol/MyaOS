@@ -64,7 +64,7 @@ in
       enable = true;
       package = pkgs.writeShellScriptBin "pi" ''
         exec ${pkgs.systemd}/bin/systemd-run --user --scope --quiet --collect \
-          --slice=${piSlice}.slice -- ${lib.getExe pkgs.pi-coding-agent} "$@"
+          --slice=${piSlice}.slice -- ${lib.getExe pkgs.unstable.pi-coding-agent} "$@"
       '';
       context = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/agents/AGENTS.md";
       keybindings."tui.editor.deleteWordBackward" = [

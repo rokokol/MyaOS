@@ -435,7 +435,7 @@ class MaintainerDocsTest(unittest.TestCase):
 
 
 class HomepageTest(unittest.TestCase):
-    def test_the_home_uses_the_kits_popup_and_taped_snapshots(self):
+    def test_the_project_grid_keeps_the_kits_popup_and_taped_cards(self):
         class Elements(HTMLParser):
             def __init__(self):
                 super().__init__()
@@ -449,8 +449,12 @@ class HomepageTest(unittest.TestCase):
         page = Elements()
         page.feed(docs.home_page(repo, "test"))
         self.assertTrue(any("ddlc-inform" in classes and "related" in classes for _, classes in page.classes))
-        self.assertTrue(any(tag == "figure" and "ddlc-snap" in classes for tag, classes in page.classes))
         self.assertTrue(any("project-card" in classes and "ddlc-snap" in classes for _, classes in page.classes))
+
+    def test_the_hero_groups_the_hosts_in_the_figure_caption(self):
+        repo = Path(__file__).parents[2]
+        home = docs.home_page(repo, "test")
+        self.assertRegex(home, r"(?s)<figcaption[^>]*>\s*<ul[^>]*>.*?</ul>\s*</figcaption>")
 
     def test_both_page_types_have_the_pointer_cloud(self):
         repo = Path(__file__).parents[2]

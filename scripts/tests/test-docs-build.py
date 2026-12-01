@@ -345,7 +345,7 @@ class RepoLinkTest(unittest.TestCase):
     def test_a_path_becomes_a_link_to_the_file_in_the_repository(self):
         self.assertEqual(
             docs.repo_link("nixos/services/ai/hindsight/service.nix"),
-            "[`nixos/services/ai/hindsight/service.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/ai/hindsight/service.nix)",
+            "[`nixos/services/ai/hindsight/service.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/ai/hindsight/service.nix)",
         )
 
     def test_a_host_page_links_the_file_that_configures_it(self):
@@ -395,7 +395,7 @@ class ReadmePageTest(unittest.TestCase):
         html = '<a href="../scripts/README.md">scripts</a> <a href="../LICENSE">licence</a>'
         out = docs.to_readme_links(html, "nixos", known)
         self.assertIn('href="../scripts/README.html"', out)
-        self.assertIn('href="https://github.com/rokokol/huix/blob/master/LICENSE"', out)
+        self.assertIn('href="https://github.com/rokokol/MyaOS/blob/master/LICENSE"', out)
 
     def test_a_link_into_the_corpus_opens_the_page_the_site_writes(self):
         known = {"guides/secrets.html"}
@@ -461,6 +461,7 @@ class HomepageTest(unittest.TestCase):
         repo = Path(__file__).parents[2]
         home = docs.home_page(repo, "test")
         self.assertIn('aria-label="MyaOS on GitHub"', home)
+        self.assertIn('href="https://github.com/rokokol/MyaOS"', home)
         self.assertIn('class="github-icon"', home)
         self.assertIn('class="github-icon"', docs.SHELL)
         self.assertTrue((repo / "site/assets/github.svg").is_file())

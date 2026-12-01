@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.sound.enable` | yes | yes | no | Whether to enable PipeWire sound. |
 
-Declared in: [`nixos/sound.nix`](https://github.com/rokokol/huix/blob/master/nixos/sound.nix)
+Declared in: [`nixos/sound.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/sound.nix)
 
 <!-- /generated -->

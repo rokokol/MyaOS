@@ -8,7 +8,7 @@ dir: nixos/services/ai
 
 <!-- generated: module nixos/services/ai -->
 
-## [`nixos/services/ai/ollama.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/ai/ollama.nix)
+## [`nixos/services/ai/ollama.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/ai/ollama.nix)
 
 **Options:** `rokokol.ollama.enable`
 

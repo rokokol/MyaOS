@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.pi.enable` | yes | yes | no | Whether to enable Pi credentials. |
 
-Declared in: [`nixos/services/ai/pi/credentials.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/ai/pi/credentials.nix)
+Declared in: [`nixos/services/ai/pi/credentials.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/ai/pi/credentials.nix)
 
 <!-- /generated -->

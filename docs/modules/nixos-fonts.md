@@ -8,7 +8,7 @@ dir: nixos/fonts
 
 <!-- generated: module nixos/fonts -->
 
-## [`nixos/fonts/fonts.nix`](https://github.com/rokokol/huix/blob/master/nixos/fonts/fonts.nix)
+## [`nixos/fonts/fonts.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/fonts/fonts.nix)
 
 **Options:** `rokokol.fonts.enable`
 

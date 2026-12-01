@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.amnezia-vpn.enable` | yes | yes | no | Whether to enable the AmneziaVPN client. |
 
-Declared in: [`nixos/services/desktop/amnezia-vpn.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/desktop/amnezia-vpn.nix)
+Declared in: [`nixos/services/desktop/amnezia-vpn.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/desktop/amnezia-vpn.nix)
 
 <!-- /generated -->

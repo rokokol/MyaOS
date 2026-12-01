@@ -18,6 +18,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | `rokokol.forgejo.owner` | `rokokol` | `rokokol` | `rokokol` | Name of the admin account that is made on the first start |
 | `rokokol.forgejo.runners` | — | — | `nixos-pc` | Names of the Actions runners to register. Each takes the last 24 hex characters of its secret from the sops secret forgejo-runner-<name>; lib/forgejo-runner-id.nix makes the rest |
 
-Declared in: [`nixos/services/tools/forgejo.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/tools/forgejo.nix)
+Declared in: [`nixos/services/tools/forgejo.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/tools/forgejo.nix)
 
 <!-- /generated -->

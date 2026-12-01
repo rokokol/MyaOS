@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.paper-search.enable` | no | yes | no | Whether to enable the paper-search-mcp settings file. |
 
-Declared in: [`nixos/services/tools/paper-search.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/tools/paper-search.nix)
+Declared in: [`nixos/services/tools/paper-search.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/tools/paper-search.nix)
 
 <!-- /generated -->

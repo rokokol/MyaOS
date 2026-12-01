@@ -8,15 +8,15 @@ dir: home-manager/programs/agents
 
 <!-- generated: module home-manager/programs/agents -->
 
-## [`home-manager/programs/agents/agents.nix`](https://github.com/rokokol/huix/blob/master/home-manager/programs/agents/agents.nix)
+## [`home-manager/programs/agents/agents.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/agents/agents.nix)
 
 Shared registries let each agent use tools without an import of another agent's module
 
-## [`home-manager/programs/agents/default.nix`](https://github.com/rokokol/huix/blob/master/home-manager/programs/agents/default.nix)
+## [`home-manager/programs/agents/default.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/agents/default.nix)
 
-## [`home-manager/programs/agents/huix-docs.nix`](https://github.com/rokokol/huix/blob/master/home-manager/programs/agents/huix-docs.nix)
+## [`home-manager/programs/agents/huix-docs.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/agents/huix-docs.nix)
 
-## [`home-manager/programs/agents/skills.nix`](https://github.com/rokokol/huix/blob/master/home-manager/programs/agents/skills.nix)
+## [`home-manager/programs/agents/skills.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/agents/skills.nix)
 
 The skills of the flake's skill-NAME inputs, each handed to the agents as NAME, for every home
 that imports this module and runs an agent. A skill comes from the store and cannot be

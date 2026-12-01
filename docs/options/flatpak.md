@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.flatpak.enable` | yes | yes | no | Whether to enable Flatpak with declared apps. |
 
-Declared in: [`nixos/services/desktop/flatpak.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/desktop/flatpak.nix)
+Declared in: [`nixos/services/desktop/flatpak.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/desktop/flatpak.nix)
 
 <!-- /generated -->

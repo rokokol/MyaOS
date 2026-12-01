@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.molvai.enable` | no | yes | no | Whether to enable the sops environment of MolvAI. |
 
-Declared in: [`nixos/services/desktop/molvai.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/desktop/molvai.nix)
+Declared in: [`nixos/services/desktop/molvai.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/desktop/molvai.nix)
 
 <!-- /generated -->

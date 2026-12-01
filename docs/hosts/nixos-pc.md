@@ -10,7 +10,7 @@ hosts: [nixos-pc]
 
 System: `x86_64-linux`
 
-Configured in [`nixos/configuration-pc.nix`](https://github.com/rokokol/huix/blob/master/nixos/configuration-pc.nix)
+Configured in [`nixos/configuration-pc.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/configuration-pc.nix)
 
 **Services declared in this repository:** `NetworkManager-wait-online`, `smartd`, `syncthing`, `syncthing-init`, `virt-secret-init-encryption`, `zram-metrics`
 

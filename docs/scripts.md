@@ -7,7 +7,7 @@ kind: scripts
 
 <!-- generated: scripts -->
 
-## [`scripts/agent-sync.sh`](https://github.com/rokokol/huix/blob/master/scripts/agent-sync.sh)
+## [`scripts/agent-sync.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/agent-sync.sh)
 
 ```
 agent-sync.sh — commit what an agent left in its clones, then rebase them on their upstream
@@ -22,7 +22,7 @@ clone when the upstream already holds the same patch
 Exit 0 when every clone is committed and rebased, 1 when one is not, 2 on a usage error
 ```
 
-## [`scripts/alert.sh`](https://github.com/rokokol/huix/blob/master/scripts/alert.sh)
+## [`scripts/alert.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/alert.sh)
 
 ```
 alert.sh — keep the open problems of this host, and tell the owner when one opens or closes
@@ -75,7 +75,7 @@ Environment:
 Exit 0 done, 1 when the state cannot be written, 2 on a usage error
 ```
 
-## [`scripts/backup-heartbeat.sh`](https://github.com/rokokol/huix/blob/master/scripts/backup-heartbeat.sh)
+## [`scripts/backup-heartbeat.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/backup-heartbeat.sh)
 
 ```
 backup-heartbeat.sh — fail when a node behind this server went quiet
@@ -113,7 +113,7 @@ Exit 0 when nothing is wrong or -p took the problems, 1 when something is wrong,
 usage error or an HTPASSWD with no user in it
 ```
 
-## [`scripts/btrbk-metrics.sh`](https://github.com/rokokol/huix/blob/master/scripts/btrbk-metrics.sh)
+## [`scripts/btrbk-metrics.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/btrbk-metrics.sh)
 
 ```
 btrbk-metrics.sh — the snapshots of each folder as Prometheus text metrics
@@ -128,7 +128,7 @@ Nothing here reaches the network
 Exit 0 when FILE is written, 1 when SNAPSHOTS cannot be read, 2 on a usage error
 ```
 
-## [`scripts/check-site-links.py`](https://github.com/rokokol/huix/blob/master/scripts/check-site-links.py)
+## [`scripts/check-site-links.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/check-site-links.py)
 
 ```
 usage: check-site-links.py [-h] site
@@ -142,7 +142,7 @@ options:
   -h, --help  show this help message and exit
 ```
 
-## [`scripts/colorpicker.sh`](https://github.com/rokokol/huix/blob/master/scripts/colorpicker.sh)
+## [`scripts/colorpicker.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/colorpicker.sh)
 
 ```
 colorpicker.sh — pick a colour off the screen and copy it as a hex value
@@ -155,7 +155,7 @@ because it would tint the frozen overlay, and comes back on exit
 Exit 0 when a colour was picked, 1 when the pick was cancelled
 ```
 
-## [`scripts/docs-build.py`](https://github.com/rokokol/huix/blob/master/scripts/docs-build.py)
+## [`scripts/docs-build.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/docs-build.py)
 
 ```
 usage: docs-build.py [-h] --facts FACTS [--repo REPO] [--out OUT] [--strict]
@@ -174,7 +174,7 @@ options:
   --strict              Fail on a page the corpus lacks
 ```
 
-## [`scripts/docs-mcp.py`](https://github.com/rokokol/huix/blob/master/scripts/docs-mcp.py)
+## [`scripts/docs-mcp.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/docs-mcp.py)
 
 ```
 usage: docs-mcp.py [-h] [--repo REPO] [--corpus CORPUS] [--search SEARCH]
@@ -188,11 +188,11 @@ options:
   --search SEARCH  Search once and print the answer, instead of serving MCP
 ```
 
-## [`scripts/drive-backup.py`](https://github.com/rokokol/huix/blob/master/scripts/drive-backup.py)
+## [`scripts/drive-backup.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/drive-backup.py)
 
 The script prints no `--help` and stops with: `ModuleNotFoundError: No module named 'pathspec'`
 
-## [`scripts/forgejo-mirrors.sh`](https://github.com/rokokol/huix/blob/master/scripts/forgejo-mirrors.sh)
+## [`scripts/forgejo-mirrors.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/forgejo-mirrors.sh)
 
 ```
 forgejo-mirrors.sh — keep a Forgejo pull mirror of every GitHub repository of a user
@@ -217,7 +217,7 @@ Exit 0 when every mirror is in place, 1 when GitHub or Forgejo refused a request
 not among the user's repositories, 2 on a usage error
 ```
 
-## [`scripts/grafana-alerts.py`](https://github.com/rokokol/huix/blob/master/scripts/grafana-alerts.py)
+## [`scripts/grafana-alerts.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/grafana-alerts.py)
 
 ```
 usage: grafana-alerts.py [-h] --address ADDRESS --port PORT
@@ -232,7 +232,7 @@ options:
   --state-dir STATE_DIR
 ```
 
-## [`scripts/hermes-monitor.py`](https://github.com/rokokol/huix/blob/master/scripts/hermes-monitor.py)
+## [`scripts/hermes-monitor.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/hermes-monitor.py)
 
 ```
 usage: hermes-monitor.py [-h] --home HOME --state-dir STATE_DIR
@@ -260,7 +260,7 @@ options:
                         Topic for balance and budget notices
 ```
 
-## [`scripts/hermes-notify.py`](https://github.com/rokokol/huix/blob/master/scripts/hermes-notify.py)
+## [`scripts/hermes-notify.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/hermes-notify.py)
 
 ```
 usage: hermes-notify.py [-h] --secret-file SECRET_FILE --url URL
@@ -277,7 +277,7 @@ options:
   --url URL
 ```
 
-## [`scripts/hindsight-monitor.py`](https://github.com/rokokol/huix/blob/master/scripts/hindsight-monitor.py)
+## [`scripts/hindsight-monitor.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/hindsight-monitor.py)
 
 ```
 usage: hindsight-monitor.py [-h] --metrics METRICS --key-file KEY_FILE
@@ -301,7 +301,7 @@ options:
   --api-hindsight API_HINDSIGHT
 ```
 
-## [`scripts/install-station.sh`](https://github.com/rokokol/huix/blob/master/scripts/install-station.sh)
+## [`scripts/install-station.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/install-station.sh)
 
 ```
 install-station.sh — erase the station's disk and install its system there, then power off
@@ -325,7 +325,7 @@ Exit 0 when the system is installed and the power-off is asked for, 1 when it st
 terminal to leave a shell on, 2 on a usage error or a missing variable
 ```
 
-## [`scripts/lid-mode.sh`](https://github.com/rokokol/huix/blob/master/scripts/lid-mode.sh)
+## [`scripts/lid-mode.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/lid-mode.sh)
 
 ```
 lid-mode.sh — the "lid blanks the screen instead of suspending" mode (bind SUPER+SHIFT+A)
@@ -346,7 +346,7 @@ The mode lives only within the session, and after a reboot/relogin the laptop su
 on the lid again — deliberately, so you don't leave it enabled in a bag
 ```
 
-## [`scripts/make-station-iso.sh`](https://github.com/rokokol/huix/blob/master/scripts/make-station-iso.sh)
+## [`scripts/make-station-iso.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/make-station-iso.sh)
 
 ```
 make-station-iso.sh — copy the station's installer image with its secrets added inside
@@ -369,7 +369,7 @@ Exit 0 when OUTPUT is written, 1 when a secret, the image or the write is wrong,
 error or a refused OUTPUT
 ```
 
-## [`scripts/memory-status.sh`](https://github.com/rokokol/huix/blob/master/scripts/memory-status.sh)
+## [`scripts/memory-status.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/memory-status.sh)
 
 ```
 memory-status.sh — used RAM, and used swap when there is any, as one waybar JSON line
@@ -386,7 +386,7 @@ Nothing here reaches the network
 Exit 0 done, 1 when the memory file cannot be read, 2 on a usage error
 ```
 
-## [`scripts/model-prices.py`](https://github.com/rokokol/huix/blob/master/scripts/model-prices.py)
+## [`scripts/model-prices.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/model-prices.py)
 
 ```
 usage: model-prices.py [-h] --models MODELS --metrics METRICS [--api API]
@@ -404,7 +404,7 @@ options:
   --api API          OpenRouter API base URL
 ```
 
-## [`scripts/notify-center.sh`](https://github.com/rokokol/huix/blob/master/scripts/notify-center.sh)
+## [`scripts/notify-center.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/notify-center.sh)
 
 ```
 notify-center.sh — notification center on top of mako (=^･ω･^=)
@@ -427,7 +427,7 @@ DND lives in the daemon's runtime: it survives a Hyprland reload and nixos-rebui
 resets when the session restarts
 ```
 
-## [`scripts/ocr.sh`](https://github.com/rokokol/huix/blob/master/scripts/ocr.sh)
+## [`scripts/ocr.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/ocr.sh)
 
 ```
 ocr.sh — read the text of a selected screen region into the clipboard
@@ -441,7 +441,7 @@ clipboard. A selection abandoned with Escape copies nothing and exits 0, and a f
 recognition reports itself and exits 1
 ```
 
-## [`scripts/or-speech.py`](https://github.com/rokokol/huix/blob/master/scripts/or-speech.py)
+## [`scripts/or-speech.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/or-speech.py)
 
 ```
 usage: or-speech.py [-h] --model MODEL --voice VOICE input_path output_path
@@ -458,7 +458,7 @@ options:
   --voice VOICE
 ```
 
-## [`scripts/or-transcribe.py`](https://github.com/rokokol/huix/blob/master/scripts/or-transcribe.py)
+## [`scripts/or-transcribe.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/or-transcribe.py)
 
 ```
 usage: or-transcribe.py [-h] --model MODEL [--language LANGUAGE]
@@ -494,7 +494,7 @@ Prints the transcript on stdout; progress and errors go to stderr. With no
 file it reads the path list from stdin, one per line.
 ```
 
-## [`scripts/paste-as-file.sh`](https://github.com/rokokol/huix/blob/master/scripts/paste-as-file.sh)
+## [`scripts/paste-as-file.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/paste-as-file.sh)
 
 ```
 paste-as-file.sh — write the clipboard into a folder as a file and print its path
@@ -507,7 +507,7 @@ become text.txt, and a name already taken gains a number: img-1.png. DIR may be 
 which case its folder is used. A clipboard of no supported type writes nothing and exits 0
 ```
 
-## [`scripts/pin-screen.sh`](https://github.com/rokokol/huix/blob/master/scripts/pin-screen.sh)
+## [`scripts/pin-screen.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/pin-screen.sh)
 
 ```
 pin-screen.sh — pin a selected region above the other windows
@@ -520,7 +520,7 @@ rule of Hyprland places it over the region selected. What stays on top is the pi
 screen as it was, not the window below it. A selection abandoned with Escape does nothing
 ```
 
-## [`scripts/random-wallpaper.sh`](https://github.com/rokokol/huix/blob/master/scripts/random-wallpaper.sh)
+## [`scripts/random-wallpaper.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/random-wallpaper.sh)
 
 ```
 random-wallpaper.sh — draw a collage of random gallery pictures and set it as the wallpaper
@@ -534,7 +534,7 @@ screen is up, because the collage is not visible there
 Exit 0 when the wallpaper is set, 1 when the gallery holds no picture
 ```
 
-## [`scripts/restic-cloud.py`](https://github.com/rokokol/huix/blob/master/scripts/restic-cloud.py)
+## [`scripts/restic-cloud.py`](https://github.com/rokokol/MyaOS/blob/master/scripts/restic-cloud.py)
 
 ```
 usage: restic-cloud.py [-h] {mirror,check} ...
@@ -550,7 +550,7 @@ options:
   -h, --help      show this help message and exit
 ```
 
-## [`scripts/rofi-clipboard.sh`](https://github.com/rokokol/huix/blob/master/scripts/rofi-clipboard.sh)
+## [`scripts/rofi-clipboard.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/rofi-clipboard.sh)
 
 ```
 rofi-clipboard.sh — pick an entry of the clipboard history in rofi and copy it back
@@ -563,7 +563,7 @@ entry, Control+Return copies the typed text as it is, Delete removes the entry, 
 leaves the clipboard as it was
 ```
 
-## [`scripts/rofi-notify.sh`](https://github.com/rokokol/huix/blob/master/scripts/rofi-notify.sh)
+## [`scripts/rofi-notify.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/rofi-notify.sh)
 
 ```
 rofi-notify.sh — the notification centre as a rofi mode
@@ -576,7 +576,7 @@ toggle and a clear, and copies the text of the notification chosen. Run outside 
 starts rofi with this mode instead. The history itself belongs to notify-center.sh
 ```
 
-## [`scripts/rofi-open-with.sh`](https://github.com/rokokol/huix/blob/master/scripts/rofi-open-with.sh)
+## [`scripts/rofi-open-with.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/rofi-open-with.sh)
 
 ```
 rofi-open-with.sh — pick the app that opens a file, in rofi
@@ -589,7 +589,7 @@ The chosen app gets every FILE
 Exit 0 done, 1 when a FILE does not exist, 2 on a usage error
 ```
 
-## [`scripts/rofi-power.sh`](https://github.com/rokokol/huix/blob/master/scripts/rofi-power.sh)
+## [`scripts/rofi-power.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/rofi-power.sh)
 
 ```
 rofi-power.sh — the power menu as a rofi mode
@@ -602,7 +602,7 @@ them goes through logind, systemctl or Hyprland rather than doing the work here.
 rofi it starts rofi with this mode instead
 ```
 
-## [`scripts/rotate-screen.sh`](https://github.com/rokokol/huix/blob/master/scripts/rotate-screen.sh)
+## [`scripts/rotate-screen.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/rotate-screen.sh)
 
 ```
 rotate-screen.sh — rotate a monitor together with its touch and pen input (Hyprland transform)
@@ -624,7 +624,7 @@ Nothing here reaches the network
 Exit 0 done, 1 when the monitor is not there or Hyprland refuses, 2 on a usage error
 ```
 
-## [`scripts/shot-copy.sh`](https://github.com/rokokol/huix/blob/master/scripts/shot-copy.sh)
+## [`scripts/shot-copy.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/shot-copy.sh)
 
 ```
 shot-copy.sh — screenshot to the clipboard with a preview of its size
@@ -638,7 +638,7 @@ five seconds and is removed. The size is the one of the PNG, which on a scaled o
 larger than the selection. Cancelling the selection copies nothing and exits 0
 ```
 
-## [`scripts/sync.sh`](https://github.com/rokokol/huix/blob/master/scripts/sync.sh)
+## [`scripts/sync.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/sync.sh)
 
 ```
 sync.sh — MyaOS repository sync (alias: syssync)
@@ -690,7 +690,7 @@ worktree, so an edit made meanwhile in this checkout is never published unnotice
 page stops the sync and nothing is pushed
 ```
 
-## [`scripts/tablet-mode.sh`](https://github.com/rokokol/huix/blob/master/scripts/tablet-mode.sh)
+## [`scripts/tablet-mode.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/tablet-mode.sh)
 
 ```
 tablet-mode.sh — the folded-laptop mode: auto-rotation, titlebars, no cursor, on-screen keyboard
@@ -718,7 +718,7 @@ Nothing here reaches the network
 Exit 0 done, 1 when a unit, the switch or the keyboard cannot be reached, 2 on a usage error
 ```
 
-## [`scripts/toggle-theme.sh`](https://github.com/rokokol/huix/blob/master/scripts/toggle-theme.sh)
+## [`scripts/toggle-theme.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/toggle-theme.sh)
 
 ```
 toggle-theme.sh — light/dark theme toggle (bind SUPER+A)
@@ -739,7 +739,7 @@ is stored durably in
 brings it back
 ```
 
-## [`scripts/touchscreen.sh`](https://github.com/rokokol/huix/blob/master/scripts/touchscreen.sh)
+## [`scripts/touchscreen.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/touchscreen.sh)
 
 ```
 touchscreen.sh — the built-in touchscreen off, and back on (bind SUPER+SHIFT+T)
@@ -756,7 +756,7 @@ device on a reload, so it is kept in $XDG_STATE_HOME/huix/touchscreen and put ba
 `apply`. Off takes the touch gestures with it — the compositor sees no touch at all
 ```
 
-## [`scripts/wake-pc.sh`](https://github.com/rokokol/huix/blob/master/scripts/wake-pc.sh)
+## [`scripts/wake-pc.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/wake-pc.sh)
 
 ```
 wake-pc.sh — wake the PC with a Wake-on-LAN magic packet
@@ -774,7 +774,7 @@ or holds no MAC address; 2 on a usage error or a missing variable; 3 when the PC
 answer in the wait: it may have no power, or its boot stopped before the network came up
 ```
 
-## [`scripts/zoom.sh`](https://github.com/rokokol/huix/blob/master/scripts/zoom.sh)
+## [`scripts/zoom.sh`](https://github.com/rokokol/MyaOS/blob/master/scripts/zoom.sh)
 
 ```
 zoom.sh — live magnifier: screen zoom around the cursor (Hyprland cursor:zoom_factor)

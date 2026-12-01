@@ -19,10 +19,10 @@ START = "<!-- generated: {marker} -->"
 END = "<!-- /generated -->"
 
 # A page names the file behind every fact it shows, so a reader lands where the fact changes
-REPO = "https://github.com/rokokol/huix"
-
-# The mark in the tab, which the site takes from the repository rather than keeping a second copy
+REPO = "https://github.com/rokokol/MyaOS"
 PROJECT = "MyaOS"
+
+# Use the repository mark so the site does not need a separate favicon
 MARK = "myaos-mark.svg"
 
 
@@ -699,7 +699,12 @@ def sidebar_html(sections, current, root):
 
 def home_page(repo, stamp):
     template = (repo / "site" / "home.html").read_text(encoding="utf-8")
-    return template.replace("__STAMP__", stamp).replace("__PROJECT__", PROJECT).replace("__MARK__", MARK)
+    return (
+        template.replace("__STAMP__", stamp)
+        .replace("__PROJECT__", PROJECT)
+        .replace("__MARK__", MARK)
+        .replace("__REPO__", REPO)
+    )
 
 
 def render_site(repo, out, assets):

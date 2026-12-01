@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.snapshots.enable` | no | no | yes | Whether a tool takes filesystem snapshots on this host |
 
-Declared in: [`nixos/btrfs.nix`](https://github.com/rokokol/huix/blob/master/nixos/btrfs.nix)
+Declared in: [`nixos/btrfs.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/btrfs.nix)
 
 <!-- /generated -->

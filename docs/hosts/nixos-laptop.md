@@ -10,7 +10,7 @@ hosts: [nixos-laptop]
 
 System: `x86_64-linux`
 
-Configured in [`nixos/configuration-laptop.nix`](https://github.com/rokokol/huix/blob/master/nixos/configuration-laptop.nix)
+Configured in [`nixos/configuration-laptop.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/configuration-laptop.nix)
 
 **Services declared in this repository:** `NetworkManager-wait-online`, `smartd`, `syncthing`, `syncthing-init`, `zram-metrics`
 

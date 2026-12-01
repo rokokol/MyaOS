@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.sddm.enable` | yes | yes | no | Whether to enable the SDDM login screen. |
 
-Declared in: [`nixos/services/desktop/sddm.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/desktop/sddm.nix)
+Declared in: [`nixos/services/desktop/sddm.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/desktop/sddm.nix)
 
 <!-- /generated -->

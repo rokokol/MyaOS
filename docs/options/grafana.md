@@ -14,6 +14,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | `rokokol.grafana.enable` | no | no | yes | Whether to enable Grafana over the Prometheus of this host. |
 | `rokokol.grafana.resourcePolicy` | — | — | — | Resource thresholds, queries and rules for dashboards and checks |
 
-Declared in: [`nixos/services/system/grafana/grafana.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/grafana/grafana.nix)
+Declared in: [`nixos/services/system/grafana/grafana.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/grafana/grafana.nix)
 
 <!-- /generated -->

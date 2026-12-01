@@ -58,7 +58,7 @@ nix run .#docs-build
 nix flake check
 ```
 
-If the service needs credentials, follow [Add a secret](secrets.md). Deploy only after the target host and its access are ready; the station uses the remote command in the [repository README](https://github.com/rokokol/huix#commands)
+If the service needs credentials, follow [Add a secret](secrets.md). Deploy only after the target host and its access are ready; the station uses the remote command in the [repository README](https://github.com/rokokol/MyaOS#commands)
 
 To inspect derivation changes against a chosen revision, run the comparison below. It exits nonzero when paths change, which is expected for a new service:
 

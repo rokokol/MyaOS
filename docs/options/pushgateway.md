@@ -16,6 +16,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | `rokokol.pushgateway.maxSilence` | `1h` | `1h` | `1h` | Time since the last push of a node past which the node is silent |
 | `rokokol.pushgateway.port` | `9091` | `9091` | `9091` | TCP port of the tailnet-web site that the nodes push to |
 
-Declared in: [`nixos/services/system/monitoring/pushgateway.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/monitoring/pushgateway.nix)
+Declared in: [`nixos/services/system/monitoring/pushgateway.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/monitoring/pushgateway.nix)
 
 <!-- /generated -->

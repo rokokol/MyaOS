@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.nix-ld.enable` | yes | yes | no | Whether to enable nix-ld with a desktop set of libraries. |
 
-Declared in: [`nixos/services/system/nix-ld.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/nix-ld.nix)
+Declared in: [`nixos/services/system/nix-ld.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/nix-ld.nix)
 
 <!-- /generated -->

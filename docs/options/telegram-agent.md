@@ -13,6 +13,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | `rokokol.telegram-agent.enable` | no | yes | yes | Whether to enable the Telegram agent service. |
 | `rokokol.telegram-agent.socketUser` | `rokokol` | `rokokol` | `mya` | The user who may access the Telegram socket and receives its skill |
 
-Declared in: [`nixos/services/tools/telegram-agent.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/tools/telegram-agent.nix)
+Declared in: [`nixos/services/tools/telegram-agent.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/tools/telegram-agent.nix)
 
 <!-- /generated -->

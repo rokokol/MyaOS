@@ -24,7 +24,7 @@ _: _final: prev: {
     '';
     meta = {
       description = "Pinned Pi extensions for orchestration, permissions and session controls";
-      homepage = "https://github.com/rokokol/huix";
+      homepage = "https://github.com/rokokol/MyaOS";
       license = prev.lib.licenses.mit;
       platforms = prev.lib.platforms.linux;
     };

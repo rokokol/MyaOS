@@ -19,6 +19,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | `rokokol.alert-mail.telegram.enable` | no | no | yes | Whether to enable a copy of each alert in the owner's Telegram, through the bot whose token and the owner's chat id are the sops secrets telegram-bot-token and telegram-owner-chat-id . |
 | `rokokol.alert-mail.telegram.threadId` | — | — | `1089071` | Topic of the forum in the owner's chat that carries the alerts, passed as the Bot API's `message_thread_id`, which the API accepts for forum supergroups alone. A message sent without it reaches the chat's General topic, while the agent's own replies go to the topic its gateway is configured with |
 
-Declared in: [`nixos/services/system/monitoring/alert-mail.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/monitoring/alert-mail.nix)
+Declared in: [`nixos/services/system/monitoring/alert-mail.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/monitoring/alert-mail.nix)
 
 <!-- /generated -->

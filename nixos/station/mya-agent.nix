@@ -37,7 +37,7 @@ in
 
       rokokol.mya-agent = {
         # The owner fetches the agent's commits from here over SSH, and syssync takes them
-        repositories.${checkoutName} = "https://github.com/rokokol/huix";
+        repositories.${checkoutName} = "https://github.com/rokokol/MyaOS";
         syncedBy = rokokolName;
 
         directories = lib.mapAttrs' (

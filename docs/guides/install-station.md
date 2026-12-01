@@ -34,6 +34,6 @@ If a preflight check fails, the installer leaves the machine on with a root shel
 
 Boot the station and verify that its Tailscale identity and SSH access work. Check the services you need and the console recovery path before relying on the machine. The station uses its own encrypted secrets file, and its console password must be available through that configuration
 
-Deploy later changes from the PC with the station command in the [repository README](https://github.com/rokokol/huix#commands). Remove the secret-bearing ISO from the computer and the boot medium when it is no longer needed, according to your secret disposal policy
+Deploy later changes from the PC with the station command in the [repository README](https://github.com/rokokol/MyaOS#commands). Remove the secret-bearing ISO from the computer and the boot medium when it is no longer needed, according to your secret disposal policy
 
 `nix flake check` does not boot the installer. `nix build .#station-install-test -L` runs the installation scenarios in virtual machines; use it after changes to the installer, its disk layout or the installation script

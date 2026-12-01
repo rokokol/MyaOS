@@ -16,6 +16,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | `rokokol.backup-heartbeat.metricsFile` | `/run/backup-heartbeat/backup.prom` | `/run/backup-heartbeat/backup.prom` | `/run/backup-heartbeat/backup.prom` | File for the newest snapshot time of each repository as Prometheus text metrics, or null for none. A tmpfiles rule makes the directory that holds it, owned by the user this check runs as, and links the file into the textfile directory of node_exporter |
 | `rokokol.backup-heartbeat.minFree` | `10G` | `10G` | `10G` | Free space the backup filesystem must keep, in powers of 1024 |
 
-Declared in: [`nixos/services/system/monitoring/backup-heartbeat.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/monitoring/backup-heartbeat.nix)
+Declared in: [`nixos/services/system/monitoring/backup-heartbeat.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/monitoring/backup-heartbeat.nix)
 
 <!-- /generated -->

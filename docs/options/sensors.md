@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.sensors.enable` | yes | no | no | Whether to enable the accelerometer and the other IIO sensors, through iio-sensor-proxy. |
 
-Declared in: [`nixos/services/devices/sensors.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/devices/sensors.nix)
+Declared in: [`nixos/services/devices/sensors.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/devices/sensors.nix)
 
 <!-- /generated -->

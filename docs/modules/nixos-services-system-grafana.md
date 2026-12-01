@@ -8,7 +8,7 @@ dir: nixos/services/system/grafana
 
 <!-- generated: module nixos/services/system/grafana -->
 
-## [`nixos/services/system/grafana/alerting.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/grafana/alerting.nix)
+## [`nixos/services/system/grafana/alerting.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/grafana/alerting.nix)
 
 The resource rules of resources.nix as Grafana's own alerting, and their way out: a webhook to
 the bridge beside this file, which writes the causes file that the host's alert registry reads.
@@ -19,7 +19,7 @@ by hand in the UI cannot mail through the registry
 
 **Units:** `grafana-alerts`
 
-## [`nixos/services/system/grafana/grafana.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/grafana/grafana.nix)
+## [`nixos/services/system/grafana/grafana.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/grafana/grafana.nix)
 
 Grafana over the Prometheus of this host, through its tailnet-web site, which the LAN reaches
 too. Whoever reaches the site sees the dashboards without a login, as a viewer; the admin signs
@@ -34,11 +34,11 @@ More: [rokokol.grafana options](../options/grafana.md)
 
 **Units:** `model-prices`
 
-## [`nixos/services/system/grafana/panels.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/grafana/panels.nix)
+## [`nixos/services/system/grafana/panels.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/grafana/panels.nix)
 
 The pieces every dashboard uses in Grafana's JSON model
 
-## [`nixos/services/system/grafana/resources.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/grafana/resources.nix)
+## [`nixos/services/system/grafana/resources.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/grafana/resources.nix)
 
 The thresholds, the queries and the rules of the resource alerts, in one place: a panel turns
 red at the value a rule alerts at, and a check proves each rule fires where it should. The

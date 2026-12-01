@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.vial.enable` | yes | yes | no | Whether to enable user access to Vial keyboards. |
 
-Declared in: [`nixos/services/devices/vial.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/devices/vial.nix)
+Declared in: [`nixos/services/devices/vial.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/devices/vial.nix)
 
 <!-- /generated -->

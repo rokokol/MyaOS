@@ -14,10 +14,10 @@
 [![deviations](https://img.shields.io/badge/docs-deviations-555?style=flat)](DEVIATIONS.md)
 [![pitfalls](https://img.shields.io/badge/docs-pitfalls-555?style=flat)](PITFALLS.md)
 [![license](https://img.shields.io/badge/license-MIT-3DA639?style=flat)](LICENSE)
-[![eval](https://github.com/rokokol/huix/actions/workflows/eval.yml/badge.svg)](https://github.com/rokokol/huix/actions/workflows/eval.yml)
-[Ask DeepWiki](https://deepwiki.com/rokokol/huix)
+[![eval](https://github.com/rokokol/MyaOS/actions/workflows/eval.yml/badge.svg)](https://github.com/rokokol/MyaOS/actions/workflows/eval.yml)
+[Ask DeepWiki](https://deepwiki.com/rokokol/MyaOS)
 
-<a href="https://github.com/rokokol/huix"><img src="https://count.owenewans.org/rokokol/huix?theme=original-new&notitle" alt="Stars, pull requests, issues and commits of the MyaOS repository" width="800"/></a>
+<a href="https://github.com/rokokol/MyaOS"><img src="https://count.owenewans.org/rokokol/MyaOS?theme=original-new&notitle" alt="Stars, pull requests, issues and commits of the MyaOS repository" width="800"/></a>
 
 </div>
 

@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 import sys
 
-REPO = "https://github.com/rokokol/huix"
+REPO = "https://github.com/rokokol/MyaOS"
 DOCS = Path("docs")
 DOCS_PREFIX = str(DOCS)
 

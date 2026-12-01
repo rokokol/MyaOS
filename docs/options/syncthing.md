@@ -21,6 +21,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | `rokokol.syncthing.enable` | yes | yes | yes | Whether to enable Syncthing between the workstations, the phone and the archive. |
 | `rokokol.syncthing.keyFromSops` | yes | yes | yes | Whether to enable the device's key and certificate from the sops secrets syncthing-key-<host> and syncthing-cert-<host>, in the host's default sops file . |
 
-Declared in: [`nixos/services/tools/syncthing.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/tools/syncthing.nix)
+Declared in: [`nixos/services/tools/syncthing.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/tools/syncthing.nix)
 
 <!-- /generated -->

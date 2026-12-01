@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.tablet.enable` | no | yes | no | Whether to enable graphics tablet (OpenTabletDriver). |
 
-Declared in: [`nixos/services/devices/tablet.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/devices/tablet.nix)
+Declared in: [`nixos/services/devices/tablet.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/devices/tablet.nix)
 
 <!-- /generated -->

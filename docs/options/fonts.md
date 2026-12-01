@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.fonts.enable` | yes | yes | yes | Whether to enable the desktop fonts. |
 
-Declared in: [`nixos/fonts/fonts.nix`](https://github.com/rokokol/huix/blob/master/nixos/fonts/fonts.nix)
+Declared in: [`nixos/fonts/fonts.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/fonts/fonts.nix)
 
 <!-- /generated -->

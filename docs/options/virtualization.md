@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.virtualization.enable` | no | yes | no | Whether to enable libvirt + virt-manager (KVM/VFIO). |
 
-Declared in: [`nixos/services/utils/virtualization.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/utils/virtualization.nix)
+Declared in: [`nixos/services/utils/virtualization.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/utils/virtualization.nix)
 
 <!-- /generated -->

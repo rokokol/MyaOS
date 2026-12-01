@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.appimage.enable` | yes | yes | no | Whether to enable AppImage binfmt and steam-run. |
 
-Declared in: [`nixos/services/system/appimage.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/appimage.nix)
+Declared in: [`nixos/services/system/appimage.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/appimage.nix)
 
 <!-- /generated -->

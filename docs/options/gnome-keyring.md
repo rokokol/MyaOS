@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.gnome-keyring.enable` | yes | yes | no | Whether to enable the GNOME keyring as the Secret Service. |
 
-Declared in: [`nixos/services/desktop/gnome-keyring.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/desktop/gnome-keyring.nix)
+Declared in: [`nixos/services/desktop/gnome-keyring.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/desktop/gnome-keyring.nix)
 
 <!-- /generated -->

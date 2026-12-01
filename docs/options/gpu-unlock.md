@@ -13,6 +13,6 @@ hosts: [nixos-pc]
 | `rokokol.gpu-unlock.enable` | yes | Whether to enable the GeForce tensor core unlock. |
 | `rokokol.gpu-unlock.targets` | `all` | Cards to unlock, as "all" or as full PCI names that lspci -D prints. A card that is not supported is logged and skipped |
 
-Declared in: [`nixos/pc/gpu-unlock.nix`](https://github.com/rokokol/huix/blob/master/nixos/pc/gpu-unlock.nix)
+Declared in: [`nixos/pc/gpu-unlock.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/pc/gpu-unlock.nix)
 
 <!-- /generated -->

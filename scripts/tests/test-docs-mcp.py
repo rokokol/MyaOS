@@ -79,7 +79,7 @@ class SearchTest(unittest.TestCase):
 
     def test_every_hit_names_a_page_a_reader_can_open(self):
         answer = self.index.answer("theme", limit=5)
-        self.assertTrue(answer["hits"][0]["url"].startswith("https://github.com/rokokol/huix/blob/master/"))
+        self.assertTrue(answer["hits"][0]["url"].startswith("https://github.com/rokokol/MyaOS/blob/master/"))
 
 
 class ProtocolTest(unittest.TestCase):

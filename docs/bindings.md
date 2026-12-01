@@ -113,6 +113,6 @@ kind: bindings
 | `SUPER + ALT + up` | `window.resize` | `{ x = 0, y = -40, relative = true }` | yes |
 | `SUPER + ALT + down` | `window.resize` | `{ x = 0, y = 40, relative = true }` | yes |
 
-Declared in: [`home-manager/desktop/hyprland/hyprland.lua`](https://github.com/rokokol/huix/blob/master/home-manager/desktop/hyprland/hyprland.lua)
+Declared in: [`home-manager/desktop/hyprland/hyprland.lua`](https://github.com/rokokol/MyaOS/blob/master/home-manager/desktop/hyprland/hyprland.lua)
 
 <!-- /generated -->

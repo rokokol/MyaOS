@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.ssh-agent.enable` | yes | yes | no | Whether to enable gcr's SSH agent. |
 
-Declared in: [`nixos/services/desktop/ssh-agent.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/desktop/ssh-agent.nix)
+Declared in: [`nixos/services/desktop/ssh-agent.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/desktop/ssh-agent.nix)
 
 <!-- /generated -->

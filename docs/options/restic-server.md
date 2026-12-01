@@ -20,6 +20,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | `rokokol.restic-server.snapshotDir` | — | — | `/srv/backup/snapshots/restic` | Directory of the read-only snapshots of `dataDir`, on the same filesystem |
 | `rokokol.restic-server.subvolumes` | — | — | `restic`, `snapshots/restic` | Subvolumes of the backup filesystem, as paths inside `mountPoint`, for the disk layout to make |
 
-Declared in: [`nixos/services/system/restic-server.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/system/restic-server.nix)
+Declared in: [`nixos/services/system/restic-server.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/restic-server.nix)
 
 <!-- /generated -->

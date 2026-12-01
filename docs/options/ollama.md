@@ -12,6 +12,6 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | --- | --- | --- | --- | --- |
 | `rokokol.ollama.enable` | yes | yes | no | Whether to enable the Ollama server. |
 
-Declared in: [`nixos/services/ai/ollama.nix`](https://github.com/rokokol/huix/blob/master/nixos/services/ai/ollama.nix)
+Declared in: [`nixos/services/ai/ollama.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/ai/ollama.nix)
 
 <!-- /generated -->

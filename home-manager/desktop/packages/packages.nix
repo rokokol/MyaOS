@@ -59,10 +59,9 @@ in
           killall
           lazygit
         ]
-        ++ [
-          nftables
-          pup
-        ]
+        ++ [ nftables ]
+        ++ lib.optional workstation octave
+        ++ [ pup ]
         ++ lib.optional workstation python3Packages.huggingface-hub
         ++ [
           ripgrep

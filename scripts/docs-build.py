@@ -22,7 +22,8 @@ END = "<!-- /generated -->"
 REPO = "https://github.com/rokokol/huix"
 
 # The mark in the tab, which the site takes from the repository rather than keeping a second copy
-FAVICON = "can-you-read-this-with-me.jpg"
+PROJECT = "MyaOS"
+MARK = "myaos-mark.svg"
 
 
 def repo_link(path):
@@ -647,8 +648,8 @@ SHELL = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — huix</title>
-<link rel="icon" type="image/jpeg" href="{root}assets/{favicon}">
+<title>{title} — {project}</title>
+<link rel="icon" type="image/svg+xml" href="{root}assets/{mark}">
 <script>
   try {{
     const asked = new URLSearchParams(location.search).get("theme")
@@ -666,9 +667,9 @@ SHELL = """<!DOCTYPE html>
 <body>
 <canvas class="cloud" aria-hidden="true"></canvas>
 <header class="top"><div class="wrap top-inner">
-<a class="brand" href="{root}index.html">huix <span class="tagline">the configuration and what runs on it</span></a>
+<a class="brand" href="{root}index.html">{project} <span class="tagline">the configuration and what runs on it</span></a>
 <button class="icon-button" data-theme-toggle type="button"><svg viewBox="0 0 8 8" width="16" height="16" aria-hidden="true"><path d="" fill-rule="evenodd"></path></svg></button>
-<a class="icon-button" href="https://github.com/rokokol/huix" aria-label="huix on GitHub"><span class="github-icon" aria-hidden="true"></span></a>
+<a class="icon-button" href="{repo_url}" aria-label="{project} on GitHub"><span class="github-icon" aria-hidden="true"></span></a>
 </div></header>
 <div class="wrap layout">
 <nav class="sidebar">{sidebar}</nav>
@@ -697,7 +698,8 @@ def sidebar_html(sections, current, root):
 
 
 def home_page(repo, stamp):
-    return (repo / "site" / "home.html").read_text(encoding="utf-8").replace("__STAMP__", stamp)
+    template = (repo / "site" / "home.html").read_text(encoding="utf-8")
+    return template.replace("__STAMP__", stamp).replace("__PROJECT__", PROJECT).replace("__MARK__", MARK)
 
 
 def render_site(repo, out, assets):
@@ -728,9 +730,6 @@ def render_site(repo, out, assets):
     for picture in sorted((repo / "assets").glob("*")):
         if picture.is_file() and picture.suffix.lower() in {'.png', '.jpg', '.jpeg', '.svg', '.webp'}:
             shutil.copy2(picture, out / "assets" / picture.name)
-    mark = repo / "assets" / FAVICON
-    if mark.is_file():
-        shutil.copy2(mark, out / "assets" / FAVICON)
 
     for relative, meta, body in pages:
         target = relative[: -len(".md")] + ".html"
@@ -739,7 +738,9 @@ def render_site(repo, out, assets):
         page = SHELL.format(
             title=page_label(meta.get("title"), relative),
             root=root,
-            favicon=FAVICON,
+            project=PROJECT,
+            mark=MARK,
+            repo_url=REPO,
             stamp=stamp,
             sidebar=sidebar_html(sections, target, root),
             main=f'<article class="prose">{to_scroll_tables(to_figures(to_local_links(to_page_links(main), root)))}</article>',
@@ -755,7 +756,9 @@ def render_site(repo, out, assets):
         page = SHELL.format(
             title=page_label(meta.get("title"), relative),
             root=root,
-            favicon=FAVICON,
+            project=PROJECT,
+            mark=MARK,
+            repo_url=REPO,
             stamp=stamp,
             sidebar=sidebar_html(sections, target, root),
             main=f'<article class="prose">{to_scroll_tables(to_figures(to_readme_links(main, str(Path(relative).parent), known)))}</article>',
@@ -764,7 +767,7 @@ def render_site(repo, out, assets):
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(page, encoding="utf-8")
 
-    index = ["<h1>huix</h1>", '<article class="prose"><p>The documentation of this configuration: what lives where, what turns it on and why it is arranged so. Every page is assembled from the files of the repository itself.</p>']
+    index = [f"<h1>{PROJECT}</h1>", '<article class="prose"><p>The documentation of this configuration: what lives where, what turns it on and why it is arranged so. Every page is assembled from the files of the repository itself.</p>']
     for directory, items in sections:
         name = SECTIONS.get(directory, directory)
         links = "".join(f'<li><a href="{item["path"][: -len(".md")]}.html">{item["label"]}</a></li>' for item in items)
@@ -774,7 +777,9 @@ def render_site(repo, out, assets):
         SHELL.format(
             title="Documentation",
             root="",
-            favicon=FAVICON,
+            project=PROJECT,
+            mark=MARK,
+            repo_url=REPO,
             stamp=stamp,
             sidebar=sidebar_html(sections, "index.html", ""),
             main="".join(index),

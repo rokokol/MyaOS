@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  checkoutName,
   inputs,
   ...
 }:
@@ -485,7 +486,7 @@ in
 
         # System and configuration
 
-        You run on ${config.networking.hostName}, which uses NixOS. Your huix checkout is at ${agent.home}/huix
+        You run on ${config.networking.hostName}, which uses NixOS. Your MyaOS checkout is at ${agent.home}/${checkoutName}
 
         Read that repository's instructions before you change its configuration
 

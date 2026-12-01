@@ -1,8 +1,6 @@
-<img src="../../assets/im-king-of-the-world.jpg" alt="im king of the world" width="320"/>
-
 # Fonts
 
-[![huix](https://img.shields.io/badge/huix-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../README.md)
+[![MyaOS](https://img.shields.io/badge/MyaOS-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../README.md)
 [![nixos](https://img.shields.io/badge/nixos-system_layer-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](../README.md)
 [![services](https://img.shields.io/badge/services-services-0E7C7B?style=for-the-badge)](../services/README.md)
 [![assets](https://img.shields.io/badge/docs-assets-555?style=flat)](../../ASSETS.md)

@@ -33,7 +33,7 @@ Session variables
 | `GTK4_DARK_CSS` | `/nix/store/facbbqg51ggizbz9hfccrg5w6p6gvczq-gruvbox-gtk-theme-0-unstable-2025-10-23/share/themes/Gruvbox-Dark/gtk-4.0/gtk-colors.css` |
 | `GTK4_LIGHT_CSS` | `/nix/store/facbbqg51ggizbz9hfccrg5w6p6gvczq-gruvbox-gtk-theme-0-unstable-2025-10-23/share/themes/Gruvbox-Light/gtk-4.0/gtk-colors.css` |
 | `GTK_THEME_KEY` | `/org/gnome/desktop/interface/gtk-theme` |
-| `HUIX` | `/home/rokokol/huix` |
+| `HUIX` | `/home/rokokol/myaos` |
 | `HUIX_TABLET_SIGNAL` | `10` |
 | `HUIX_TABLET_SWITCH` | `Intel Virtual Switches` |
 | `LIGHT_SCHEME` | `prefer-light` |

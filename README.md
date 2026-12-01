@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="./assets/logo.jpg" alt="huix" width="200"/>
+<img src="./assets/myaos-mark.svg" alt="" width="128"/>
 
-# huix
+# MyaOS
 
 **My NixOS flake: a desktop with NVIDIA and CUDA, a laptop on Hyprland and a home server without a screen** （´ω｀♡%）
 
@@ -15,9 +15,9 @@
 [![pitfalls](https://img.shields.io/badge/docs-pitfalls-555?style=flat)](PITFALLS.md)
 [![license](https://img.shields.io/badge/license-MIT-3DA639?style=flat)](LICENSE)
 [![eval](https://github.com/rokokol/huix/actions/workflows/eval.yml/badge.svg)](https://github.com/rokokol/huix/actions/workflows/eval.yml)
-[![Ask DeepWiki](./assets/ask-deepwiki.svg)](https://deepwiki.com/rokokol/huix)
+[Ask DeepWiki](https://deepwiki.com/rokokol/huix)
 
-<a href="https://github.com/rokokol/huix"><img src="https://count.owenewans.org/rokokol/huix?theme=original-new&notitle" alt="Stars, pull requests, issues and commits of the huix repository" width="800"/></a>
+<a href="https://github.com/rokokol/huix"><img src="https://count.owenewans.org/rokokol/huix?theme=original-new&notitle" alt="Stars, pull requests, issues and commits of the MyaOS repository" width="800"/></a>
 
 </div>
 
@@ -31,7 +31,7 @@ rebuild                                        # the same alias for the current 
 rebuilds                                       # the same, but packages from the Yandex mirror, when the network misbehaves
 ```
 
-The station keeps no checkout of its own: the PC builds it and ships it over Tailscale SSH
+The PC builds the station configuration and deploys it over Tailscale SSH. Mya keeps a separate checkout on the station
 
 ```sh
 nixos-rebuild switch --flake .#nixos-station --target-host rokokol@nixos-station --sudo --ask-sudo-password
@@ -66,7 +66,7 @@ The configuration is split into layers, and each layer has its own README:
 
 ## Extracted into their own repositories
 
-The pieces that outgrew the configuration live in flakes of their own: huix takes them as inputs and keeps one seam for each. The whole family, the configuration itself included, carries the [huix](https://github.com/topics/huix) topic
+MyaOS uses these projects as flake inputs. You can find the family under the [huix topic](https://github.com/topics/huix)
 
 [![screen-shader](https://img.shields.io/badge/screen--shader-effects-FF4088?style=for-the-badge&logo=opengl&logoColor=white)](https://github.com/rokokol/hyprland-screen-shader)
 [![rofi-wooordhunt](https://img.shields.io/badge/rofi--wooordhunt-dictionary-F4A100?style=for-the-badge)](https://github.com/rokokol/rofi-wooordhunt)
@@ -85,29 +85,3 @@ The pieces that outgrew the configuration live in flakes of their own: huix take
 
 - The light and the dark theme switch on the fly, and the choice survives reboots and rebuilds
 - What runs on the machines is in [the system layer](nixos/README.md) and in the [services](nixos/services/README.md) section
-
-<br/>
-
----
-
-<div align="center">
-
-<img src="./assets/felix.png" alt="Felix Argail" width="480"/>
-
-<em>an average nixos user :3</em>
-
-<br/>
-
-<table>
-<tr><td align="center">
-
-❄️❄️🚀 <b>ALL YOUR PACKAGE MANAGERS ARE SHIT</b> 🤬❄️<br/> MUTABLE GARBAGE 🌋🚀❄️ YOU HAVE TO SWITCH ❄️ TO NIX ❄️❤️<br/> 😍 SWITCH TO NIX ❄️❄️<br/> SWITCH TO NIX, DAMN IT 😡❄️<br/> 🚀 I NEED ❄️❄️ DECLARATIVENESS, DAMN IT 🚀❄️<br/> THE DECLARATIVE NIX APPROACH 😍❤️🚀❄️<br/> ALL YOUR OSES ARE IMPERATIVE 🤬💩 GARBAGE ❄️<br/> ❄️ SWITCH TO NIX
-
-</td></tr>
-</table>
-
-<a href="https://никспобеда.рф"><img src="https://img.shields.io/badge/никспобеда.рф-❄️_NIX_VICTORY-1793D1?style=for-the-badge&logo=nixos&logoColor=white" alt="никспобеда.рф"/></a>
-
-<sub>❄️ made with declarative love · NixOS ❄️</sub>
-
-</div>

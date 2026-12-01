@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  checkoutName,
+  inputs,
+  ...
+}:
 
 # The station booted in a VM beside a router and the PC, on demand and not in the flake's
 # checks: `nix build .#station-boot-test -L`. The station runs its own module list. Only what a
@@ -432,7 +437,7 @@ pkgs.testers.runNixOSTest {
         rokokol.mya-agent.hermes.monitor.api = "http://192.168.0.1:8094/v1";
         # The VM has no internet, so the agent clones a repository from the store. git trusts
         # it, though root owns it
-        rokokol.mya-agent.repositories = lib.mkForce { huix = "${agentRepo}"; };
+        rokokol.mya-agent.repositories = lib.mkForce { ${checkoutName} = "${agentRepo}"; };
         programs.git = {
           enable = true;
           config.safe.directory = "${agentRepo}/.git";
@@ -886,7 +891,7 @@ pkgs.testers.runNixOSTest {
         station.fail("test -e ${agent.home}/.claude")
 
     with subtest("the agent's repositories are cloned, and the owner fetches from them"):
-        clone = f"{agent_home}/huix"
+        clone = f"{agent_home}/${checkoutName}"
         station.wait_until_succeeds("systemctl show -P Result mya-agent-clone.service | grep -qx success")
         station.succeed(f"test $(stat -c %U {clone}) = ${agent.user}")
         # The group crosses the whole home, and the owner reads and edits what the session
@@ -895,7 +900,7 @@ pkgs.testers.runNixOSTest {
         station.succeed(f"runuser -u rokokol -- ls {agent_home}")
         station.fail(f"runuser -u rokokol -- sh -c 'echo owner >>{clone}/.git/HEAD'")
         # A commit the agent makes in its sandbox, whose umask is 0007, stays readable to the owner
-        type_in("cd ~/huix && git commit -q --allow-empty -m from-the-session && echo done >~/committed")
+        type_in("cd ~/${checkoutName} && git commit -q --allow-empty -m from-the-session && echo done >~/committed")
         station.wait_until_succeeds(f"grep -qx done {agent_home}/committed", timeout=timedelta(minutes=1))
         station.succeed(f"runuser -u rokokol -- cat {agent_home}/committed")
         station.succeed(f"runuser -u rokokol -- sh -c 'echo owner >{agent_home}/owner-note'")
@@ -903,7 +908,7 @@ pkgs.testers.runNixOSTest {
         station.succeed(f"runuser -u rokokol -- git -C {clone} status --short")
 
     with subtest("the owner starts the agent's sync and no other verb, and the agent's work is committed as the agent's"):
-        clone = f"{agent_home}/huix"
+        clone = f"{agent_home}/${checkoutName}"
         station.succeed(f"runuser -u ${agent.user} -- sh -c 'echo work >{clone}/agent-work.txt'")
         station.succeed("runuser -u rokokol -- systemctl start ${agent.syncUnit}")
         subject = station.succeed(f"runuser -u rokokol -- git -C {clone} log -1 --format=%s").strip()

@@ -7,26 +7,26 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-sync.sh — huix repository sync (alias: syssync)
+sync.sh — MyaOS repository sync (alias: syssync)
 
 Usage:
   sync.sh                pull --rebase, stage everything, commit "[host] sync <date>", push
   sync.sh "message"      the same, with your own commit subject
   sync.sh --pull-only    fetch + merge --ff-only and nothing else (what sync.service runs)
-  sync.sh --no-projects  skip the sweep below, huix only
+  sync.sh --no-projects  skip the sweep below, MyaOS only
   sync.sh --no-take      leave the agents' clones alone, see below
   sync.sh --help         this help
 
-Exit 0 when huix is in sync, 1 when a git step failed, timed out or left a conflict. The
+Exit 0 when MyaOS is in sync, 1 when a git step failed, timed out or left a conflict. The
 sweep never decides the status: a repository it could not move is reported and passed over
 
-The commit mode also takes an agent's work into huix. That holds for each line of the
-SYNC_REMOTES file below with huix's origin and a fourth field UNIT. First UNIT starts over ssh
-on the host before the colon of URL: it commits whatever the agent left as "[USER] sync DATE"
-and rebases the agent's clone on GitHub. After huix's own commit, each commit of the clone that
-huix lacks is cherry-picked, and the owner hears what was taken under the remote's name. When
-something was taken, huix pulls once more, which drops a copy of an upstream commit the clone
-got after huix's first pull. After the push UNIT starts again, and the clone drops its copies
+The commit mode also applies the agent's commits to MyaOS. It uses each SYNC_REMOTES line
+that has the MyaOS origin and a fourth field UNIT. First it starts UNIT over SSH on the host
+before the colon in URL. The unit commits the agent's changes as "[USER] sync DATE" and
+rebases the clone on GitHub. After the local MyaOS commit, the script applies each missing
+commit from the clone and reports it under the remote name. If it applies any commits, it pulls
+again to drop copies of upstream commits that reached the agent after the first pull.
+After the push it starts UNIT again, and the clone drops its copies
 of what is now upstream. An agent out of reach is reported and passed over. A conflict is
 wound back, leaves the agent's commits in its clone and makes the exit status 1. When taking
 leaves HEAD without a commit it held before, nothing is pushed, the exit status is 1, and the
@@ -41,12 +41,12 @@ no upstream is left alone, and one holding a .git/nosync file is skipped before 
 fetched. A name marked * in the summary was rebased rather than fast-forwarded
 
 Before that, each line "NAME ORIGIN URL [UNIT]" of the file SYNC_REMOTES gives every checkout
-whose origin is ORIGIN, huix and the sweep's own, a remote NAME at URL. The remote is fetched,
+with that ORIGIN, including MyaOS and the repositories in the sweep, a remote NAME at URL. The remote is fetched,
 and its commits that no branch holds are reported; it is removed once its line is gone. Only
-the commit mode above merges, into huix and from a line with a UNIT. A remote not made from
-that file is never touched, and --no-projects limits this to huix
+the commit mode above applies commits to MyaOS, and only from a line with a UNIT. The script
+leaves other remotes alone. Use --no-projects to limit this to MyaOS
 
-The huix history is written by hand. The session/rebuild unit only fast-forwards, so it never
+MyaOS commits are explicit. The session/rebuild unit only fast-forwards, so it never
 rebases local commits and never touches a dirty tree — when it cannot fast-forward it just
 says so. Staging is -A, so a new file goes up without a separate git add
 
@@ -371,16 +371,20 @@ MESSAGE="$*"
 DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus"
 export DBUS_SESSION_BUS_ADDRESS
 # Home Manager sets both for the session and repeats them in the unit, which inherits no
-# session variable. The fallback is for a call from a shell that has neither
-HUIX_PATH="${HUIX:-$HOME/huix}"
+# session variable. A direct call can also find the checkout from the script path
+if [ -n "${HUIX:-}" ]; then
+  HUIX_PATH=$HUIX
+else
+  script_path=$(readlink -f -- "$0")
+  HUIX_PATH=${script_path%/*/*}
+fi
 PROJECTS_PATHS="${PROJECTS_DIR:-$HOME/Projects}"
 SSH_OPTS=(-o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=2)
 GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh ${SSH_OPTS[*]}}"
 
 export GIT_SSH_COMMAND
 
-# On EXIT rather than at the end: huix leaves through five different exits, and a trap cannot
-# forget one of them. It also means a huix failure still lets the other repositories catch up.
+# Use EXIT so a sync failure does not stop the sweep of the other repositories.
 # The handler returns without exiting, so the script's own status survives it
 on_exit() {
   sync_remotes

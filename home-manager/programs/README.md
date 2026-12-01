@@ -1,12 +1,10 @@
 <div align="center">
 
-<img src="../../assets/say-sketch2.webp" alt="say sketch" width="280"/>
-
 </div>
 
 # Programs
 
-[![huix](https://img.shields.io/badge/huix-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../README.md)
+[![MyaOS](https://img.shields.io/badge/MyaOS-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../README.md)
 [![home-manager](https://img.shields.io/badge/home--manager-user_layer-5E81AC?style=for-the-badge)](../README.md)
 [![nixvim](https://img.shields.io/badge/nixvim-neovim-019733?style=for-the-badge&logo=neovim&logoColor=white)](nixvim/README.md)
 [![yazi](https://img.shields.io/badge/yazi-files-FFC107?style=for-the-badge)](yazi/README.md)

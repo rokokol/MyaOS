@@ -8,13 +8,13 @@
 
 # Scripts
 
-[![huix](https://img.shields.io/badge/huix-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../README.md)
+[![MyaOS](https://img.shields.io/badge/MyaOS-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../README.md)
 
 Small scripts take the routine off your hands: they help to drive the desktop and the files, and they watch the home server. Applications, key bindings and system units start them
 
-To send the changes of huix, run `syssync`, with a commit message of your own if you like. The automatic sync at login never commits and never pushes
+To send MyaOS changes, run `syssync`, with a commit message of your own if you like. The automatic sync at login never commits and never pushes
 
-The sync also collects the work of Mya: huix and the projects she keeps on the station get a remote called `mya`, and a notification arrives about her new commits. `syssync` goes further: it first commits everything Mya left in her clone of huix under her name `[mya]`, then brings that into huix and pushes it with your changes. A separate notification says what came from her. When her work is not wanted, `syssync --no-take` leaves it out
+MyaOS and the projects Mya keeps on the station get a remote called `mya`. A notification reports her new commits. `syssync` first commits her work in her MyaOS clone under `[mya]`. Then it applies those commits and pushes them with your changes. A separate notification says what came from her. When her work is not wanted, `syssync --no-take` leaves it out
 
 One mode is useful when only this repository needs a sync:
 

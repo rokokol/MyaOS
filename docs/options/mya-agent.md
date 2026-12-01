@@ -43,7 +43,7 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 | `rokokol.mya-agent.packages` | — | — | — | Commands the session can run beside the system's, in its user's profile |
 | `rokokol.mya-agent.power.enable` | no | no | yes | Whether to enable the skill that wakes, puts to sleep, locks and turns off the workstations. |
 | `rokokol.mya-agent.pythonPackages` | — | — | — | Python libraries that the session's `python3` can import, chosen from its package set |
-| `rokokol.mya-agent.repositories` |  |  | `huix=https://github.com/rokokol/huix` | Repositories the session works in, by their path under its home. Each is cloned when it is missing, and pulled only by `syncUnit` or by the session itself. Its group reads it, so the owner can fetch from it |
+| `rokokol.mya-agent.repositories` |  |  | `myaos=https://github.com/rokokol/huix` | Repositories the session works in, by their path under its home. Each is cloned when it is missing, and pulled only by `syncUnit` or by the session itself. Its group reads it, so the owner can fetch from it |
 | `rokokol.mya-agent.syncUnit` | — | — | `mya-agent-sync.service` | The unit that commits whatever the session left in its `repositories` under the name of its user, then rebases each on its upstream. scripts/agent-sync.sh says how |
 | `rokokol.mya-agent.syncedBy` | — | — | `rokokol` | The user who may start `syncUnit`, as sync.sh does over SSH |
 | `rokokol.mya-agent.user` | `mya` | `mya` | `mya` | The user of the session |

@@ -1,6 +1,6 @@
 # Yazi
 
-[![huix](https://img.shields.io/badge/huix-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../../README.md)
+[![MyaOS](https://img.shields.io/badge/MyaOS-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../../README.md)
 [![programs](https://img.shields.io/badge/programs-programs-7E57C2?style=for-the-badge)](../README.md)
 [![archive-mount](https://img.shields.io/badge/archive--mount-archives_as_folders-D1897E?style=for-the-badge)](https://github.com/rokokol/archive-mount.yazi)
 [![rename-case](https://img.shields.io/badge/rename--case-case_and_transliteration-DD77BB?style=for-the-badge)](https://github.com/rokokol/rename-case.yazi)

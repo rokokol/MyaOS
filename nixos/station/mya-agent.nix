@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  checkoutName,
   rokokolName,
   ...
 }:
@@ -36,7 +37,7 @@ in
 
       rokokol.mya-agent = {
         # The owner fetches the agent's commits from here over SSH, and syssync takes them
-        repositories.huix = "https://github.com/rokokol/huix";
+        repositories.${checkoutName} = "https://github.com/rokokol/huix";
         syncedBy = rokokolName;
 
         directories = lib.mapAttrs' (

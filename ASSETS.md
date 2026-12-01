@@ -24,10 +24,6 @@ It is not my artwork and it is not the greeter cursor — that one is cut from t
 
 `nixos/fonts/doki.otf`, `doki-patched.ttf`, `doki-nerd-font-mono-regular.otf` — Doki, a font by 538Fonts from 2015, and variants of it patched here. It is free for personal use only and is not part of the game
 
-## DeepWiki badge
-
-`assets/ask-deepwiki.svg` is DeepWiki's own "Ask DeepWiki" badge, copied once from `https://deepwiki.com/badge.svg` and served from this repository because GitHub's camo proxy can no longer fetch that URL: deepwiki.com now answers a non-browser request with a Vercel bot challenge, so the badge rendered as a broken image. It is their artwork, it links to their page, and nothing is claimed about it
-
 ## Mya
 
 `assets/mya-logo.png`, the picture of Mya in the agent's README, is my own drawing
@@ -38,10 +34,10 @@ It is not my artwork and it is not the greeter cursor — that one is cut from t
 
 The built site also takes Departure Mono and Mya Nunito from the locked `ddlc-themes` input. Their licence files are installed beside the fonts under `assets/vendor/ddlc/`
 
-`ASSETS.md` and the site itself are mine. The GitHub mark at `site/assets/github.svg` is shared by the landing page and the documentation. It takes its colour from the text role, so it follows the theme. The mark in the tab is `assets/can-you-read-this-with-me.jpg`, the same file the repository already holds
+`ASSETS.md` and the site itself are mine. The GitHub mark at `site/assets/github.svg` is shared by the landing page and the documentation. It takes its colour from the text role, so it follows the theme. The README and the site use the original MyaOS mark at `assets/myaos-mark.svg`
 
 ## Everything else
 
-The decorative images under `assets/` (`logo.jpg`, `can-you-read-this-with-me.jpg`, `im-king-of-the-world.jpg`, `sayori-v-korobke.jpg`, `shef-os-320-kg.jpg`, `say-sketch2.webp`, `laptop-wallpaper.png`) are pictures collected off the internet. Several are drawings whose authors I do not know, and I claim no ownership of any of them — they are here as decoration for the READMEs, as a wallpaper and as the mark in the tab of the documentation site
+The decorative images under `assets/` (`logo.jpg`, `shef-os-320-kg.jpg`) are pictures collected off the internet. Several are drawings whose authors I do not know, and I claim no ownership of any of them — they are here as decoration
 
 If you drew one of these and want credit or want it taken down, open an issue and it will be done

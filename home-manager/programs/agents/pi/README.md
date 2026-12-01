@@ -1,6 +1,6 @@
 # Pi
 
-[![huix](https://img.shields.io/badge/huix-up-222222?style=flat)](../../README.md)
+[![MyaOS](https://img.shields.io/badge/MyaOS-up-222222?style=flat)](../../README.md)
 
 The settings of pi, its extensions and the definitions of its agents are gathered here. The skills and the MCP servers come from the shared registry; `/modules` shows them as a tree and lets you change a group or a single resource
 

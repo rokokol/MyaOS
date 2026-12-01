@@ -13,12 +13,12 @@ The agent is [Hermes Agent](https://github.com/NousResearch/hermes-agent), runni
 ## What she does
 
 - **Talk**: she answers in Telegram, and sends tables and formulas as Rich Messages. The character, the owner's dossier and the memory are hers to keep and to extend
-- **Skills**: she writes new skills for herself and reworks them from time to time. The skills of the station and the shared skills of huix she only reads
+- **Skills**: she writes new skills for herself and reworks them from time to time. The skills of the station and the shared skills of MyaOS she only reads
 - **Scheduled tasks**: at the owner's request she sets a task with a schedule, such as a morning letter about what broke, what arrived in the diary, the weather, GitHub and the news
 - **Alerts**: the alerts of the station reach the chat and land in her context, so a review starts with her answer and needs no separate session for every alert
 - **Notes**: she edits the Obsidian vault. The edits travel to the devices through Syncthing, and the previous versions stay in the archive of the station
 - **GitHub**: she reads the repositories of the owner, works through the incoming items, accepts invitations and starts deployments. She holds no tokens of her own: an intermediary on the station keeps them and decides which one a request goes with
-- **huix**: she keeps her own clone of the repository
+- **MyaOS**: she keeps her own clone of the repository
 - **Printing**: she prints a file on the printer at the PC, and wakes the PC when it sleeps
 - **Calendar**: she sees the schedule of the owner and changes it on request, and keeps the task list. A task with the `mya` category she takes herself and reports the outcome
 - **Power**: she wakes the PC, suspends it, locks it, blanks the screen, powers it off and reboots it, on request or by herself. A suspend, a power off and a reboot wait until the owner steps away from the machine. The laptop does not wake over the network

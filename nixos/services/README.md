@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="../../assets/sayori-v-korobke.jpg" alt="every service in its own little box" width="300"/>
-
 <em>every service is packed neatly into its own box</em>
 
 </div>
 
 # Services
 
-[![huix](https://img.shields.io/badge/huix-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../README.md)
+[![MyaOS](https://img.shields.io/badge/MyaOS-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../README.md)
 [![nixos](https://img.shields.io/badge/nixos-system_layer-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](../README.md)
 [![fonts](https://img.shields.io/badge/fonts-fonts-EA4AAA?style=for-the-badge&logo=googlefonts&logoColor=white)](../fonts/README.md)
 [![DDLC](https://img.shields.io/badge/DDLC-login_theme-FF80C0?style=for-the-badge&logo=qt&logoColor=white)](https://github.com/rokokol/ddlc-sddm-theme)

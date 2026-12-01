@@ -1,6 +1,6 @@
 # Waybar
 
-[![huix](https://img.shields.io/badge/huix-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../../../../README.md)
+[![MyaOS](https://img.shields.io/badge/MyaOS-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../../../../README.md)
 [![home-manager](https://img.shields.io/badge/home--manager-user_layer-5E81AC?style=for-the-badge)](../../../../README.md)
 [![hyprland](https://img.shields.io/badge/hyprland-desktop-58E1FF?style=for-the-badge)](../../README.md)
 [![scripts](https://img.shields.io/badge/scripts-scripts-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)](../../../../../scripts/README.md)

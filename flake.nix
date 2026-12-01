@@ -374,7 +374,8 @@
       rokokolName = "rokokol";
       # The address of the owner's commits; Forgejo links a commit to its account by it
       rokokolEmail = "git@rokokol.art";
-      huixDir = "/home/${rokokolName}/huix";
+      checkoutName = "myaos";
+      huixDir = "/home/${rokokolName}/${checkoutName}";
       # Same on every host on purpose: absolute paths into the vault travel through Syncthing
       myWikiDir = "/home/${rokokolName}/myWiki";
       piSharedDir = "/home/${rokokolName}/.local/share/pi-shared";
@@ -408,6 +409,7 @@
       commonArgs = {
         inherit
           base16
+          checkoutName
           criticalTemperature
           forgejoRunner
           huixDir

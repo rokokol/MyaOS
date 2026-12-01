@@ -1,6 +1,6 @@
 # Hyprland
 
-[![huix](https://img.shields.io/badge/huix-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../../README.md)
+[![MyaOS](https://img.shields.io/badge/MyaOS-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../../README.md)
 [![home-manager](https://img.shields.io/badge/home--manager-user_layer-5E81AC?style=for-the-badge)](../../README.md)
 [![scripts](https://img.shields.io/badge/scripts-scripts-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)](../../../scripts/README.md)
 [![screen-shader](https://img.shields.io/badge/screen--shader-effects-FF4088?style=for-the-badge&logo=opengl&logoColor=white)](https://github.com/rokokol/hyprland-screen-shader)

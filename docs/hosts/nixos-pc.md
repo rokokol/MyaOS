@@ -40,7 +40,7 @@ Session variables
 | `GTK4_DARK_CSS` | `/nix/store/facbbqg51ggizbz9hfccrg5w6p6gvczq-gruvbox-gtk-theme-0-unstable-2025-10-23/share/themes/Gruvbox-Dark/gtk-4.0/gtk-colors.css` |
 | `GTK4_LIGHT_CSS` | `/nix/store/facbbqg51ggizbz9hfccrg5w6p6gvczq-gruvbox-gtk-theme-0-unstable-2025-10-23/share/themes/Gruvbox-Light/gtk-4.0/gtk-colors.css` |
 | `GTK_THEME_KEY` | `/org/gnome/desktop/interface/gtk-theme` |
-| `HUIX` | `/home/rokokol/huix` |
+| `HUIX` | `/home/rokokol/myaos` |
 | `LIGHT_SCHEME` | `prefer-light` |
 | `LIGHT_THEME` | `Gruvbox-Light` |
 | `LOCALE_ARCHIVE_2_27` | `/nix/store/74g27837bah0k2dg4h8l69fs14ly2b6s-glibc-locales-2.44-57/lib/locale/locale-archive` |

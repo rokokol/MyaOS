@@ -212,7 +212,7 @@ TOOLS = [
     {
         "name": "search_docs",
         "description": (
-            "Search the current huix system configuration in its documentation: hosts, options, services "
+            "Search the current MyaOS configuration in its documentation: hosts, options, services "
             "and how they fit together. The index is a snapshot, not live host state. "
             "Offline and read-only. Returns page paths, headings, snippets and links"
         ),
@@ -307,7 +307,7 @@ def serve(index, root, stream):
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(description="The documentation of huix over MCP, offline and read-only")
+    parser = argparse.ArgumentParser(description="The MyaOS documentation over MCP, offline and read-only")
     parser.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent), type=Path)
     parser.add_argument("--corpus", type=Path, help="A corpus directory other than the one of this repository")
     parser.add_argument("--search", help="Search once and print the answer, instead of serving MCP")

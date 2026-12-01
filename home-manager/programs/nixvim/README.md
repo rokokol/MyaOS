@@ -1,6 +1,6 @@
 # Nixvim
 
-[![huix](https://img.shields.io/badge/huix-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../../README.md)
+[![MyaOS](https://img.shields.io/badge/MyaOS-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../../../README.md)
 [![programs](https://img.shields.io/badge/programs-programs-7E57C2?style=for-the-badge)](../README.md)
 
 Nixvim is my own self-made distribution of Neovim, used as a universal text editor. It navigates a project, formats, drives Git and shows media without leaving the editor

@@ -460,10 +460,18 @@ class HomepageTest(unittest.TestCase):
     def test_github_link_uses_the_shared_accessible_icon(self):
         repo = Path(__file__).parents[2]
         home = docs.home_page(repo, "test")
-        self.assertIn('aria-label="huix on GitHub"', home)
+        self.assertIn('aria-label="MyaOS on GitHub"', home)
         self.assertIn('class="github-icon"', home)
         self.assertIn('class="github-icon"', docs.SHELL)
         self.assertTrue((repo / "site/assets/github.svg").is_file())
+
+    def test_the_home_references_the_project_mark(self):
+        repo = Path(__file__).parents[2]
+        mark = "assets/myaos-mark.svg"
+        home = docs.home_page(repo, "test")
+        self.assertIn(f'<link rel="icon" type="image/svg+xml" href="{mark}">', home)
+        self.assertIn(f'<img src="{mark}"', home)
+        self.assertTrue((repo / mark).is_file())
 
     def test_home_comes_from_the_site_source(self):
         with tempfile.TemporaryDirectory() as temporary:

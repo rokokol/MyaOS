@@ -240,7 +240,7 @@ body {
 .hero-orbit { position: absolute; width: 290px; height: 290px; border: 1px dashed var(--ddlc-line-live); border-radius: 50%; }
 .orbit-two { width: 390px; height: 390px; opacity: .55; }
 .hero-center { z-index: 1; width: 188px; height: 188px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--ddlc-line); border-radius: 50%; background: var(--ddlc-ground); box-shadow: 0 12px 35px var(--ddlc-cloud); }
-.hero-center span { color: var(--ddlc-accent); font-size: 40px; line-height: 1; }
+.hero-center img { display: block; margin-bottom: 4px; }
 .hero-center strong { font-size: 36px; letter-spacing: -.06em; }
 .hero-center small { color: var(--ddlc-muted); font-size: 11px; }
 .hero-tag { position: absolute; z-index: 2; padding: 10px 14px; border: 1px solid var(--ddlc-line); border-radius: 8px; background: var(--ddlc-ground); font-size: 13px; font-weight: 800; box-shadow: 0 5px 0 var(--ddlc-board); }

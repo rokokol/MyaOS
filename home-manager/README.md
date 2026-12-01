@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="../assets/laptop-wallpaper.png" alt="the laptop wallpaper" width="380"/>
-
 <em>everything that makes the desktop good lives here</em>
 
 </div>
 
 # The Home Manager layer
 
-[![huix](https://img.shields.io/badge/huix-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../README.md)
+[![MyaOS](https://img.shields.io/badge/MyaOS-up-222222?style=for-the-badge&logo=nixos&logoColor=white)](../README.md)
 [![hyprland](https://img.shields.io/badge/hyprland-desktop-00AAAE?style=for-the-badge&logo=hyprland&logoColor=white)](desktop/hyprland/README.md)
 [![programs](https://img.shields.io/badge/programs-programs-7E57C2?style=for-the-badge)](programs/README.md)
 [![nixvim](https://img.shields.io/badge/nixvim-neovim-019733?style=for-the-badge&logo=neovim&logoColor=white)](programs/nixvim/README.md)

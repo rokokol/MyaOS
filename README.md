@@ -4,7 +4,7 @@
 
 # MyaOS
 
-**My NixOS flake: a desktop with NVIDIA and CUDA, a laptop on Hyprland and a home server without a screen** （´ω｀♡%）
+**My NixOS flake for workstations and a home server** （´ω｀♡%）
 
 ![NixOS](https://img.shields.io/badge/NixOS-system-5277C3?style=flat&logo=nixos&logoColor=white)
 ![Nix](https://img.shields.io/badge/Nix-flakes-7EBAE4?style=flat&logo=nixos&logoColor=white)

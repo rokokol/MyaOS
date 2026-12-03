@@ -12,6 +12,7 @@
     kdenlive.enable = true;
     rea.enable = true;
     kinship-research.enable = true;
+    mcp-thing.enable = true;
 
     btop.withCuda = true;
 

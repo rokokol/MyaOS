@@ -1064,6 +1064,22 @@
         "type": "github"
       }
     },
+    "mcp-thing": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796299920,
+        "narHash": "sha256-9uV1LY3RF9UPV/NLOJ0Cu1JIHyQbAO7gMBECvBAiqBc=",
+        "owner": "rokokol",
+        "repo": "mcp-thing",
+        "rev": "ec8f3b777c3cc3ec0e1a61720ab17303bdff25ac",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rokokol",
+        "repo": "mcp-thing",
+        "type": "github"
+      }
+    },
     "molvai": {
       "inputs": {
         "nixpkgs": [
@@ -1576,6 +1592,7 @@
         "hyprland-screen-shader": "hyprland-screen-shader",
         "kdenlive-mcp": "kdenlive-mcp",
         "mail-skill": "mail-skill",
+        "mcp-thing": "mcp-thing",
         "molvai": "molvai",
         "nix-flatpak": "nix-flatpak",
         "nixified-ai": "nixified-ai",

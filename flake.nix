@@ -147,6 +147,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # The client extension and its watcher; the server runs elsewhere
+    mcp-thing = {
+      url = "github:rokokol/mcp-thing";
+      flake = false;
+    };
+
     kdenlive-mcp = {
       url = "github:crom-org/kdenlive-mcp-plus";
       flake = false;

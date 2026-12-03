@@ -12,5 +12,6 @@
   config = lib.mkIf config.rokokol.pi.enable {
     sops.secrets."openrouter-pi-key".owner = rokokolName;
     sops.secrets."opencode-go-pi-key".owner = rokokolName;
+    sops.secrets."mcp-thing-pi-token".owner = rokokolName;
   };
 }

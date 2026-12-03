@@ -16,6 +16,8 @@ Shared registries let each agent use tools without an import of another agent's 
 
 ## [`home-manager/programs/agents/huix-docs.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/agents/huix-docs.nix)
 
+## [`home-manager/programs/agents/mcp-thing.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/agents/mcp-thing.nix)
+
 ## [`home-manager/programs/agents/skills.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/agents/skills.nix)
 
 The skills of the flake's skill-NAME inputs, each handed to the agents as NAME, for every home

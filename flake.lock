@@ -1067,11 +1067,11 @@
     "mcp-thing": {
       "flake": false,
       "locked": {
-        "lastModified": 1796299920,
-        "narHash": "sha256-9uV1LY3RF9UPV/NLOJ0Cu1JIHyQbAO7gMBECvBAiqBc=",
+        "lastModified": 1796335514,
+        "narHash": "sha256-NbAxoRJjgIsfqVC47lu9Hwj/mbjmcHNy+XLIffiSVO8=",
         "owner": "rokokol",
         "repo": "mcp-thing",
-        "rev": "ec8f3b777c3cc3ec0e1a61720ab17303bdff25ac",
+        "rev": "6d303b5854dff425eb9f52991ac77b265e9165e5",
         "type": "github"
       },
       "original": {

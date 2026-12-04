@@ -10,7 +10,7 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 
 | Option | nixos-laptop | nixos-pc | nixos-station | Description |
 | --- | --- | --- | --- | --- |
-| `rokokol.forgejo.backup.dumpDir` | — | — | `/srv/backup/forgejo-dump` | Directory of the nightly dump, which the station's restic backup reads. The dump holds the whole forge in one archive, so it costs its size on every snapshot, and the four that the policy keeps cost that much again |
+| `rokokol.forgejo.backup.dumpDir` | — | — | `/srv/backup/forgejo-dump` | Directory of the nightly dump, which the station's restic backup reads. The dump holds the whole forge in one archive, so it costs its size on every snapshot the policy keeps |
 | `rokokol.forgejo.backup.mountPoint` | — | — | `/srv/backup` | Mountpoint of the filesystem that holds the dump; the nightly dump does not run without it |
 | `rokokol.forgejo.cli` | — | — | — | The forgejo command line for this instance, to run as the forgejo user |
 | `rokokol.forgejo.enable` | no | no | yes | Whether to enable the Forgejo forge. |

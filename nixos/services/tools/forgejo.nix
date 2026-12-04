@@ -63,8 +63,7 @@ in
         example = "/srv/backup/forgejo-dump";
         description = ''
           Directory of the nightly dump, which the station's restic backup reads. The dump holds
-          the whole forge in one archive, so it costs its size on every snapshot, and the four
-          that the policy keeps cost that much again
+          the whole forge in one archive, so it costs its size on every snapshot the policy keeps
         '';
       };
     };
@@ -96,10 +95,9 @@ in
       dump = {
         enable = true;
         backupDir = cfg.backup.dumpDir;
-        # Three days, not the module's four weeks: at a gigabyte a dump that would fill the
-        # volume, and two days would still lose the archive after two failed nights
-        age = "3d";
-        interval = "02:45";
+        # One dump a night, and two days of them: a dump is 2G, restic keeps three daily
+        # snapshots of the same archive, so a third copy on disk only duplicates what it holds
+        age = "2d";
       };
 
       settings = {
@@ -236,5 +234,10 @@ in
     services.restic.backups.station.paths = [ cfg.backup.dumpDir ];
     systemd.services.restic-backups-station.requires = [ "forgejo-dump.service" ];
     systemd.services.restic-backups-station.after = [ "forgejo-dump.service" ];
+    # One dump a night: a finished oneshot is inactive again, so the module's timer and restic's
+    # `requires` together made two archives a night, one at 02:45 and one pulled in before the
+    # 03:30 backup. Restic is the only consumer, so its requirement stays the trigger and the
+    # timer goes, which leaves one archive a night, taken right before the backup reads it
+    systemd.timers.forgejo-dump.wantedBy = lib.mkForce [ ];
   };
 }

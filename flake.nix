@@ -201,6 +201,11 @@
       flake = false;
     };
 
+    openai-skills = {
+      url = "github:openai/skills";
+      flake = false;
+    };
+
     anatomy = {
       url = "github:wheresryan22/anatomy";
       flake = false;

@@ -30,7 +30,7 @@ Session variables
 
 | Variable | Value |
 | --- | --- |
-| `CHROME_PATH` | `/nix/store/pjs3c3z4kln7b54665zs78qg76qb6v44-chromium-158.0.8127.88/bin/chromium` |
+| `CHROME_PATH` | `/nix/store/z1vn0iz2j8m70psjnr1g1ha570n9dh8y-chromium-158.0.8127.107/bin/chromium` |
 | `COLOR_SCHEME_KEY` | `/org/gnome/desktop/interface/color-scheme` |
 | `CONTRIB_HOME` | `/home/rokokol/.local/share/pi-shared/skill-state/contributing` |
 | `DARK_SCHEME` | `prefer-dark` |

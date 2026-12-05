@@ -1653,6 +1653,7 @@
         "virtual-media-devices": "virtual-media-devices",
         "which-key-nvim": "which-key-nvim",
         "wl-clipboard-rs": "wl-clipboard-rs",
+        "yazi-source": "yazi-source",
         "zen-browser": "zen-browser"
       }
     },
@@ -2335,6 +2336,23 @@
       "original": {
         "owner": "hyprwm",
         "repo": "xdg-desktop-portal-hyprland",
+        "type": "github"
+      }
+    },
+    "yazi-source": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796286825,
+        "narHash": "sha256-B0lZXA34LtU5XfFpW4onrgrBeo+elSD57r2fEUuZUt0=",
+        "owner": "sxyazi",
+        "repo": "yazi",
+        "rev": "7edd4cc24198dca17c6aae3562c106909e32943a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sxyazi",
+        "repo": "yazi",
+        "rev": "7edd4cc24198dca17c6aae3562c106909e32943a",
         "type": "github"
       }
     },

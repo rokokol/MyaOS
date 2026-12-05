@@ -59,7 +59,7 @@ local function fold(st, cands, times, layer)
 
 			local on = {}
 			for i = 1, times + 1 do
-				on[i] = members[1].on[i]
+				on[i] = key_str(members[1].on[i])
 			end
 			rows[#rows + 1] = { on = on, run = "plugin which-fold " .. st.last, desc = name or "+" .. #members }
 		end
@@ -90,9 +90,12 @@ local function entry(st, job)
 		return
 	end
 
-	local opt = fold(st, group.cands, group.times, group.layer)
-	opt.layer, opt.times, opt.silent = group.layer, group.times, st.event.silent == true
-	ya.emit("which:activate", opt)
+	ya.emit("which:activate", {
+		cands = fold(st, group.cands, group.times, group.layer),
+		layer = group.layer,
+		times = group.times,
+		silent = st.event.silent == true,
+	})
 end
 
 return { setup = setup, entry = entry }

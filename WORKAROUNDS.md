@@ -162,18 +162,28 @@ tar -xOf "$(nix eval --raw .#nixosConfigurations.nixos-laptop.pkgs.blueman.src)"
 
 ---
 
+## yazi builds from a fixed upstream commit
+
+**Where:** `yazi-source` in `flake.nix` and `flake.lock`, built with the upstream recipe in `overlays/yazi.nix`
+
+**Symptom it prevents:** the nixpkgs release cannot accept which-fold's generated rows in `ind-which-activate`
+
+**Removal check:** when the nixpkgs release includes [sxyazi/yazi#4536](https://github.com/sxyazi/yazi/pull/4536), restore `prev.yazi-unwrapped` as the base in the overlay. Keep the patches that still apply and check `Space`, `Space x s`, and `о` on the Russian layout before you remove the pin
+
+---
+
 ## yazi takes a langmap
 
 **Where:** `patches/yazi-langmap.patch`, applied by `overlays/yazi.nix` to `yazi-unwrapped` on every host, for the `keymap.langmap` that `home-manager/programs/yazi/keymap.nix` builds from `lib/ru-layout.nix`
 
 **Symptom it prevents:** with the Russian layout on, no binding answers: yazi matches a key by the character it types, so `j` arrives as `о`. That holds for plugin menus too, such as the drive list of mount.yazi
 
-**Why this works:** the patch adds a `[langmap]` table to `keymap.toml`, the way vim's `langmap` option works. A key an input field did not take is moved through the table before any keymap, the which popup or a plugin menu sees it. Shift follows the character, so `Й` becomes `Q` and `Ж` becomes `:`. The cost: yazi is built from source whenever nixpkgs moves it, because a patched package is in no binary cache
+**Why this works:** the patch adds a `[langmap]` table to `keymap.toml`, the way vim's `langmap` option works. A key an input field did not take is moved through the table before any keymap, the which popup or a plugin menu sees it. Shift follows the character, so `Й` becomes `Q` and `Ж` becomes `:`. The patch requires a source build
 
-**Removal check:** look for the table in yazi as nixpkgs ships it
+**Removal check:** look for the table in the unpatched source
 
 ```sh
-grep -c 'langmap' "$(nix eval --raw .#nixosConfigurations.nixos-laptop.pkgs.yazi-unwrapped.srcs.code_src)/yazi-config/src/keymap/keymap.rs"
+grep -c 'langmap' "$(nix eval --raw .#nixosConfigurations.nixos-laptop.pkgs.yazi-unwrapped.src)/yazi-config/src/keymap/keymap.rs"
 ```
 
 `0` -> keep the patch. Anything else -> yazi carries a langmap itself; drop the patch and the overlay line, match the option's shape against `keymap.nix`, then press `о` and `Space ф` in the Russian layout
@@ -204,23 +214,15 @@ grep -c 'hidden' "$(nix build --no-link --print-out-paths .#nixosConfigurations.
 
 ---
 
-## yazi builds chords from Lua tables
+## yazi accepts generated chords in a nested which popup
 
-**Where:** `patches/yazi-chord-tables.patch`, applied by `overlays/yazi.nix` to `yazi-unwrapped` on every host after the langmap patch, for the `which-delay` and `which-fold` plugins in `home-manager/programs/yazi/plugins/`
+**Where:** `patches/yazi-chord-tables.patch`, applied by `overlays/yazi.nix` for the local which-fold plugin
 
-**Symptom it prevents:** on 26.9.1 neither plugin works. which-delay hides the popup and cannot show it again, because `ya.emit()` refuses the chords of `cx.which.cands` (`unsupported value included`). which-fold returns its group rows as tables, the core refuses them, and the leader key is lost
+**Symptom it prevents:** `Space x` opens no group with an "As root" row. The upstream hook can convert generated rows at the first key. But `ya.emit()` uses the generic action parser when a group opens a nested popup
 
-**Why this works:** the patch carries sxyazi/yazi#4391, merged after 26.9.1, and the three commits of branch `chord-from-lua` of the yazi clone. A chord now comes from a Lua table whose keys are strings or `Key` tables, through `ya.emit()` too, and reusing a chord or an action in Lua no longer destroys it. The patch is `git diff` between the langmap commit and the head of branch `huix-26.9.1`, which stacks the same commits on the release
+**Why this works:** the patch passes `which:activate` with a `cands` table to the same parser as the hook. Other `ya.emit()` calls keep the generic parser
 
-**Removal check:** look for the conversion in yazi as nixpkgs ships it
-
-```sh
-grep -c 'seq_from_lua' "$(nix eval --raw .#nixosConfigurations.nixos-laptop.pkgs.yazi-unwrapped.srcs.code_src)/yazi-config/src/keymap/key.rs"
-```
-
-`0` -> keep the patch. Anything else -> yazi converts tables itself; drop the patch and the overlay line, then press `Space`, wait for the popup and open a group. When the conversion lands under another name, rewrite the check to look for it
-
-**Upstream:** [sxyazi/yazi#4442](https://github.com/sxyazi/yazi/pull/4442), open; the design comes from [sxyazi/yazi#3774](https://github.com/sxyazi/yazi/issues/3774)
+**Removal check:** build without the patch and press `Space x`. The menu must show "As root", and `s` must open its actions. The stock `ya.which()` menus must still work
 
 ---
 
@@ -241,7 +243,7 @@ nix eval --raw .#nixosConfigurations.nixos-laptop.pkgs.yaziPlugins.which-fold.ve
 
 An error -> keep the local copy. A version -> take the package in `keymap.nix` in place of `ownPlugin`, delete the directory, and check that the setup options did not change
 
-**Upstream:** which-delay is in open PR [yazi-rs/plugins#249](https://github.com/yazi-rs/plugins/pull/249); which-fold follows once the core change above is released
+**Upstream:** which-delay is in open PR [yazi-rs/plugins#249](https://github.com/yazi-rs/plugins/pull/249); which-fold uses the dynamic candidate API from [sxyazi/yazi#4536](https://github.com/sxyazi/yazi/pull/4536)
 
 ---
 

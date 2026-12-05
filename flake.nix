@@ -83,6 +83,11 @@
       flake = false;
     };
 
+    yazi-source = {
+      url = "github:sxyazi/yazi/7edd4cc24198dca17c6aae3562c106909e32943a";
+      flake = false;
+    };
+
     archive-mount-yazi = {
       url = "github:rokokol/archive-mount.yazi";
       inputs.nixpkgs.follows = "nixpkgs";

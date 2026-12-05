@@ -270,8 +270,8 @@ local function kind(job)
 		return "pdf"
 	end
 	-- An archive is whatever yazi previews as one, so the list of their types stays yazi's
-	for _, v in pairs(rt.plugin.previewers:match { file = job.file, mime = job.mime }) do
-		return v.name == "archive" and "archive" or nil
+	for v in rt.plugin.previewers:match { file = job.file, mime = job.mime } do
+		return v.run.name == "archive" and "archive" or nil
 	end
 end
 
@@ -458,9 +458,10 @@ function M:spot(job)
 	local top = job.mime:match("^[^/]+")
 	local path = job.file.path and tostring(job.file.path)
 	if DELEGATED[top] or not path then
-		for _, v in pairs(rt.plugin.spotters:match { file = job.file, mime = job.mime }) do
-			if v.name ~= "info" then
-				return require(v.name):spot(job)
+		for v in rt.plugin.spotters:match { file = job.file, mime = job.mime } do
+			local name = v.run.name
+			if name ~= "info" then
+				return require(name):spot(job)
 			end
 		end
 		return
@@ -485,9 +486,10 @@ local function is_video(job) return job.mime:match("^video/") ~= nil end
 -- The previewer yazi would pick for an image, which knows how to turn it into a picture: image
 -- for the common formats, magick and svg for the rest
 local function picture_plugin(job)
-	for _, v in pairs(rt.plugin.previewers:match { file = job.file, mime = job.mime }) do
-		if v.name ~= "info" then
-			return v.name
+	for v in rt.plugin.previewers:match { file = job.file, mime = job.mime } do
+		local name = v.run.name
+		if name ~= "info" then
+			return name
 		end
 	end
 end

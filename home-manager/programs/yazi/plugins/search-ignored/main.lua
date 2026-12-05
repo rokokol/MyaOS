@@ -21,7 +21,7 @@ function M:entry(job)
 	if not via then
 		return ya.notify { title = "Search", content = "Unknown action: " .. tostring(action), level = "error", timeout = 5 }
 	end
-	ya.emit("search", { via = via, args = self.ignored and "--no-ignore-vcs" or "" })
+	ya.emit("plugin", { via, self.ignored and "--args=--no-ignore-vcs" or "" })
 end
 
 return M

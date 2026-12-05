@@ -3,6 +3,7 @@
   lib,
   pkgs,
   osConfig,
+  inputs,
   huixDir,
   ruLayout,
   whichKeyDelay,
@@ -138,6 +139,11 @@ let
 in
 {
   programs.yazi = {
+    vfs.rga.default = {
+      kind = "view";
+      run = "rga";
+    };
+
     extraPackages =
       with pkgs;
       # rga reads media through ffmpeg, and the full ffmpeg brings SDL with its audio and
@@ -175,6 +181,23 @@ in
           setup = true;
           settings = { inherit groups; };
         };
+        # Reuse the stock search view. Its rga variant can also read PDF and office files
+        rga = pkgs.writeTextDir "main.lua" (
+          builtins.replaceStrings
+            [
+              ''"rg"''
+              ''"Rg"''
+              "`rg`"
+              "th.rg.title"
+            ]
+            [
+              ''"rga"''
+              ''"Rga"''
+              "`rga`"
+              ''"Search via rga:"''
+            ]
+            (builtins.readFile "${inputs.yazi-source}/yazi-plugin/preset/plugins/rg.lua")
+        );
       }
       // lib.optionalAttrs snapshots { inherit (pkgs.yaziPlugins) time-travel; }
       // lib.optionalAttrs workstation {

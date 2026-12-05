@@ -1,5 +1,4 @@
 diff --git a/yazi-config/src/keymap/key.rs b/yazi-config/src/keymap/key.rs
-index e3685af..024346a 100644
 --- a/yazi-config/src/keymap/key.rs
 +++ b/yazi-config/src/keymap/key.rs
 @@ -1,6 +1,7 @@
@@ -9,7 +8,7 @@ index e3685af..024346a 100644
 +use hashbrown::HashMap;
  use mlua::{IntoLua, Lua, LuaSerdeExt, Value};
  use serde::{Deserialize, Serialize};
- use yazi_shim::mlua::SER_OPT;
+ use yazi_shim::{CompactString, mlua::SER_OPT};
 @@ -29,6 +30,17 @@ impl Key {
  			None
  		}
@@ -27,7 +26,7 @@ index e3685af..024346a 100644
 +	}
  }
  
- impl From<KeyEvent> for Key {
+ impl TryFrom<KeyEvent> for Key {
 diff --git a/yazi-config/src/keymap/keymap.rs b/yazi-config/src/keymap/keymap.rs
 index 451c43e..82f3e9e 100644
 --- a/yazi-config/src/keymap/keymap.rs
@@ -89,15 +88,17 @@ index eda8e77..e7b9acb 100644
 -yazi_macro::mod_flat!(chord chord_arc chords ids key keymap section);
 +yazi_macro::mod_flat!(chord chord_arc chords ids key keymap langmap section);
 diff --git a/yazi-fm/src/router.rs b/yazi-fm/src/router.rs
-index 96ca463..5a41635 100644
 --- a/yazi-fm/src/router.rs
 +++ b/yazi-fm/src/router.rs
-@@ -30,7 +30,7 @@ impl<'a> Router<'a> {
+@@ -30,7 +30,10 @@ impl<'a> Router<'a> {
  		}
  
  		let layer = core.layer();
--		let key = Key::from(key);
-+		let key = KEYMAP.translate(Key::from(key));
+-		let Ok(key) = Key::try_from(key) else { return Ok(false) };
++		let key = KEYMAP.translate(match Key::try_from(key) {
++			Ok(key) => key,
++			Err(()) => return Ok(false),
++		});
  		Ok(match layer {
  			L::Null | L::App | L::Notify => unreachable!(),
  			L::Mgr | L::Tasks | L::Spot | L::Pick | L::Input | L::Confirm => {

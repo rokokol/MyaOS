@@ -20,7 +20,7 @@ require("zoxide"):setup { update_db = true }
 do
 	local rules = km.mgr.rules
 	local seen, doomed = {}, {}
-	for _, chord in pairs(rules:match()) do
+	for chord in rules:match() do
 		local keys = {}
 		for i, key in ipairs(chord.on) do
 			keys[i] = ya.json_encode(key)

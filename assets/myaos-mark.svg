@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">MyaOS</title>
   <metadata>DDLC colors from ddlc-themes at 6e5be5d655bb7f53037233c184e7fbd076b80727</metadata>
-  <path fill="#222222" d="M8 0h48l8 8v48l-8 8H8l-8-8V8z"/>
-  <path fill="#FFBDE1" d="M10 15l5-5 17 17 17-17 5 5v38H43V29L32 40 21 29v24H10z"/>
-  <path fill="#72D0FA" d="M28 46h8v7h-8z"/>
+  <rect width="64" height="64" rx="20" fill="#361B39"/>
+  <path fill="#FFFFFF" transform="translate(9.6 10.65) scale(.7)" d="M4 20Q4 17 7 15L12 12Q15 10 18 13L30 26Q32 28 34 25L47 8Q50 4 54 7L57 10Q60 12 60 17V50Q60 55 55 55H53Q49 55 49 51V30Q49 28 47 30L36 42Q32 47 28 42L17 31Q15 29 15 32V50Q15 55 10 55H9Q4 55 4 50Z"/>
 </svg>

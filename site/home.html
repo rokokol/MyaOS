@@ -24,7 +24,7 @@
 <canvas class="cloud" aria-hidden="true"></canvas>
 <header class="home-bar">
   <nav class="home-nav" aria-label="Main navigation">
-    <a class="home-brand" href="index.html">__PROJECT__ <span>✦ a system of my own</span></a>
+    <a class="home-brand" href="index.html"><img src="assets/__MARK__" alt="" width="34" height="34">__PROJECT__</a>
     <a href="#story">Story</a>
     <a href="#family">Projects</a>
     <a href="docs.html">Documentation</a>
@@ -35,30 +35,18 @@
   </nav>
 </header>
 <main>
-  <section class="home-hero home-wrap">
-    <div class="hero-copy">
-      <p class="home-eyebrow">A PERSONAL NIXOS CONFIGURATION <span>✦</span></p>
-      <h1>A system<br>of my <em>own</em></h1>
-      <p class="hero-lead">My PC, laptop and home station live in one Nix flake. It began as an experiment and became the system I use every day</p>
-      <div class="hero-actions"><a class="home-button primary" href="docs.html">Explore the docs →</a><a class="home-button" href="__REPO__">View on GitHub ↗</a></div>
-      <p class="hero-note">NixOS · Home Manager · Hyprland · a little DDLC</p>
-    </div>
-    <figure class="hero-panel">
-      <div class="hero-visual">
-        <span class="hero-panel-label" aria-hidden="true">NIX FLAKE</span>
-        <div class="hero-emblem"><img src="assets/__MARK__" alt="__PROJECT__" width="176" height="176"></div>
+  <section class="home-hero">
+    <div class="home-wrap">
+      <p class="home-eyebrow">A personal NixOS configuration</p>
+      <h1>__PROJECT__</h1>
+      <div class="hero-intro">
+        <p>One flake for my work PC, laptop and home server</p>
+        <a href="docs.html">Explore the system →</a>
       </div>
-      <figcaption>
-        <ul class="hero-hosts" aria-label="__PROJECT__ hosts">
-          <li>Work PC</li>
-          <li>Laptop</li>
-          <li>Home server</li>
-        </ul>
-      </figcaption>
-    </figure>
+    </div>
   </section>
   <section class="home-section home-wrap" id="story">
-    <div class="section-heading"><p class="home-eyebrow">HOW IT STARTED</p><h2>From frustration<br>to <em>declarative</em></h2><p>This was not love at first boot</p></div>
+    <div class="section-heading"><p class="home-eyebrow">HOW IT STARTED</p><h2>Two computers, then a home server</h2></div>
     <div class="story-grid">
       <article class="story-card"><span class="story-number">01 / THE NAME</span><h3>A small experiment</h3><p>I tried NixOS and did not like it at first. I got angry and named the repository "huix", after a Russian swear word</p></article>
       <article class="story-card"><span class="story-number">02 / THE IDEA</span><h3>One place to describe it</h3><p>The idea of a declarative system drew me in. Packages, settings and services could live together in one directory, while the system stayed clean</p></article>

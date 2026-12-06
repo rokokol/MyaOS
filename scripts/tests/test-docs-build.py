@@ -451,10 +451,10 @@ class HomepageTest(unittest.TestCase):
         self.assertTrue(any("ddlc-inform" in classes and "related" in classes for _, classes in page.classes))
         self.assertTrue(any("project-card" in classes and "ddlc-snap" in classes for _, classes in page.classes))
 
-    def test_the_hero_groups_the_hosts_in_the_figure_caption(self):
+    def test_the_home_introduces_the_project_by_name(self):
         repo = Path(__file__).parents[2]
         home = docs.home_page(repo, "test")
-        self.assertRegex(home, r"(?s)<figcaption[^>]*>\s*<ul[^>]*>.*?</ul>\s*</figcaption>")
+        self.assertRegex(home, rf"<h1[^>]*>\s*{docs.PROJECT}\s*</h1>")
 
     def test_both_page_types_have_the_pointer_cloud(self):
         repo = Path(__file__).parents[2]

@@ -123,7 +123,10 @@ in
       telegram.threadId = config.rokokol.mya-agent.hermes.reportsTopic;
     };
     prometheus.enable = true;
-    obsidian-thing.enable = true;
+    obsidian-thing = {
+      enable = true;
+      background = true;
+    };
     grafana.enable = true;
     pushgateway.enable = true;
     forgejo = {

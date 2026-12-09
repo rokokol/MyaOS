@@ -21,51 +21,33 @@ LIMITS = POLICY["definitions"]["limits"]
 
 
 def check_formulas(root):
-    for uid in ("station-cpu-hot", "station-disk-hot", "station-disk-forecast", "station-disk-full"):
+    retired = {f"{host}-disk-forecast" for host in ("station", "mail", "vpn")}
+    assert retired.isdisjoint(RULES)
+    assert retired <= {rule["uid"] for rule in POLICY["provisioning"]["rules"]["deleteRules"]}
+    for uid in ("station-cpu-hot", "station-disk-hot", "station-disk-full"):
         assert RULES[uid]["dashboard"] == POLICY["station"], uid
     for uid in ("smart-health", "smart-sectors-new", "smart-sectors-pending", "nvme-media-new", "nvme-critical", "btrfs-errors-new"):
         assert RULES[uid]["dashboard"] == "{{ $labels.host }}", uid
-    # promtool evaluates every rule of a group for every case at every step, and a case spans a
-    # week, so each rule gets its own group and its own specification
     cases = {uid: [] for uid in RULES}
 
-    # A week case samples every half hour and looks at its last sample, because Prometheus drops
-    # a series five minutes after one. The other cases need a handful of samples, and promtool
-    # evaluates a rule at each step of the longest window in the case, so those stop at an hour
-    def case(name, rule, series, expected, week=True, every=None, at=None):
+    def case(name, rule, series, expected, every="10m"):
         cases[rule].append({
             "name": name,
-            "interval": every or ("30m" if week else "10m"),
+            "interval": every,
             "input_series": [{"series": metric, "values": values} for metric, values in series.items()],
             "promql_expr_test": [{
                 "expr": f"count(({RULES[rule]['expr']}) > 0) or vector(0)",
-                "eval_time": at or ("7d23h30m" if week else "1h"),
+                "eval_time": "1h",
                 "exp_samples": [{"labels": "{}", "value": expected}],
             }],
         })
 
-    # A week of half-hour samples, which is coarser than any real source and still exercises
-    # the whole window, keeps each of these cases to the cost of one forecast
     for prefix in ("mail", "vpn"):
         metric = f'{prefix}_disk_used_ratio{{job="{prefix}",instance="fixture"}}'
         push = f'push_time_seconds{{job="{prefix}",instance="fixture"}}'
-        fresh = {push: "0+1800x575"}
-        case(f"{prefix}: rising disk fills within a week", f"{prefix}-disk-forecast",
-             {metric: "0.4+0.002x575", **fresh}, 1)
-        case(f"{prefix}: a flat disk does not fill", f"{prefix}-disk-forecast",
-             {metric: "0.5+0x575", **fresh}, 0)
-        case(f"{prefix}: one jump followed by a plateau does not predict a full disk",
-             f"{prefix}-disk-forecast", {metric: "0.45+0x191 0.75+0x383", **fresh}, 0)
-        case(f"{prefix}: stale pushes cannot forecast", f"{prefix}-disk-forecast",
-             {metric: "0.4+0.002x575", push: "0+0x575"}, 0)
-        case(f"{prefix}: a day of history cannot forecast", f"{prefix}-disk-forecast",
-             {metric: "0.4+0.002x144", push: "0+600x144"}, 0, week=False)
-        # Present at both ends of the week and rising, but sampled a few times a day: two points
-        # fit any line, so the forecast must wait for a real history
-        case(f"{prefix}: a sparse history cannot forecast", f"{prefix}-disk-forecast",
-             {metric: "0.4+0.002x168", push: "0+3600x168"}, 0, every="1h", at="7d")
+        fresh = {push: "0+600x6"}
         case(f"{prefix}: the node reports its own full disk, not Grafana", "station-disk-full",
-             {metric: "1+0x6", **fresh}, 0, week=False)
+             {metric: "1+0x6", **fresh}, 0)
 
         # The pushed counters grow by the same clock, so their ratio is the machine's own share of
         # the time it has had. A stale push cannot raise one, and neither can a node that has
@@ -78,16 +60,16 @@ def check_formulas(root):
             seconds = 600
             case(f"{prefix}: CPU threshold {high}", f"{prefix}-cpu-high",
                  {busy: f"0+{round(seconds * busy_share)}x6", total: f"0+{seconds}x6", **fresh},
-                 int(high), week=False)
+                 int(high))
             used = LIMITS["memoryUsed"] + (0.05 if high else -0.05)
             case(f"{prefix}: memory threshold {high}", f"{prefix}-memory-high",
-                 {memory: f"{used}+0x6", **fresh}, int(high), week=False)
+                 {memory: f"{used}+0x6", **fresh}, int(high))
         case(f"{prefix}: a stale push cannot raise CPU", f"{prefix}-cpu-high",
-             {busy: "0+570x6", total: "0+600x6", push: "-86400+0x6"}, 0, week=False)
+             {busy: "0+570x6", total: "0+600x6", push: "-86400+0x6"}, 0)
         case(f"{prefix}: a stale push cannot raise memory", f"{prefix}-memory-high",
-             {memory: "0.99+0x6", push: "-86400+0x6"}, 0, week=False)
+             {memory: "0.99+0x6", push: "-86400+0x6"}, 0)
         case(f"{prefix}: one push cannot measure CPU", f"{prefix}-cpu-high",
-             {busy: "570", total: "600", **fresh}, 0, week=False)
+             {busy: "570", total: "600", **fresh}, 0)
 
     provider = 'model_price_endpoint_available{model="fixture/model",provider="fixture/fp8"}'
     configured = 'model_price_route_configured{model="fixture/model",provider="fixture/fp8"}'
@@ -96,89 +78,84 @@ def check_formulas(root):
     fresh = {collection: "0+600x6"}
     stale = {collection: "-3601+0x6"}
     routes = {configured: "1+0x6"}
-    case("a missing configured endpoint alerts", "model-provider-missing", {provider: "0+0x6", **routes, **fresh}, 1, week=False)
-    case("an available endpoint does not alert", "model-provider-missing", {provider: "1+0x6", **routes, **fresh}, 0, week=False)
-    case("a fetch failure keeps the last absence", "model-provider-missing", {provider: "0+0x2 _ _ _ _", **routes, **fresh}, 1, week=False)
-    case("a restored endpoint clears the alert", "model-provider-missing", {provider: "0+0x3 1+0x2", **routes, **fresh}, 0, week=False)
-    case("a removed route clears the alert", "model-provider-missing", {provider: "0+0x6", **fresh}, 0, week=False)
-    case("a stale snapshot cannot prove endpoint absence", "model-provider-missing", {provider: "0+0x6", **routes, **stale}, 0, week=False)
-    case("a failed model request alerts separately", "model-price-fetch-failed", {fetched: "0+0x6", **fresh}, 1, week=False)
-    case("a successful model request clears its alert", "model-price-fetch-failed", {fetched: "1+0x6", **fresh}, 0, week=False)
-    case("a stale snapshot cannot prove fetch failure", "model-price-fetch-failed", {fetched: "0+0x6", **stale}, 0, week=False)
-    case("an absent collector alerts", "model-price-collector-stale", {}, 1, week=False)
-    case("a fresh collector does not alert", "model-price-collector-stale", {collection: "0+600x6"}, 0, week=False)
-    case("a stale collector alerts", "model-price-collector-stale", {collection: "-3601+0x6"}, 1, week=False)
+    case("a missing configured endpoint alerts", "model-provider-missing", {provider: "0+0x6", **routes, **fresh}, 1)
+    case("an available endpoint does not alert", "model-provider-missing", {provider: "1+0x6", **routes, **fresh}, 0)
+    case("a fetch failure keeps the last absence", "model-provider-missing", {provider: "0+0x2 _ _ _ _", **routes, **fresh}, 1)
+    case("a restored endpoint clears the alert", "model-provider-missing", {provider: "0+0x3 1+0x2", **routes, **fresh}, 0)
+    case("a removed route clears the alert", "model-provider-missing", {provider: "0+0x6", **fresh}, 0)
+    case("a stale snapshot cannot prove endpoint absence", "model-provider-missing", {provider: "0+0x6", **routes, **stale}, 0)
+    case("a failed model request alerts separately", "model-price-fetch-failed", {fetched: "0+0x6", **fresh}, 1)
+    case("a successful model request clears its alert", "model-price-fetch-failed", {fetched: "1+0x6", **fresh}, 0)
+    case("a stale snapshot cannot prove fetch failure", "model-price-fetch-failed", {fetched: "0+0x6", **stale}, 0)
+    case("an absent collector alerts", "model-price-collector-stale", {}, 1)
+    case("a fresh collector does not alert", "model-price-collector-stale", {collection: "0+600x6"}, 0)
+    case("a stale collector alerts", "model-price-collector-stale", {collection: "-3601+0x6"}, 1)
 
     station = POLICY["station"]
     selector = f'host="{station}",device="/dev/sda",fstype="ext4",mountpoint="/"'
     size = f"node_filesystem_size_bytes{{{selector}}}"
     available = f"node_filesystem_avail_bytes{{{selector}}}"
     writable = f"node_filesystem_readonly{{{selector}}}"
-    disks = {size: "1000+0x575", available: "600-2x575", writable: "0+0x575"}
-    case("station forecast uses available space", "station-disk-forecast", disks, 1)
-    case("read-only volumes do not raise disk forecasts", "station-disk-forecast",
-         {**disks, writable: "1+0x575"}, 0)
+    disks = {size: "1000+0x6", available: "1+0x6", writable: "0+0x6"}
     case("a workstation cannot raise a capacity alert", "station-disk-full",
-         {key.replace(station, "nixos-pc"): value for key, value in {**disks, available: "1+0x6"}.items()},
-         0, week=False)
-    for high in (False, True):
-        share = LIMITS["diskUsed"] + (0.01 if high else -0.01)
-        case(f"station disk threshold {high}", "station-disk-full",
-             {size: "1000+0x6", available: f"{round((1 - share) * 1000)}+0x6", writable: "0+0x6"},
-             int(high), week=False)
+         {key.replace(station, "nixos-pc"): value for key, value in disks.items()}, 0)
+    case("read-only volumes do not raise a capacity alert", "station-disk-full",
+         {**disks, writable: "1+0x6"}, 0)
+    for used, expected in ((790, 0), (800, 1), (810, 1)):
+        case(f"station disk usage {used / 1000:.0%}", "station-disk-full",
+             {size: "1000+0x6", available: f"{1000 - used}+0x6", writable: "0+0x6"},
+             expected)
     for high in (False, True):
         value = LIMITS["cpuTemperature"] + (1 if high else -1)
         case(f"CPU temperature threshold {high}", "station-cpu-hot", {
             f'node_hwmon_temp_celsius{{host="{station}",chip="cpu",sensor="temp1"}}': f"{value}+0x6",
             f'node_hwmon_chip_names{{host="{station}",chip="cpu",chip_name="coretemp"}}': "1+0x6",
-        }, int(high), week=False)
+        }, int(high))
         # The station's CPU share is what the machine did not spend idle, read straight from its
         # own exporter. Its rule averages a five-minute window, which needs samples finer than
         # the ten minutes the other cases use
         idle = 1 - (LIMITS["cpuUsed"] + (0.05 if high else -0.05))
         case(f"station CPU threshold {high}", "station-cpu-high", {
             f'node_cpu_seconds_total{{host="{station}",cpu="0",mode="idle"}}': f"0+{round(idle * 60)}x60",
-        }, int(high), week=False, every="1m")
+        }, int(high), every="1m")
         used = LIMITS["memoryUsed"] + (0.05 if high else -0.05)
         case(f"station memory threshold {high}", "station-memory-high", {
             f'node_memory_MemTotal_bytes{{host="{station}"}}': "1000+0x6",
             f'node_memory_MemAvailable_bytes{{host="{station}"}}': f"{round((1 - used) * 1000)}+0x6",
-        }, int(high), week=False)
+        }, int(high))
         value = LIMITS["diskTemperature"] + (1 if high else -1)
         case(f"disk temperature threshold {high}", "station-disk-hot", {
             f'smartctl_device_temperature{{host="{station}",device="sda",temperature_type="current"}}': f"{value}+0x6",
             f'smartctl_device_temperature{{host="{station}",device="sda",temperature_type="critical_limit_max"}}': "100+0x6",
-        }, int(high), week=False)
+        }, int(high))
     for host in (station, "nixos-pc", "nixos-laptop"):
         labels = f'host="{host}",device="sda"'
         case(f"{host}: failed SMART health", "smart-health", {
             f"smartctl_device_smart_status{{{labels}}}": "0+0x6",
-        }, 1, week=False)
+        }, 1)
         for growing in (False, True):
             # The growth sits inside the last day, which is the window the rules look back on
             value = "0+0x4 1+0x2" if growing else "5+0x6"
             case(f"{host}: new sector errors {growing}", "smart-sectors-new", {
                 f'smartctl_device_attribute{{{labels},attribute_name="Reallocated_Sector_Ct",attribute_value_type="raw"}}': value,
-            }, int(growing), week=False)
+            }, int(growing))
             case(f"{host}: new media errors {growing}", "nvme-media-new", {
                 f"smartctl_device_media_errors{{{labels}}}": value,
-            }, int(growing), week=False)
+            }, int(growing))
         case(f"{host}: pending sectors need attention", "smart-sectors-pending", {
             f'smartctl_device_attribute{{{labels},attribute_name="Current_Pending_Sector",attribute_value_type="raw"}}': "2+0x6",
-        }, 1, week=False)
+        }, 1)
         case(f"{host}: NVMe warning is a bit mask", "nvme-critical", {
             f"smartctl_device_critical_warning{{{labels}}}": "4+0x6",
-        }, 1, week=False)
+        }, 1)
         case(f"{host}: new Btrfs errors", "btrfs-errors-new", {
             f'node_btrfs_device_errors_total{{{labels},type="read"}}': "0+0x4 1+0x2",
-        }, 1, week=False)
+        }, 1)
 
     # A rule with no case is a rule nobody has watched fail, and promtool passes an empty
     # specification, so the emptiness is refused here instead
     uncovered = sorted(uid for uid, own in cases.items() if not own)
     assert not uncovered, uncovered
-    # The rules are independent, so promtool checks them side by side: a week of samples for one
-    # rule already takes most of a minute on its own
     def verify(uid):
         rule, own = RULES[uid], cases[uid]
         rules_path = root / f"{uid}.rules.json"

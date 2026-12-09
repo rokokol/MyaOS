@@ -50,6 +50,13 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(len(bridge.causes(state).splitlines()), 1)
         self.assertEqual(bridge.causes(state).count("\t"), 1)
 
+    def test_retired_disk_forecast_does_not_enter_the_digest(self):
+        state = {"1234567890abcdef": {
+            "status": "firing",
+            "subject": "Disk forecast: the current trend can exhaust free space within seven days [host=station]",
+        }}
+        self.assertEqual(bridge.causes(state), "")
+
     def test_state_survives_restart_and_restores_causes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

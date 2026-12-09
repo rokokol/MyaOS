@@ -6,22 +6,17 @@
   modelPricesInterval,
 }:
 
-# The thresholds, the queries and the rules of the resource alerts, in one place: a panel turns
-# red at the value a rule alerts at, and a check proves each rule fires where it should. The
-# station is the host of this Grafana, so its own metrics need no push and no freshness guard;
-# the nodes behind the Pushgateway report their disk themselves at their own ratio, so Grafana
-# adds only the forecast there, and guards it against a group that stopped being pushed
+# The station needs no push. Remote nodes report disk use locally, even if the station is down
 let
   limits = {
     cpuTemperature = criticalTemperature;
     diskTemperature = 55;
-    diskUsed = 0.9;
+    diskUsed = 0.8;
     cpuUsed = 0.9;
     memoryUsed = 0.9;
     forecastSeconds = 7 * 24 * 3600;
     history = "7d";
     forecastFull = 1;
-    forecastHold = "1h";
     diskHold = "30m";
     loadHold = "15m";
     temperatureHold = "15m";
@@ -138,20 +133,6 @@ let
         }
       )
     ];
-  # A node that reports its own disk reports it at its own ratio, so here it gets the forecast
-  # alone, and the host names itself in the labels of the alert
-  diskForecast = uidPrefix: series: dashboard: [
-    (
-      (rule "${uidPrefix}-disk-forecast" "Disk will fill within seven days"
-        "(${forecast series}) >= bool ${toString limits.forecastFull}"
-        limits.forecastHold
-        dashboard
-      )
-      // {
-        summary = "Disk forecast: the current trend can exhaust free space within seven days";
-      }
-    )
-  ];
 in
 {
   inherit
@@ -228,7 +209,6 @@ in
       hostDashboard
     )
   ]
-  ++ diskForecast "station" (diskUsed station) stationHost
   ++ [
     (
       (rule "station-disk-full" "Disk use is high"
@@ -242,10 +222,6 @@ in
     )
   ]
   ++ lib.concatMap usageAlerts [
-    "mail"
-    "vpn"
-  ]
-  ++ lib.concatMap (prefix: diskForecast prefix (freshDisk prefix ''job="${prefix}"'') prefix) [
     "mail"
     "vpn"
   ];

@@ -60,6 +60,9 @@ def causes(state):
         f"{key}\t{entry['subject']}\n"
         for key, entry in sorted(state.items())
         if entry["status"] == "firing"
+        and not entry["subject"].startswith(
+            "Disk forecast: the current trend can exhaust free space within seven days ["
+        )
     )
 
 

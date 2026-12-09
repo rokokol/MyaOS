@@ -114,9 +114,6 @@ pkgs.lib.mapAttrs' (
         inherit providers;
         hosts = builtins.attrNames inputs.self.nixosConfigurations;
         station = station.networking.hostName;
-        diskForecastRules = builtins.filter (
-          rule: pkgs.lib.hasSuffix "-disk-forecast" rule.uid
-        ) station.rokokol.grafana.resourcePolicy.rules;
       };
       test = ./scripts/tests/test-grafana-dashboards.py;
     in

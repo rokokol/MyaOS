@@ -105,6 +105,11 @@ in
     services.grafana.provision.alerting = {
       rules.settings = {
         apiVersion = 1;
+        deleteRules = map (prefix: { uid = "${prefix}-disk-forecast"; }) [
+          "station"
+          "mail"
+          "vpn"
+        ];
         groups = [
           {
             orgId = 1;

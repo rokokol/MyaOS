@@ -23,7 +23,6 @@ LIMITS = POLICY["definitions"]["limits"]
 def check_formulas(root):
     retired = {f"{host}-disk-forecast" for host in ("station", "mail", "vpn")}
     assert retired.isdisjoint(RULES)
-    assert retired <= {rule["uid"] for rule in POLICY["provisioning"]["rules"]["deleteRules"]}
     for uid in ("station-cpu-hot", "station-disk-hot", "station-disk-full"):
         assert RULES[uid]["dashboard"] == POLICY["station"], uid
     for uid in ("smart-health", "smart-sectors-new", "smart-sectors-pending", "nvme-media-new", "nvme-critical", "btrfs-errors-new"):

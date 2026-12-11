@@ -59,12 +59,9 @@ let
       exec ${lib.escapeShellArgs ([ (toString server.command) ] ++ (server.args or [ ]))} "$@"
     ''
   ) (lib.filterAttrs (_: server: server ? command) mcpServers);
-  # The Go subscription serves the model under its bare id; OpenRouter names it by vendor slug
-  model = "deepseek-v4.1-flash";
-  fallbackModel = "deepseek/deepseek-v4.1-flash";
   aiModels = import ../../../../lib/ai-models.nix;
   routes = aiModels.chat;
-  providers = routes.${fallbackModel};
+  providers = routes.${aiModels.side.model};
   auxiliary = {
     provider = "opencode-go";
     # The Go subscription names this model under its own bare id
@@ -360,13 +357,13 @@ in
         agent.image_input_mode = "native";
         cron.wrap_response = false;
         model = {
-          provider = "opencode-go";
-          default = model;
+          provider = "openai-codex";
+          default = "gpt-6-luna";
         };
         fallback_providers = [
           {
-            provider = "openrouter";
-            model = fallbackModel;
+            provider = "opencode-go";
+            model = "deepseek-v4.1-flash";
           }
         ];
         provider_routing = {

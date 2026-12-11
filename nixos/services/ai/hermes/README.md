@@ -26,7 +26,15 @@ The agent is [Hermes Agent](https://github.com/NousResearch/hermes-agent), runni
 
 ## Spend and telemetry
 
-The main model is DeepSeek through the OpenCode Go subscription, and when it is unreachable Hermes moves to DeepSeek through OpenRouter. The auxiliary calls — compression, titles, the work with memory — go through the same subscription on GLM 5.3 Flash, with OpenRouter as their reserve. The allowed hosts of the chat models and the model of speech recognition come from [ai-models.nix](../../../../lib/ai-models.nix), which pi shares
+The [Hermes module](hermes.nix) sets the main model, its fallback and separate routes for tasks such as context compression. The [shared model catalog](../../../../lib/ai-models.nix) sets the allowed OpenRouter hosts and the speech recognition model
+
+To use a Codex subscription, sign in as the Hermes service user on the station. Use the gateway executable for the device login:
+
+```sh
+ssh -t nixos-station
+hermes_bin=$(systemctl show -p ExecStart --value hermes-agent | grep -oE 'path=/[^ ;]+' | cut -d= -f2)
+sudo -u mya -H "$hermes_bin" auth add openai-codex
+```
 
 Grafana on the station shows the work of the agent: the health of the gateway and of cron, the sessions, the tokens, the cost and the OpenRouter balance. A low balance or a budget close to its end sends a notification to Telegram
 

@@ -1286,11 +1286,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795891181,
-        "narHash": "sha256-Ymkd8GJ5r7xXEbkmPDvjpJ1PVq7dMMMZvIYmw0qtcPk=",
+        "lastModified": 1797021675,
+        "narHash": "sha256-xGJfX0OnynnNVY05Lu6C2XVUTncmPQwHs+MYrEgMaKY=",
         "owner": "rokokol",
         "repo": "obsidian-thing",
-        "rev": "bc32c8b09ae061f4b1e70fbed3fbcdee67dfc99d",
+        "rev": "a0aae347f4739b087c153928a3793254a14067e1",
         "type": "github"
       },
       "original": {

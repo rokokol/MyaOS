@@ -40,10 +40,6 @@ The pieces every dashboard uses in Grafana's JSON model
 
 ## [`nixos/services/system/grafana/resources.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/system/grafana/resources.nix)
 
-The thresholds, the queries and the rules of the resource alerts, in one place: a panel turns
-red at the value a rule alerts at, and a check proves each rule fires where it should. The
-station is the host of this Grafana, so its own metrics need no push and no freshness guard;
-the nodes behind the Pushgateway report their disk themselves at their own ratio, so Grafana
-adds only the forecast there, and guards it against a group that stopped being pushed
+The station needs no push. Remote nodes report disk use locally, even if the station is down
 
 <!-- /generated -->

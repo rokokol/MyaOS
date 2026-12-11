@@ -10,7 +10,7 @@ hosts: [nixos-laptop, nixos-pc, nixos-station]
 
 | Option | nixos-laptop | nixos-pc | nixos-station | Description |
 | --- | --- | --- | --- | --- |
-| `rokokol.obsidian-thing.background` | no | no | no | Whether to enable automatic requests to the embedding provider. |
+| `rokokol.obsidian-thing.background` | no | no | yes | Whether to enable automatic requests to the embedding provider. |
 | `rokokol.obsidian-thing.client.enable` | yes | yes | no | Whether to enable MCP access from this workstation. |
 | `rokokol.obsidian-thing.enable` | no | no | yes | Whether to enable Obsidian MCP for the synced vault. |
 

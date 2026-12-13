@@ -8,7 +8,7 @@ let
   inherit (pkgs) kicad;
 in
 {
-  options.rokokol.kicad.enable = lib.mkEnableOption "KiCad with its project review MCP server" // {
+  options.rokokol.kicad.enable = lib.mkEnableOption "KiCad with its design MCP server" // {
     default = config.rokokol.workstation.enable;
   };
 
@@ -21,9 +21,9 @@ in
         "--transport"
         "stdio"
         "--profile"
-        "review"
+        "builder"
         "--mode"
-        "readonly"
+        "write"
         "--no-telemetry"
         "--project-dir"
         "."

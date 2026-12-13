@@ -1,5 +1,6 @@
 {
   pkgs,
+  agentPkgs,
   inputs,
   rokokolName,
   ...
@@ -11,6 +12,12 @@
 # nix-lint holds every .nix file here to the standard the skill carries. It runs in a
 # build sandbox, so it leaves out the rules that need this flake's inputs; the eval
 # job runs the whole checker through apps.check-nix, where the inputs are there
+let
+  piConfig = import ./scripts/tests/pi-config.nix {
+    inherit pkgs inputs agentPkgs;
+    inherit (pkgs) lib;
+  };
+in
 pkgs.lib.mapAttrs' (
   name: cfg:
   pkgs.lib.nameValuePair "nixvim-init-${name}"
@@ -182,7 +189,8 @@ pkgs.lib.mapAttrs' (
 
   pi-extensions =
     let
-      extensions = inputs.self.nixosConfigurations.nixos-pc.pkgs.pi-extensions;
+      extensions = agentPkgs.pi-extensions;
+      inherit (piConfig) pi;
       test = builtins.path {
         name = "test-pi-extensions.py";
         path = ./scripts/tests/test-pi-extensions.py;
@@ -194,7 +202,7 @@ pkgs.lib.mapAttrs' (
       quietToolsExtension = ./home-manager/programs/agents/pi/quiet-tools.ts;
       quietToolsTest = ./scripts/tests/test-pi-quiet-tools.ts;
       modulesTest = ./scripts/tests/test-pi-modules.ts;
-      piRoot = "${pkgs.pi-coding-agent}/lib/node_modules/pi-monorepo";
+      piRoot = "${pi}/lib/node_modules/pi-monorepo";
       tsconfig = (pkgs.formats.json { }).generate "pi-tsconfig.json" {
         compilerOptions = {
           noEmit = true;
@@ -234,7 +242,7 @@ pkgs.lib.mapAttrs' (
       ''
         tsc -p ${tsconfig}
         python3 -B ${test} \
-          --pi ${pkgs.pi-coding-agent}/bin/pi \
+          --pi ${pkgs.lib.getExe pi} \
           --extensions ${extensions}/lib/pi-extensions \
           --node ${pkgs.nodejs}/bin/node
         node ${hosterTest} ${hosterExtension} \
@@ -244,10 +252,7 @@ pkgs.lib.mapAttrs' (
         touch "$out"
       '';
 
-  pi-config = import ./scripts/tests/pi-config.nix {
-    inherit pkgs inputs;
-    inherit (pkgs) lib;
-  };
+  pi-config = piConfig;
 
   hindsight-config = import ./scripts/tests/hindsight-config.nix {
     inherit pkgs inputs rokokolName;

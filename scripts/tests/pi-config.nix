@@ -1,11 +1,11 @@
 {
   lib,
   pkgs,
+  agentPkgs,
   inputs,
   ...
 }:
 let
-  agentPkgs = inputs.self.nixosConfigurations.nixos-pc.pkgs;
   json = pkgs.formats.json { };
   home =
     settings: openArtifact:
@@ -104,7 +104,12 @@ let
     path = ./test-pi-config.py;
   };
 in
-pkgs.runCommand "pi-config-tests" { nativeBuildInputs = with pkgs; [ python3 ]; } ''
-  python3 -B ${test} ${fixture}
-  touch "$out"
-''
+pkgs.runCommand "pi-config-tests"
+  {
+    nativeBuildInputs = with pkgs; [ python3 ];
+    passthru.pi = base.programs.pi-coding-agent.package.unwrapped;
+  }
+  ''
+    python3 -B ${test} ${fixture}
+    touch "$out"
+  ''

@@ -7,6 +7,7 @@
 }:
 let
   cfg = config.programs.pi-coding-agent;
+  unwrapped = pkgs.unstable.pi-coding-agent;
   piSlice = "pi";
   settingsPath = "${cfg.configDir}/settings.json";
   settingsSource = config.home.file.${settingsPath}.source;
@@ -62,10 +63,12 @@ in
 
     programs.pi-coding-agent = {
       enable = true;
-      package = pkgs.writeShellScriptBin "pi" ''
-        exec ${pkgs.systemd}/bin/systemd-run --user --scope --quiet --collect \
-          --slice=${piSlice}.slice -- ${lib.getExe pkgs.unstable.pi-coding-agent} "$@"
-      '';
+      package =
+        (pkgs.writeShellScriptBin "pi" ''
+          exec ${pkgs.systemd}/bin/systemd-run --user --scope --quiet --collect \
+            --slice=${piSlice}.slice -- ${lib.getExe unwrapped} "$@"
+        '').overrideAttrs
+          { passthru = { inherit unwrapped; }; };
       context = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/agents/AGENTS.md";
       keybindings."tui.editor.deleteWordBackward" = [
         "ctrl+w"

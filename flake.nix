@@ -378,9 +378,6 @@
 
     let
       system = "x86_64-linux";
-      # Straight from nixpkgs, not from a host: nothing in nixpkgsConfig or the overlays
-      # reaches the formatter or the checks, so picking a host would only make it look like
-      # one owns them
       pkgs = nixpkgs.legacyPackages.${system};
       rokokolName = "rokokol";
       # The address of the owner's commits; Forgejo links a commit to its account by it
@@ -461,6 +458,10 @@
         )
       ) (builtins.readDir ./overlays);
 
+      piOverlays = [
+        overlays.unstable
+        overlays.pi-extensions
+      ];
       mkHost = import ./lib/mk-host.nix { inherit commonArgs nixpkgsConfig; };
 
       # The documentation of this configuration: the corpus, the site built from it, the MCP
@@ -474,8 +475,7 @@
       nixosConfigurations.nixos-pc = mkHost {
         configuration = ./nixos/configuration-pc.nix;
         home = ./home-manager/home-pc.nix;
-        overlays = [
-          overlays.unstable
+        overlays = piOverlays ++ [
           overlays.hyprland
           overlays.yazi
           overlays.which-key
@@ -486,18 +486,15 @@
           overlays.blender-mcp
           overlays.audacity-mcp
           overlays.rea
-          overlays.pi-extensions
         ];
       };
 
       nixosConfigurations.nixos-laptop = mkHost {
         configuration = ./nixos/configuration-laptop.nix;
         home = ./home-manager/home-laptop.nix;
-        overlays = [
-          overlays.unstable
+        overlays = piOverlays ++ [
           overlays.hyprland
           overlays.blueman
-          overlays.pi-extensions
           overlays.yazi
           overlays.which-key
           overlays.wl-clipboard-rs
@@ -521,7 +518,13 @@
 
       formatter.${system} = pkgs.nixfmt-tree;
 
-      checks.${system} = import ./checks.nix (commonArgs // { inherit pkgs; });
+      checks.${system} = import ./checks.nix (
+        commonArgs
+        // {
+          inherit pkgs;
+          agentPkgs = pkgs.extend (nixpkgs.lib.composeManyExtensions piOverlays);
+        }
+      );
 
       # `nix develop -c bash scripts/tests/run.sh` — the script tests by hand, with the tools the
       # check gives them, taken from the check rather than listed twice

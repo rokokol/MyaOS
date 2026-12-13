@@ -34,4 +34,6 @@ bridge, which also runs scripts in a headless freecadcmd of the same FreeCAD
 compress-video names its group here and not beside itself: a home can hold the skill without a
 creative group, and skillGroups is typed over the groups that home declares
 
+## [`home-manager/programs/creative/kicad.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/creative/kicad.nix)
+
 <!-- /generated -->

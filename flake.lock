@@ -533,9 +533,15 @@
           "nixpkgs"
         ],
         "npm-lockfile-fix": "npm-lockfile-fix",
-        "pyproject-build-systems": "pyproject-build-systems",
-        "pyproject-nix": "pyproject-nix",
-        "uv2nix": "uv2nix"
+        "pyproject-build-systems": [
+          "pyproject-build-systems"
+        ],
+        "pyproject-nix": [
+          "pyproject-nix"
+        ],
+        "uv2nix": [
+          "uv2nix"
+        ]
       },
       "locked": {
         "lastModified": 1792722267,
@@ -1029,6 +1035,23 @@
         "type": "github"
       }
     },
+    "kicad-mcp-pro": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796914411,
+        "narHash": "sha256-XOa3UFGDezndO1H6lLEJpL6sn2ZcWGe/qttJ/7lDEnw=",
+        "owner": "oaslananka",
+        "repo": "kicad-mcp-pro",
+        "rev": "d272362c8393323fe56f07698c3c274938b22dab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oaslananka",
+        "ref": "mcp-npm-v4.28.2",
+        "repo": "kicad-mcp-pro",
+        "type": "github"
+      }
+    },
     "libnbtplusplus": {
       "flake": false,
       "locked": {
@@ -1391,15 +1414,12 @@
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
-          "hermes-agent",
           "nixpkgs"
         ],
         "pyproject-nix": [
-          "hermes-agent",
           "pyproject-nix"
         ],
         "uv2nix": [
-          "hermes-agent",
           "uv2nix"
         ]
       },
@@ -1449,7 +1469,6 @@
     "pyproject-nix": {
       "inputs": {
         "nixpkgs": [
-          "hermes-agent",
           "nixpkgs"
         ]
       },
@@ -1608,6 +1627,7 @@
         "hyprland-plugins": "hyprland-plugins",
         "hyprland-screen-shader": "hyprland-screen-shader",
         "kdenlive-mcp": "kdenlive-mcp",
+        "kicad-mcp-pro": "kicad-mcp-pro",
         "mail-skill": "mail-skill",
         "mcp-thing": "mcp-thing",
         "molvai": "molvai",
@@ -1621,6 +1641,8 @@
         "openai-skills": "openai-skills",
         "papers-skill": "papers-skill",
         "pixel-point-skills": "pixel-point-skills",
+        "pyproject-build-systems": "pyproject-build-systems",
+        "pyproject-nix": "pyproject-nix",
         "rea": "rea",
         "rea-video": "rea-video",
         "remotion-skills": "remotion-skills",
@@ -1650,6 +1672,7 @@
         "telegram-skill": "telegram-skill",
         "tiny5mono": "tiny5mono",
         "transcribe-cpp": "transcribe-cpp_2",
+        "uv2nix": "uv2nix",
         "virtual-media-devices": "virtual-media-devices",
         "which-key-nvim": "which-key-nvim",
         "wl-clipboard-rs": "wl-clipboard-rs",
@@ -2187,11 +2210,9 @@
     "uv2nix": {
       "inputs": {
         "nixpkgs": [
-          "hermes-agent",
           "nixpkgs"
         ],
         "pyproject-nix": [
-          "hermes-agent",
           "pyproject-nix"
         ]
       },

@@ -107,10 +107,29 @@
       flake = false;
     };
 
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+    };
+    pyproject-build-systems = {
+      url = "github:pyproject-nix/build-system-pkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.uv2nix.follows = "uv2nix";
+    };
+
     hermes-agent = {
       url = "github:NousResearch/hermes-agent/v0.22.5";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
+      inputs.pyproject-build-systems.follows = "pyproject-build-systems";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.uv2nix.follows = "uv2nix";
     };
 
     # The upstream repository carries no flake, only the plugin and its generated client.
@@ -160,6 +179,11 @@
 
     freecad-mcp = {
       url = "github:neka-nat/freecad-mcp/v0.1.27";
+      flake = false;
+    };
+
+    kicad-mcp-pro = {
+      url = "github:oaslananka/kicad-mcp-pro/mcp-npm-v4.28.2";
       flake = false;
     };
 
@@ -482,6 +506,7 @@
           overlays.wl-clipboard-rs
           overlays.dav-mcp
           overlays.freecad-mcp
+          overlays.kicad-mcp-pro
           overlays.kdenlive-mcp
           overlays.blender-mcp
           overlays.audacity-mcp
@@ -500,6 +525,7 @@
           overlays.wl-clipboard-rs
           overlays.dav-mcp
           overlays.freecad-mcp
+          overlays.kicad-mcp-pro
         ];
       };
 

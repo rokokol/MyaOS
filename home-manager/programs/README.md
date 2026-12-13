@@ -25,7 +25,7 @@ The `/hoster` command picks the host of the current OpenRouter model from the al
 
 `reversing/` holds Ghidra with ReVa, and REA with its own MCP and its own skill for the study of applications. REA uses Ghidra for a headless analysis, and reads the formats it supports without starting the graphical editor too
 
-The creative applications live in `creative/`: Kdenlive, Blender, Audacity and FreeCAD all have MCP support. Anatomy makes technical illustrations, and Remotion makes videos. The rea-video skill analyzes a finished film and gives you a plan to make it again. The compress-video skill uses FFmpeg to compress video
+The creative applications live in `creative/`: Kdenlive, Blender, Audacity, FreeCAD and KiCad have MCP support. Start Pi in a KiCad project directory to review the design without changes to its source files. Anatomy makes technical illustrations, and Remotion makes videos. The rea-video skill analyzes a finished film and gives you a plan to make it again. The compress-video skill uses FFmpeg to compress video
 
 `design/` provides [Open Artifact](https://github.com/JimLiu/open-artifact). In Pi, use `/open-artifact` to create editable presentations, designs, dashboards and documents. Use `/modules artifacts off` to unload its tools and skill without changes to project files
 

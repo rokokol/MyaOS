@@ -7,6 +7,7 @@
   ];
 
   programs.papers.zotero.enable = true;
+  programs.mcp.servers.zotero.env.ZOTERO_LOCAL = "true";
 
   rokokol = {
     audacity.enable = true;

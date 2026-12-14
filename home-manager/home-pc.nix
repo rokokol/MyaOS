@@ -6,6 +6,8 @@
     ./programs/default.nix
   ];
 
+  programs.papers.zotero.enable = true;
+
   rokokol = {
     audacity.enable = true;
     blender.enable = true;

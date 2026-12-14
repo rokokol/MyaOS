@@ -1258,6 +1258,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_5": {
+      "locked": {
+        "lastModified": 1792502884,
+        "narHash": "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts_4",
@@ -1350,29 +1366,6 @@
         "type": "github"
       }
     },
-    "papers-skill": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "pyproject-build-systems": "pyproject-build-systems",
-        "pyproject-nix": "pyproject-nix",
-        "uv2nix": "uv2nix"
-      },
-      "locked": {
-        "lastModified": 1793036693,
-        "narHash": "sha256-Bx6etwOPvU1drMBot5Pxf51sxc1z/Nuzl1h60559E7o=",
-        "owner": "rokokol",
-        "repo": "papers-skill",
-        "rev": "c6363fd8dd60f6f40e95a706bacc86122f022614",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rokokol",
-        "repo": "papers-skill",
-        "type": "github"
-      }
-    },
     "pixel-point-skills": {
       "flake": false,
       "locked": {
@@ -1414,35 +1407,6 @@
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
-          "papers-skill",
-          "nixpkgs"
-        ],
-        "pyproject-nix": [
-          "papers-skill",
-          "pyproject-nix"
-        ],
-        "uv2nix": [
-          "papers-skill",
-          "uv2nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1791170410,
-        "narHash": "sha256-pyru9MpuXRiyq0Bd4q0nHpL4T6HCuZT4B+alcgAYE4A=",
-        "owner": "pyproject-nix",
-        "repo": "build-system-pkgs",
-        "rev": "953d35d03a51dbecaf3feb3fb679eb63e90ebeb4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "build-system-pkgs",
-        "type": "github"
-      }
-    },
-    "pyproject-build-systems_2": {
-      "inputs": {
-        "nixpkgs": [
           "nixpkgs"
         ],
         "pyproject-nix": [
@@ -1467,27 +1431,6 @@
       }
     },
     "pyproject-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "papers-skill",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1791657700,
-        "narHash": "sha256-vcCAvhtA7hG+/gOge29hYHy7I/dLkIsr5nLx4sFEQic=",
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "rev": "ddc400a6883b042646d0940e65971bb7f7e96107",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "type": "github"
-      }
-    },
-    "pyproject-nix_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
@@ -1639,15 +1582,15 @@
         "obsidian-thing": "obsidian-thing",
         "open-artifact": "open-artifact",
         "openai-skills": "openai-skills",
-        "papers-skill": "papers-skill",
         "pixel-point-skills": "pixel-point-skills",
-        "pyproject-build-systems": "pyproject-build-systems_2",
-        "pyproject-nix": "pyproject-nix_2",
+        "pyproject-build-systems": "pyproject-build-systems",
+        "pyproject-nix": "pyproject-nix",
         "rea": "rea",
         "rea-video": "rea-video",
         "remotion-skills": "remotion-skills",
         "rename-case-yazi": "rename-case-yazi",
         "rofi-wooordhunt": "rofi-wooordhunt",
+        "scientific-agent-kit": "scientific-agent-kit",
         "skill-3x-ui-admin": "skill-3x-ui-admin",
         "skill-ai-commit-trailers": "skill-ai-commit-trailers",
         "skill-bash-best-practices": "skill-bash-best-practices",
@@ -1672,7 +1615,7 @@
         "telegram-skill": "telegram-skill",
         "tiny5mono": "tiny5mono",
         "transcribe-cpp": "transcribe-cpp_2",
-        "uv2nix": "uv2nix_2",
+        "uv2nix": "uv2nix",
         "virtual-media-devices": "virtual-media-devices",
         "which-key-nvim": "which-key-nvim",
         "wl-clipboard-rs": "wl-clipboard-rs",
@@ -1697,6 +1640,27 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "scientific-agent-kit": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "zotero-mcp-upstream": "zotero-mcp-upstream"
+      },
+      "locked": {
+        "lastModified": 1797269524,
+        "narHash": "sha256-eLaEWm8o5pVwU46xSG1TjuPgrRpZYAVzA/vR8Yc8FnY=",
+        "owner": "rokokol",
+        "repo": "scientific-agent-kit",
+        "rev": "6c566fae612625056ba655c6bc06892aa64d1e43",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rokokol",
+        "repo": "scientific-agent-kit",
         "type": "github"
       }
     },
@@ -2210,31 +2174,6 @@
     "uv2nix": {
       "inputs": {
         "nixpkgs": [
-          "papers-skill",
-          "nixpkgs"
-        ],
-        "pyproject-nix": [
-          "papers-skill",
-          "pyproject-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792151315,
-        "narHash": "sha256-PMtgvHuGijoIAtPtrBm7kJOI6fxzX4LYPAIK+QVGY+Y=",
-        "owner": "pyproject-nix",
-        "repo": "uv2nix",
-        "rev": "7aba73a3d85454f1118f8cf9de97979b4d26bcac",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "uv2nix",
-        "type": "github"
-      }
-    },
-    "uv2nix_2": {
-      "inputs": {
-        "nixpkgs": [
           "nixpkgs"
         ],
         "pyproject-nix": [
@@ -2379,6 +2318,25 @@
       "original": {
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
+        "type": "github"
+      }
+    },
+    "zotero-mcp-upstream": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_5"
+      },
+      "locked": {
+        "lastModified": 1796855769,
+        "narHash": "sha256-rjy3okUFCVGzpnuLPywoNf2niDxGhC8usRGKbsIKTrg=",
+        "owner": "54yyyu",
+        "repo": "zotero-mcp",
+        "rev": "7e5c5b9446db62294dcf77d6d1179b22f29d694c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "54yyyu",
+        "ref": "v0.18.0",
+        "repo": "zotero-mcp",
         "type": "github"
       }
     }

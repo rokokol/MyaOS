@@ -161,8 +161,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    papers-skill = {
-      url = "github:rokokol/papers-skill";
+    scientific-agent-kit = {
+      url = "github:rokokol/scientific-agent-kit";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -281,7 +281,7 @@
 
     # Every input named skill-NAME is one skill, and home-manager/programs/agents/skills.nix gives
     # each to the agents as NAME. A skill that comes with a service is the service flake's own
-    # input instead, as mail-skill, telegram-skill and papers-skill are
+    # input instead, as with mail-skill, telegram-skill and scientific-agent-kit
     skill-3x-ui-admin = {
       url = "github:rokokol/3x-ui-admin-skill";
       flake = false;

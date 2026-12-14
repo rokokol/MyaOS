@@ -2,16 +2,10 @@
   config,
   lib,
   osConfig,
-  rokokolName,
   ...
 }:
 
-# The seam to rokokol/papers-skill: the module owns the paper-search-mcp package, both
-# binaries on PATH, the PAPER_SEARCH_MCP_ENV_FILE variable, the MCP server, the skill's
-# directory, the PaperQA2 environment and its pqa settings preset. This seam hands the skill to
-# the agents beside the server. What the module ships none of is the env file with the keys, which
-# nixos/services/tools/paper-search.nix renders from sops, and the corpus folder, which is
-# the cache the skill downloads into. The Ollama models the preset names are pulled by hand
+# Supply the secret file here because the shared flake cannot depend on the host secret store
 {
   # The env file exists only where the system's rokokol.paper-search is on; without it the
   # server reaches every source anonymously
@@ -28,14 +22,19 @@
           osConfig.sops.templates."paper-search.env".path
         else
           null;
-      corpus = {
-        enable = lib.mkDefault true;
-        directory = "/home/${rokokolName}/.cache/papers";
+      skills = {
+        papers.enable = true;
+        critical-thinking.enable = true;
       };
     };
 
-    rokokol.agents.skills.papers = config.programs.papers.skill;
-    rokokol.agents.skillGroups.papers = "research";
-    rokokol.agents.mcpGroups.paper-search = "research";
+    rokokol.agents = {
+      skills = config.programs.papers.enabledSkills;
+      skillGroups = lib.mapAttrs (_: _: "research") config.programs.papers.enabledSkills;
+      mcpGroups = {
+        paper-search = "research";
+        zotero = "research";
+      };
+    };
   };
 }

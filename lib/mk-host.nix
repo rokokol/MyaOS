@@ -37,7 +37,7 @@ inputs.nixpkgs.lib.nixosSystem {
           inputs.ddlc-rofi-theme.homeModules.default
           inputs.virtual-media-devices.homeModules.default
           inputs.molvai.homeModules.default
-          inputs.papers-skill.homeModules.default
+          inputs.scientific-agent-kit.homeModules.default
           inputs.archive-mount-yazi.homeModules.default
           inputs.rename-case-yazi.homeModules.default
           # Every home on the host, the desktop's and the station agent's alike

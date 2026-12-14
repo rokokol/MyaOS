@@ -37,14 +37,6 @@ lib.mkIf config.rokokol.hyprland.enable {
 
       listener = [
         {
-          # blanking is independent of locking: without it the monitor stayed lit
-          # forever after a lock and the GPU kept compositing the shader.
-          # hypridle honours dbus idle inhibitors, so video keeps the screen awake
-          timeout = idleAfter;
-          on-timeout = "hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'";
-          on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
-        }
-        {
           timeout = idleAfter;
           on-timeout = "${idleHint} true";
           on-resume = "${idleHint} false";

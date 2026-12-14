@@ -15,6 +15,9 @@
   system.stateVersion = "25.11";
   services.ollama.package = pkgs.ollama-cuda;
 
+  # WORKAROUNDS.md: Zotero still depends on retired Firefox ESR 140
+  nixpkgs.config.permittedInsecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
+
   # Linux 6.18.58 and newer never report a power button press on this machine, so the power key
   # reaches neither logind nor Hyprland (see WORKAROUNDS.md)
   boot.kernelPackages = pkgs.linuxPackages_6_12;

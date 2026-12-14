@@ -77,6 +77,30 @@ Zero -> keep the separate wrapper. Non-zero -> verify that the upstream `withNvi
 
 ---
 
+## Zotero still uses an end-of-life Firefox ESR
+
+**Where:** `nixos/configuration-pc.nix` permits `firefox-esr-140-bin-unwrapped-140.17.0esr` for the PC
+
+**Symptom it prevents:** evaluating `nixosConfigurations.nixos-pc.config.system.build.toplevel` refuses the Zotero package as insecure
+
+**Why it happens:** the pinned Zotero package uses Firefox ESR `140.17.0esr`. Mozilla ended support for ESR 140 on 2026-10-13, so nixpkgs marks its runtime as insecure
+
+**Why this works:** `permittedInsecurePackages` lets Nix evaluate Zotero on the PC. It does not add security fixes to Firefox
+
+**Removal check:** inspect the pinned Zotero expression for its Firefox runtime
+
+```sh
+zotero_position="$(nix eval --raw .#nixosConfigurations.nixos-pc.pkgs.zotero.meta.position)" || exit
+zotero_source="${zotero_position%:*}"
+grep -q 'firefox-esr-140-bin.nix' "$(dirname "$zotero_source")/package.nix"
+```
+
+Exit 0 -> keep the exception. Exit 1 -> inspect Zotero's new Gecko runtime and remove the exception only when it evaluates without an insecure-package allowance
+
+**Upstream:** [NixOS/nixpkgs#599774](https://github.com/NixOS/nixpkgs/issues/599774) closed on 2026-12-09 without a referenced fix; the pinned package still uses ESR 140
+
+---
+
 ## smartd keeps `notifications.wall.enable = true`
 
 **Where:** `nixos/services/system/monitoring/smartd.nix`, shared by every host; it matters on the workstations, the hosts with `systembus-notify` on

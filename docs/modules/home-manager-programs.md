@@ -16,8 +16,7 @@ dir: home-manager/programs
 
 ## [`home-manager/programs/molvai.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/molvai.nix)
 
-The module defaults match the owner's setup: GigaAM-v3 Q4_K_M, Russian speech and the Russian
-interface. Only the cloud model differs from a stock install, and its key comes from sops
+Keep speech recognition local. Only text post-processing needs the OpenRouter key from sops
 
 **Units:** `molva-daemon`
 

@@ -7,8 +7,7 @@
   ...
 }:
 
-# The module defaults match the owner's setup: GigaAM-v3 Q4_K_M, Russian speech and the Russian
-# interface. Only the cloud model differs from a stock install, and its key comes from sops
+# Keep speech recognition local. Only text post-processing needs the OpenRouter key from sops
 {
   config = lib.mkIf config.rokokol.packages.pc {
     programs.molvai = {
@@ -33,26 +32,6 @@
         # The text of a phrase is sealed in the journal; the key stays beside it with owner-only
         # permissions, and entries written before this line stay as they are
         journal.encrypt = true;
-
-        stt = {
-          # Recognition through OpenRouter: the recording leaves the machine, and the cloud
-          # consent above covers it. MAI-Transcribe 2 identifies the language itself and keeps
-          # the audio away from providers that store it or train on it
-          engine = "remote-openai";
-          language = "auto";
-          allowed_languages = [
-            "ru"
-            "en"
-          ];
-          remote = {
-            base_url = "https://openrouter.ai/api/v1";
-            model = "microsoft/mai-transcribe-2";
-            api_key_source = "env";
-            api_key_env = "OPENROUTER_API_KEY";
-            zdr = true;
-            data_collection = "deny";
-          };
-        };
 
         hotkeys = {
           tap_toggles = true;

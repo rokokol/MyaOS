@@ -1,28 +1,32 @@
 {
   config,
   lib,
+  pkgs,
+  inputs,
   rokokolName,
   ...
 }:
 
-# The private settings of paper-search-mcp, the paper search server behind the papers skill.
-# The server reads them from an env file, so sops renders one and the user layer's seam
-# (home-manager/programs/agents/research/papers.nix) points the binaries at it. It holds the
-# Unpaywall address alone, for the open-access step of the download fallback. The sources take
-# no key: an invalid Semantic Scholar key is refused where no key is answered
 {
-  options.rokokol.paper-search.enable = lib.mkEnableOption "the paper-search-mcp settings file" // {
+  options.rokokol.paper-search.enable = lib.mkEnableOption "the paper-search-mcp system package" // {
     default = config.rokokol.workstation.enable;
   };
 
   config = lib.mkIf config.rokokol.paper-search.enable {
-    sops.secrets."unpaywall-email" = { };
+    environment.systemPackages = [
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.paper-search-mcp
+    ];
 
-    sops.templates."paper-search.env" = {
-      owner = rokokolName;
-      content = ''
-        PAPER_SEARCH_MCP_UNPAYWALL_EMAIL=${config.sops.placeholder."unpaywall-email"}
-      '';
+    # Only the workstation secret store supplies the address for Unpaywall
+    sops = lib.mkIf config.rokokol.workstation.enable {
+      secrets."unpaywall-email" = { };
+
+      templates."paper-search.env" = {
+        owner = rokokolName;
+        content = ''
+          PAPER_SEARCH_MCP_UNPAYWALL_EMAIL=${config.sops.placeholder."unpaywall-email"}
+        '';
+      };
     };
   };
 }

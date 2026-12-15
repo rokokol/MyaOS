@@ -16,7 +16,7 @@ in
     ./programs/agents/remote/default.nix
     ./programs/agents/research/group.nix
     ./programs/agents/research/docs-mcp.nix
-    ./programs/agents/research/papers.nix
+    ./programs/agents/research/paper-search.nix
     ./programs/agents/skills.nix
     ./programs/cli/matplotlib.nix
     ./programs/creative/compress-video.nix
@@ -42,7 +42,7 @@ in
   ];
   rokokol.huix-docs.enable = true;
   rokokol.docs-mcp.enable = true;
-  rokokol.papers.enable = true;
+  rokokol.paper-search.enable = true;
 
   home.stateVersion = osConfig.system.stateVersion;
 

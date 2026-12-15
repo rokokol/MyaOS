@@ -39,6 +39,7 @@ in
     searxng = {
       enable = true;
     };
+    paper-search.enable = true;
     syncthing = {
       # Made by the station's Syncthing at its first start; its key in sops keeps it
       deviceId = "6CQJLFE-TE77FII-NTQQIOX-XKDOALI-WFDZU4D-SJLMJ62-MUMN5S4-KSPMJQV";

@@ -24,6 +24,8 @@ sops. The forge that registers a runner and the runner that connects both read t
 One NixOS system with Home Manager inside it; the host brings its configuration, its home
 and the overlays it wants, and everything else is the same on every host
 
+## [`lib/paper-search-mcp-package.nix`](https://github.com/rokokol/MyaOS/blob/master/lib/paper-search-mcp-package.nix)
+
 ## [`lib/ru-layout.nix`](https://github.com/rokokol/MyaOS/blob/master/lib/ru-layout.nix)
 
 The standard Russian layout against the US character on the same physical key, for every

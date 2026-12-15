@@ -149,7 +149,6 @@ in
           })
           blender
           discord
-          zotero
           kdePackages.akonadi
           kdePackages.kdepim-runtime
           kdePackages.merkuro

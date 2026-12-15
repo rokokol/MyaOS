@@ -161,11 +161,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    scientific-agent-kit = {
-      url = "github:rokokol/scientific-agent-kit";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # The client extension and its watcher; the server runs elsewhere
     mcp-thing = {
       url = "github:rokokol/mcp-thing";
@@ -236,7 +231,7 @@
 
     # Every input named skill-NAME is one skill, and home-manager/programs/agents/skills.nix gives
     # each to the agents as NAME. A skill that comes with a service is the service flake's own
-    # input instead, as with mail-skill, telegram-skill and scientific-agent-kit
+    # input instead, as with mail-skill and telegram-skill
     skill-3x-ui-admin = {
       url = "github:rokokol/3x-ui-admin-skill";
       flake = false;
@@ -507,6 +502,8 @@
       # VM tests and the image each take minutes and gigabytes, too much for every check run
       packages.${system} = {
         drive-backup = pkgs.callPackage ./lib/drive-backup-package.nix { inherit inputs; };
+
+        paper-search-mcp = pkgs.callPackage ./lib/paper-search-mcp-package.nix { };
 
         huix-docs = docs.corpus;
 

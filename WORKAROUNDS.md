@@ -77,27 +77,17 @@ Zero -> keep the separate wrapper. Non-zero -> verify that the upstream `withNvi
 
 ---
 
-## Zotero still uses an end-of-life Firefox ESR
+## Paper search reports source errors as empty results
 
-**Where:** `nixos/configuration-pc.nix` permits `firefox-esr-140-bin-unwrapped-140.17.0esr` for the PC
+**Where:** the patch in `lib/paper-search-mcp-package.nix`
 
-**Symptom it prevents:** evaluating `nixosConfigurations.nixos-pc.config.system.build.toplevel` refuses the Zotero package as insecure
+**Symptom it prevents:** Semantic Scholar can refuse a request, but the release returns zero results and no error
 
-**Why it happens:** the pinned Zotero package uses Firefox ESR `140.17.0esr`. Mozilla ended support for ESR 140 on 2026-10-13, so nixpkgs marks its runtime as insecure
+**Why this works:** the patch passes source errors to the search tool instead of replacing them with empty results. Only the server code applies to the PyPI release; that release does not ship the upstream tests
 
-**Why this works:** `permittedInsecurePackages` lets Nix evaluate Zotero on the PC. It does not add security fixes to Firefox
+**Removal check:** on a release candidate without the patch, stub Semantic Scholar to return HTTP 429 on every request. Call `search_papers` with `semantic` as its only source. Remove the patch after the response contains an error for `semantic` instead of a successful zero count
 
-**Removal check:** inspect the pinned Zotero expression for its Firefox runtime
-
-```sh
-zotero_position="$(nix eval --raw .#nixosConfigurations.nixos-pc.pkgs.zotero.meta.position)" || exit
-zotero_source="${zotero_position%:*}"
-grep -q 'firefox-esr-140-bin.nix' "$(dirname "$zotero_source")/package.nix"
-```
-
-Exit 0 -> keep the exception. Exit 1 -> inspect Zotero's new Gecko runtime and remove the exception only when it evaluates without an insecure-package allowance
-
-**Upstream:** [NixOS/nixpkgs#599774](https://github.com/NixOS/nixpkgs/issues/599774) closed on 2026-12-09 without a referenced fix; the pinned package still uses ESR 140
+**Upstream:** [openags/paper-search-mcp#115](https://github.com/openags/paper-search-mcp/pull/115) merged the fix
 
 ---
 

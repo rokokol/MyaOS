@@ -1178,22 +1178,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
-      "locked": {
-        "lastModified": 1792502884,
-        "narHash": "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts_4",
@@ -1471,7 +1455,6 @@
         "rea": "rea",
         "rename-case-yazi": "rename-case-yazi",
         "rofi-wooordhunt": "rofi-wooordhunt",
-        "scientific-agent-kit": "scientific-agent-kit",
         "skill-3x-ui-admin": "skill-3x-ui-admin",
         "skill-ai-commit-trailers": "skill-ai-commit-trailers",
         "skill-bash-best-practices": "skill-bash-best-practices",
@@ -1518,27 +1501,6 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "scientific-agent-kit": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "zotero-mcp-upstream": "zotero-mcp-upstream"
-      },
-      "locked": {
-        "lastModified": 1797269524,
-        "narHash": "sha256-eLaEWm8o5pVwU46xSG1TjuPgrRpZYAVzA/vR8Yc8FnY=",
-        "owner": "rokokol",
-        "repo": "scientific-agent-kit",
-        "rev": "6c566fae612625056ba655c6bc06892aa64d1e43",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rokokol",
-        "repo": "scientific-agent-kit",
         "type": "github"
       }
     },
@@ -2147,25 +2109,6 @@
       "original": {
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "type": "github"
-      }
-    },
-    "zotero-mcp-upstream": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_5"
-      },
-      "locked": {
-        "lastModified": 1796855769,
-        "narHash": "sha256-rjy3okUFCVGzpnuLPywoNf2niDxGhC8usRGKbsIKTrg=",
-        "owner": "54yyyu",
-        "repo": "zotero-mcp",
-        "rev": "7e5c5b9446db62294dcf77d6d1179b22f29d694c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "54yyyu",
-        "ref": "v0.18.0",
-        "repo": "zotero-mcp",
         "type": "github"
       }
     }

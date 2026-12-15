@@ -26,7 +26,8 @@ suspending and the lid-mode binds go silent (see WORKAROUNDS.md)
 
 ## [`nixos/configuration-pc.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/configuration-pc.nix)
 
-WORKAROUNDS.md: Zotero still depends on retired Firefox ESR 140
+Linux 6.18.58 and newer never report a power button press on this machine, so the power key
+reaches neither logind nor Hyprland (see WORKAROUNDS.md)
 
 ## [`nixos/configuration-station.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/configuration-station.nix)
 

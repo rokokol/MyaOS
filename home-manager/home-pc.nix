@@ -6,9 +6,6 @@
     ./programs/default.nix
   ];
 
-  programs.papers.zotero.enable = true;
-  programs.mcp.servers.zotero.env.ZOTERO_LOCAL = "true";
-
   rokokol = {
     kdenlive.enable = true;
     rea.enable = true;

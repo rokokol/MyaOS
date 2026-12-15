@@ -76,11 +76,7 @@ More: [rokokol.obsidian-thing options](../options/obsidian-thing.md)
 
 ## [`nixos/services/tools/paper-search.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/tools/paper-search.nix)
 
-The private settings of paper-search-mcp, the paper search server behind the papers skill.
-The server reads them from an env file, so sops renders one and the user layer's seam
-(home-manager/programs/agents/research/papers.nix) points the binaries at it. It holds the
-Unpaywall address alone, for the open-access step of the download fallback. The sources take
-no key: an invalid Semantic Scholar key is refused where no key is answered
+Only the workstation secret store supplies the address for Unpaywall
 
 **Options:** `rokokol.paper-search.enable`
 

@@ -18,8 +18,6 @@ DeepWiki, which answers about a public GitHub repository from an index Cognition
 
 ## [`home-manager/programs/agents/research/group.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/agents/research/group.nix)
 
-## [`home-manager/programs/agents/research/papers.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/agents/research/papers.nix)
-
-Supply the secret file here because the shared flake cannot depend on the host secret store
+## [`home-manager/programs/agents/research/paper-search.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/agents/research/paper-search.nix)
 
 <!-- /generated -->

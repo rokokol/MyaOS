@@ -30,8 +30,6 @@ More: [rokokol.mya-agent options](../options/mya-agent.md)
 
 ## [`nixos/services/ai/hermes/default.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/ai/hermes/default.nix)
 
-## [`nixos/services/ai/hermes/gigaam.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/ai/hermes/gigaam.nix)
-
 ## [`nixos/services/ai/hermes/github.nix`](https://github.com/rokokol/MyaOS/blob/master/nixos/services/ai/hermes/github.nix)
 
 GitHub for the agent without a token in its session. gh in the session talks to nginx through

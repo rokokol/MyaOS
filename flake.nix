@@ -234,11 +234,6 @@
       flake = false;
     };
 
-    transcribe-cpp = {
-      url = "github:handy-computer/transcribe.cpp/v0.4.1";
-      flake = false;
-    };
-
     # Every input named skill-NAME is one skill, and home-manager/programs/agents/skills.nix gives
     # each to the agents as NAME. A skill that comes with a service is the service flake's own
     # input instead, as with mail-skill, telegram-skill and scientific-agent-kit

@@ -1270,6 +1270,23 @@
         "type": "github"
       }
     },
+    "paper-search-mcp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789913710,
+        "narHash": "sha256-hiqO4q1duDHrKxZTsiFCLtuEQgqiOfTeUzUJvw6ITfE=",
+        "owner": "openags",
+        "repo": "paper-search-mcp",
+        "rev": "f298a3c679d34d498f3cd6c567cc9b3202c28ef4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "openags",
+        "repo": "paper-search-mcp",
+        "rev": "f298a3c679d34d498f3cd6c567cc9b3202c28ef4",
+        "type": "github"
+      }
+    },
     "pixel-point-skills": {
       "flake": false,
       "locked": {
@@ -1449,6 +1466,7 @@
         "obsidian-thing": "obsidian-thing",
         "open-artifact": "open-artifact",
         "openai-skills": "openai-skills",
+        "paper-search-mcp": "paper-search-mcp",
         "pixel-point-skills": "pixel-point-skills",
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",

@@ -215,6 +215,12 @@
       flake = false;
     };
 
+    # WORKAROUNDS.md: use the upstream fix until a release reports source errors
+    paper-search-mcp = {
+      url = "github:openags/paper-search-mcp/f298a3c679d34d498f3cd6c567cc9b3202c28ef4";
+      flake = false;
+    };
+
     # The source checkout does not contain the built daemon and editors
     open-artifact = {
       url = "file+https://github.com/JimLiu/open-artifact/releases/download/v0.16.0/open-artifact-plugins.zip";
@@ -503,7 +509,9 @@
       packages.${system} = {
         drive-backup = pkgs.callPackage ./lib/drive-backup-package.nix { inherit inputs; };
 
-        paper-search-mcp = pkgs.callPackage ./lib/paper-search-mcp-package.nix { };
+        paper-search-mcp = pkgs.callPackage ./lib/paper-search-mcp-package.nix {
+          src = inputs.paper-search-mcp;
+        };
 
         huix-docs = docs.corpus;
 

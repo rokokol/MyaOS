@@ -79,13 +79,13 @@ Zero -> keep the separate wrapper. Non-zero -> verify that the upstream `withNvi
 
 ## Paper search reports source errors as empty results
 
-**Where:** the patch in `lib/paper-search-mcp-package.nix`
+**Where:** the `paper-search-mcp` input in `flake.nix`, fixed at commit `f298a3c`
 
 **Symptom it prevents:** Semantic Scholar can refuse a request, but the release returns zero results and no error
 
-**Why this works:** the patch passes source errors to the search tool instead of replacing them with empty results. Only the server code applies to the PyPI release; that release does not ship the upstream tests
+**Why this works:** the locked commit passes source errors to the search tool instead of replacing them with empty results. The release tag does not include that fix
 
-**Removal check:** on a release candidate without the patch, stub Semantic Scholar to return HTTP 429 on every request. Call `search_papers` with `semantic` as its only source. Remove the patch after the response contains an error for `semantic` instead of a successful zero count
+**Removal check:** stub Semantic Scholar to return HTTP 429 on every request and select `semantic` as the only source. A release that returns an error for it, not a successful zero count, can replace the pinned input
 
 **Upstream:** [openags/paper-search-mcp#115](https://github.com/openags/paper-search-mcp/pull/115) merged the fix
 

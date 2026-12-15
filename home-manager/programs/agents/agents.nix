@@ -105,9 +105,7 @@ in
 
     moduleParents = lib.mkOption {
       type = lib.types.attrsOf (lib.types.enum groupNames);
-      default = {
-        deep-research = "research";
-      };
+      default = { };
       description = "Pi modules nested under another module, by child module name";
     };
 

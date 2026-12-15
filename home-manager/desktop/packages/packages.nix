@@ -132,6 +132,7 @@ in
           nodejs
 
           # --- Desktop apps ---
+          audacity_3
           # Keep the NVIDIA-only wrapper separate, so the main build remains
           # substitutable — see WORKAROUNDS.md
           (symlinkJoin {
@@ -146,6 +147,7 @@ in
                 --set GALLIUM_DRIVER zink
             '';
           })
+          blender
           discord
           zotero
           kdePackages.akonadi

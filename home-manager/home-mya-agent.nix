@@ -10,7 +10,6 @@ let
   agent = osConfig.rokokol.mya-agent;
 in
 {
-  # Of the research directory, the research group alone: ex-USSR kinship is deep-research
   imports = [
     ./programs/agents/agents.nix
     ./programs/agents/huix-docs.nix
@@ -37,7 +36,6 @@ in
     "huix-standard"
     "maintainer-docs"
     "nix-best-practices"
-    "phone-alert"
     "termux-api"
     "tests"
     "versioning"

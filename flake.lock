@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "anatomy": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792354824,
-        "narHash": "sha256-v6g6CBGc5p95wdyLJ+UeBuUtX4PMZza31mCz8tvhBjM=",
-        "owner": "wheresryan22",
-        "repo": "anatomy",
-        "rev": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
-        "type": "github"
-      },
-      "original": {
-        "owner": "wheresryan22",
-        "repo": "anatomy",
-        "type": "github"
-      }
-    },
     "aquamarine": {
       "inputs": {
         "hyprutils": [
@@ -69,38 +53,6 @@
       "original": {
         "owner": "rokokol",
         "repo": "archive-mount.yazi",
-        "type": "github"
-      }
-    },
-    "audacity-mcp": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792792715,
-        "narHash": "sha256-nFfjBcmKmO+ywQtdMuT8zlrV8XaTh5wp8AjD+tbDiWU=",
-        "owner": "xDarkzx",
-        "repo": "Audacity-MCP",
-        "rev": "e198f83210f8b70639e540f132e608f737778e1d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "xDarkzx",
-        "repo": "Audacity-MCP",
-        "type": "github"
-      }
-    },
-    "blender-mcp": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792817415,
-        "narHash": "sha256-8D3DWeGAcffqwi0VUIpkoTLMzhG39CWj9OeaeRlT9OA=",
-        "owner": "ahujasid",
-        "repo": "blender-mcp",
-        "rev": "febcd90ece59c3416d7c55fd3723cea46bcaa59d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ahujasid",
-        "repo": "blender-mcp",
         "type": "github"
       }
     },
@@ -314,22 +266,6 @@
         "nixified-ai"
       ]
     },
-    "ex-ussr-kinship-research": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793916428,
-        "narHash": "sha256-fdZi2VXKbwojwHqUMb5kRuNvSKkAM91g2+oi9AZFmkA=",
-        "owner": "DenisSergeevitch",
-        "repo": "ex-ussr-kinship-research",
-        "rev": "dbf2f0daf82a7e6025bdbe4a4e5b0c261a0b54fa",
-        "type": "github"
-      },
-      "original": {
-        "owner": "DenisSergeevitch",
-        "repo": "ex-ussr-kinship-research",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -466,22 +402,6 @@
       "original": {
         "owner": "FreesmTeam",
         "repo": "FreesmLauncher",
-        "type": "github"
-      }
-    },
-    "geo-sleuth": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793703143,
-        "narHash": "sha256-xUavJk4qYlJoRUFY0IlxqDm5YIYcHIqpATBr+Xh2Yeg=",
-        "owner": "Oldcircle",
-        "repo": "geo-sleuth",
-        "rev": "c77224317b76dc85f9b79a698123e6b22b1c0e46",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Oldcircle",
-        "repo": "geo-sleuth",
         "type": "github"
       }
     },
@@ -1467,38 +1387,6 @@
         "type": "github"
       }
     },
-    "rea-video": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793962499,
-        "narHash": "sha256-HQ7XIKTLoqUWbkX+w7utTCbPaQC29f4rPQjwf6y85us=",
-        "owner": "JuneYaooo",
-        "repo": "rea-video",
-        "rev": "c9359c46f90c9824713081ea18fd207a45a0636a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "JuneYaooo",
-        "repo": "rea-video",
-        "type": "github"
-      }
-    },
-    "remotion-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792683076,
-        "narHash": "sha256-5CiYB1K0j5XiZ78Kn27rqf0Fmsupk7dFUYR7z1k+IMA=",
-        "owner": "remotion-dev",
-        "repo": "skills",
-        "rev": "6c67adcd9cdbe6eb84d76342da89b225f9161cb2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "remotion-dev",
-        "repo": "skills",
-        "type": "github"
-      }
-    },
     "rename-case-yazi": {
       "inputs": {
         "home-manager": [
@@ -1544,10 +1432,7 @@
     },
     "root": {
       "inputs": {
-        "anatomy": "anatomy",
         "archive-mount-yazi": "archive-mount-yazi",
-        "audacity-mcp": "audacity-mcp",
-        "blender-mcp": "blender-mcp",
         "compress-yazi": "compress-yazi",
         "dav-mcp": "dav-mcp",
         "ddlc-hyprlock": "ddlc-hyprlock",
@@ -1557,10 +1442,8 @@
         "ddlc-sddm-theme": "ddlc-sddm-theme",
         "ddlc-themes": "ddlc-themes",
         "disko": "disko",
-        "ex-ussr-kinship-research": "ex-ussr-kinship-research",
         "freecad-mcp": "freecad-mcp",
         "freesmlauncher": "freesmlauncher",
-        "geo-sleuth": "geo-sleuth",
         "gruvbox-gtk-theme": "gruvbox-gtk-theme",
         "hermes-agent": "hermes-agent",
         "hindsight": "hindsight",
@@ -1586,8 +1469,6 @@
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
         "rea": "rea",
-        "rea-video": "rea-video",
-        "remotion-skills": "remotion-skills",
         "rename-case-yazi": "rename-case-yazi",
         "rofi-wooordhunt": "rofi-wooordhunt",
         "scientific-agent-kit": "scientific-agent-kit",
@@ -1603,8 +1484,6 @@
         "skill-huix-standard": "skill-huix-standard",
         "skill-maintainer-docs": "skill-maintainer-docs",
         "skill-nix-best-practices": "skill-nix-best-practices",
-        "skill-obsidian-cli": "skill-obsidian-cli",
-        "skill-phone-alert": "skill-phone-alert",
         "skill-skill-authoring": "skill-skill-authoring",
         "skill-super-productivity": "skill-super-productivity",
         "skill-termux-api": "skill-termux-api",
@@ -1891,38 +1770,6 @@
       "original": {
         "owner": "rokokol",
         "repo": "nix-best-practices-skill",
-        "type": "github"
-      }
-    },
-    "skill-obsidian-cli": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792401823,
-        "narHash": "sha256-xmy6XY2a1eY/UihhPjqo35RfBY9p9+opjadpYBmz+9E=",
-        "owner": "rokokol",
-        "repo": "obsidian-cli-skill",
-        "rev": "8f6ba83cd06be46c4525050731e9f7f1be06b1a0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rokokol",
-        "repo": "obsidian-cli-skill",
-        "type": "github"
-      }
-    },
-    "skill-phone-alert": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792413871,
-        "narHash": "sha256-8pOn9nERuBTcSPTBp2dspKSrk+lL4fZeEIK8ww7UfYc=",
-        "owner": "rokokol",
-        "repo": "phone-alert-skill",
-        "rev": "97e85d14fed45dedb7a5df123f28470bd65658d7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rokokol",
-        "repo": "phone-alert-skill",
         "type": "github"
       }
     },

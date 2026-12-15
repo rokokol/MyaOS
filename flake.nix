@@ -210,16 +210,6 @@
       flake = false;
     };
 
-    blender-mcp = {
-      url = "github:ahujasid/blender-mcp";
-      flake = false;
-    };
-
-    audacity-mcp = {
-      url = "github:xDarkzx/Audacity-MCP";
-      flake = false;
-    };
-
     rea = {
       url = "github:morluto/rea/rea-agents-6.8.0";
       flake = false;
@@ -230,29 +220,9 @@
       flake = false;
     };
 
-    anatomy = {
-      url = "github:wheresryan22/anatomy";
-      flake = false;
-    };
-
     # The source checkout does not contain the built daemon and editors
     open-artifact = {
       url = "file+https://github.com/JimLiu/open-artifact/releases/download/v0.16.0/open-artifact-plugins.zip";
-      flake = false;
-    };
-
-    # No flake and no release tag upstream, so the lock pins the commit and this URL only
-    # names where updates come from. One tree holds both halves — the CLI to build and the
-    # skill that drives it — and neither the skill- form nor that name fits the second:
-    # home-manager/programs/agents/skills.nix gives every skill- input to every home in the
-    # huix group, while this skill belongs to creative alone
-    rea-video = {
-      url = "github:JuneYaooo/rea-video";
-      flake = false;
-    };
-
-    remotion-skills = {
-      url = "github:remotion-dev/skills";
       flake = false;
     };
 
@@ -261,16 +231,6 @@
     # commit
     pixel-point-skills = {
       url = "github:pixel-point/skills";
-      flake = false;
-    };
-
-    geo-sleuth = {
-      url = "github:Oldcircle/geo-sleuth";
-      flake = false;
-    };
-
-    ex-ussr-kinship-research = {
-      url = "github:DenisSergeevitch/ex-ussr-kinship-research";
       flake = false;
     };
 
@@ -330,14 +290,6 @@
     skill-nix-best-practices = {
       url = "github:rokokol/nix-best-practices-skill";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    skill-obsidian-cli = {
-      url = "github:rokokol/obsidian-cli-skill";
-      flake = false;
-    };
-    skill-phone-alert = {
-      url = "github:rokokol/phone-alert-skill";
-      flake = false;
     };
     skill-skill-authoring = {
       url = "github:rokokol/skill-authoring-skill";
@@ -508,8 +460,6 @@
           overlays.freecad-mcp
           overlays.kicad-mcp-pro
           overlays.kdenlive-mcp
-          overlays.blender-mcp
-          overlays.audacity-mcp
           overlays.rea
         ];
       };

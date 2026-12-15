@@ -8,14 +8,6 @@ dir: home-manager/programs/creative
 
 <!-- generated: module home-manager/programs/creative -->
 
-## [`home-manager/programs/creative/audacity.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/creative/audacity.nix)
-
-Audacity 4 has no script pipe module, so the MCP needs Audacity 3
-
-## [`home-manager/programs/creative/blender.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/creative/blender.nix)
-
-Enable the addon at launch without a binary preferences file or a change to user preferences
-
 ## [`home-manager/programs/creative/compress-video.nix`](https://github.com/rokokol/MyaOS/blob/master/home-manager/programs/creative/compress-video.nix)
 
 Upstream holds one skill among several in a single tree, so no skill-NAME input names it and the

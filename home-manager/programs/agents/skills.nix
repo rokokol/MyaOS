@@ -48,8 +48,6 @@ in
         rokokol.agents.skills = skills;
         rokokol.agents.skillGroups = lib.genAttrs (builtins.filter (name: builtins.hasAttr name skills) [
           "3x-ui-admin"
-          "obsidian-cli"
-          "phone-alert"
           "super-productivity"
           "termux-api"
         ]) (_: "remote");

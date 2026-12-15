@@ -10,11 +10,8 @@
   programs.mcp.servers.zotero.env.ZOTERO_LOCAL = "true";
 
   rokokol = {
-    audacity.enable = true;
-    blender.enable = true;
     kdenlive.enable = true;
     rea.enable = true;
-    kinship-research.enable = true;
     mcp-thing.enable = true;
 
     btop.withCuda = true;
